@@ -1,0 +1,55 @@
+# sprite32 1.1 (2026-11-25): the 1.0 recipe (configs/sprite32.yaml) with
+#   - character tokens for the string to draw (hf_chars.py),
+#   - text states averaged over all LLM layers instead of the second to last (llm_layer: "mean", hf_text.py),
+#   - data_v15 = data_v13 (the 1.0 set) plus
+#       rendered_text2     300,000 text images, 44% of the strings 5+ characters (gen_rendered_text.py --v2)
+#       compositions       150,000 counts and relations composed from existing sprites (gen_compositions.py)
+#       textless_ui         40,000 buttons, signs and bubbles without wording (gen_textless_ui.py)
+#       27 staged sources   87,069 hand-made sprites captioned by Opus (import_staged.py, merge_v15.py)
+#       pixel_art_atlas  1,405,308 AI-generated 16x16 sprites, captioned "16x16 pixel art" and held to ~12% of
+#                                  the draws (they were 36-42% of the vAI runs and took over "pixel art"),
+#   - captions corrected against the pixels (scripts/merge_v15.py): "16x16 pixel art" on 88,900 sprites stored
+#     at 2-4x, "pixel art" taken off 52,248 anti-aliased images, a background named on 12,509 filled ones,
+#   - 600k steps: at 500k a hand-made image would be drawn ~65 times, against ~97 in 1.0.
+# Left out by curation/exclude_v15.txt: 12,885 rendered_text images whose captions hf_chars cannot read.
+# data_v15 was made with cp -al from data_v14, so image files are shared with it; edited sidecars are not.
+#   ./v11_run.sh        # text cache, then training, in tmux session v11 on ada
+base: sprite32.yaml
+data_dir: "data_v15"
+output_dir: "outputs_diffusers/sprite32_v11"
+exclude_list: "curation/exclude_v15.txt"
+cluster_file: "curation/clusters_v15.tsv"
+llm_layer: "mean"
+text_cache_dir: "text_cache/qwen3_4b_v15_mean"
+
+char_tokens: 16                  # the longest rendered string is 13 characters
+char_dropout: 0.1                # captions trained without their characters, so prompts the parser misses still work
+
+num_steps: 600000
+lr_decay_start: 450000           # the last quarter, as in 1.0
+export_steps: [25000, 50000, 100000, 200000, 300000, 400000, 500000, 550000, 600000]
+
+# Shares of the draws at 600k steps (alpha 0.7, caps 150/200; scratch shares.py, 2026-11-25): see the run log.
+# The caps are absolute draw counts: recheck when num_steps changes.
+source_weights:
+  pixel_art_atlas: 0.33
+  rendered_text2: 0.6
+  rendered_text: 0.6
+  compositions: 1.3
+  luanti_tiles: 0.4              # 14,307 full-canvas block textures; 1.0 already fills too many backgrounds
+
+sample_interval: null            # the guidance interval cost 7-9 points of exact text (2026-11-24); previews without it
+sample_prompts:
+  - "flat red heart icon on a white background"
+  - "pixel art green sword sprite with a brown handle"
+  - "a small goblin face with red eyes"
+  - "a treasure chest overflowing with gold coins"
+  - "a sign that says HELP"
+  - "pixel art text that says \"PIZZA\""
+  - "16x16 pixel art knight with a blue shield"
+  - "five red apples in a row"
+  - "a key to the left of a treasure chest, pixel art"
+  - "a blank wooden sign"
+
+# one-token prompts ("sword") get an article at sampling time; see hf_text.LLMText.fix_short
+llm_short_fix: true

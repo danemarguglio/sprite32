@@ -1,9 +1,16 @@
 # Training data
 
-What sprite32 was trained on. The images are not shipped with the model. `attribution.tsv.gz` has a row
-per image and `SOURCES.md` a row per source.
+What the sprite32 models were trained on. The images are not shipped with the models.
 
-## What is in it
+- **sprite32 1.0** and **1.0 fast**: 660,585 images, none of them made by another image model.
+  `attribution.tsv.gz` has a row per image and `SOURCES.md` a row per source.
+- **sprite32 1.1**: the 1.0 set plus 1,982,377 added images, 1,405,308 of them AI-generated; 2,630,077
+  images after an exclude list. `attribution-1.1.tsv.gz` has a row per image and `SOURCES-1.1.md` a row per
+  source.
+
+## sprite32 1.0
+
+### What is in it
 
 660,585 RGBA images at 32x32 from 270 source folders. 653,980 are used for training and 6,605 (1%) for the
 validation loss. The 5,000 held-out benchmark images are separate and not counted here.
@@ -25,7 +32,7 @@ tile or texture 14,253; other 8,766. Quality label 5: 154,170; 4: 308,490; 3: 18
 The largest sources are the Iconify icon sets (176,030 images in two folders), the rendered text (60,000),
 OpenGameArt (156,848 over eleven folders by licence), Kenney (50,429) and Openclipart (26,242).
 
-## How it was put together
+### How it was put together
 
 - Sources were downloaded from their repositories, their own sites or mirrors. Larger images were scaled
   down to 32x32 with premultiplied alpha.
@@ -40,7 +47,7 @@ OpenGameArt (156,848 over eleven folders by licence), Kenney (50,429) and Opencl
 - The held-out set was drawn from the first collection, before the second existed. 818 of its 5,000 images
   have a training image within RMSE 10 (16 are identical). That is the 16.3% quoted in the model card.
 
-## Licences
+### Licences
 
 | Licence family | Images |
 |---|---:|
@@ -60,7 +67,7 @@ OpenGameArt (156,848 over eleven folders by licence), Kenney (50,429) and Opencl
 The stated-only images are almost all OpenGameArt entries taken from a Hugging Face mirror that records each
 entry's licence, author and URL (115,141 of 117,598).
 
-## Left out
+### Left out
 
 - Images that the two licence audits flagged as problems (for example an icon set whose upstream licence
   changed to non-commercial, no-derivatives), and the `icon-dataset` source. 137,246 images of the first
@@ -69,7 +76,7 @@ entry's licence, author and URL (115,141 of 117,598).
 - Two projects that were taken to opt out of AI training (Aurora.3 and CEV-Eris).
 - Images made by another text-to-image model.
 
-## Known gaps
+### Known gaps
 
 - Licence checking was best effort. It was done per source or per sub-collection, not by examining each
   image, and a source can contain files whose real origin differs from what it states.
@@ -78,3 +85,168 @@ entry's licence, author and URL (115,141 of 117,598).
 - 63,402 images have no author recorded: 57,955 are CC0, and 5,447 are MIT, Apache-2.0 or ISC icons whose
   notice is the icon set's licence file (the set is named in the `source` and `url` columns).
 - Captions and labels are machine-written and were spot-checked on contact sheets, not reviewed one by one.
+
+## sprite32 1.1
+
+### What is in it
+
+2,630,077 RGBA images at 32x32 from 301 source folders. 2,603,774 are used for training and 26,303 (1%) for
+the validation loss. The 5,000 held-out benchmark images are the same as for 1.0 and are not counted here.
+
+*Share of draws* is how much of the run's 76.8 million draws (600,000 steps of 128) went to a part; it is what
+the model was shown, and it differs from the image counts because sources are weighted and capped.
+
+| Part | Images | Training images | Share of draws |
+|---|---:|---:|---:|
+| The hand-made images of 1.0 (269 folders) | 600,585 | 594,449 | 57.5% |
+| 27 hand-made sources added in 1.1 | 87,069 | 86,169 | 9.5% |
+| `pixel_art_atlas`: AI-generated sprites | 1,405,308 | 1,391,483 | 11.5% |
+| `compositions`: put together by `scripts/gen_compositions.py` from sprites of the 1.0 set | 150,000 | 148,445 | 9.5% |
+| Rendered text: `rendered_text` of 1.0 (47,115 of its 60,000) and `rendered_text2` (300,000), drawn by `scripts/gen_rendered_text.py` | 347,115 | 343,639 | 9.1% |
+| `textless_ui`: drawn by `scripts/gen_textless_ui.py` | 40,000 | 39,589 | 2.9% |
+
+`SOURCES-1.1.md` has the same columns per source folder. Its shares are rounded per folder and do not add up
+exactly to the ones above.
+
+### The AI-generated part
+
+`pixel_art_atlas` is the training split of the Hugging Face dataset
+[Angais/pixel-art-atlas-1.4m](https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m): 1,405,308
+sprites, all of them imported (`scripts/import_atlas.py`); its validation split was left out.
+
+- According to its card, every sprite is AI-generated, from text prompts with Krea 2 Turbo and a pixel-art
+  LoRA. The captions are those generation prompts; the card calls them approximate labels and says that
+  image and caption agreement was not systematically reviewed.
+- Licence as the card states it: the sprites, captions and collection are dedicated to CC0 1.0 to the extent
+  of the rights the author can waive, and the release does not override the Krea 2 Community License, its
+  commercial-use provisions or Krea's acceptable use policy. The sidecars record this as "CC0-1.0 (dataset
+  dedication; AI-generated with Krea 2 Turbo, Krea 2 Community License applies)". Nothing beyond the card was
+  checked, and what the generating model was trained on is not known here.
+- The sprites are native 16x16 and are stored at double size with nearest neighbour. Every caption is
+  "16x16 pixel art ..." or "..., 16x16 pixel art sprite", with quality 4 and category pixel art; no other
+  keep-or-drop pass or recaptioning was applied to them.
+- They are 53.4% of the images. Their source weight is 0.33, which holds them to 11.5% of the draws.
+- No building block of the compositions or of `textless_ui` comes from this set.
+
+### The 27 added hand-made sources
+
+Space Station 13 codebases (Aurora.3, Baystation12, Polaris, Nebula, burgerstation), Space Station 14,
+Luanti (Minetest) ContentDB packages (36,658 images in two folders), further Cataclysm: DDA tilesets,
+Angband, NetHack and variants, RLTiles, Pixel Dungeon forks, IVAN, Enigma, Solarus, Wyrmsun, EasyRPG RTP,
+BrowserQuest, Veloren, Ryzom, Tinkers' Construct, and the icon sets of Lazarus, Open Icon Library, JOSM and
+Pidgin. `SOURCES-1.1.md` marks them "New in 1.1".
+
+- Each was taken from its upstream repository at a recorded commit or from its download page. The licence
+  was read from the repository's licence files or from per-file and per-package records; every sidecar names
+  where its licence was read, and `attribution-1.1.tsv.gz` repeats that in the attribution column.
+- 123,588 candidates were captioned by a vision-language model (the sidecars record `caption_source: opus`
+  and `label_model: claude-cli:claude-opus-5-5`), which also gave each a category, a quality score from 1 to 5
+  and keep, sexual-content, brand-logo and has-text flags. Kept: keep is true, not sexual, not a brand logo,
+  quality 3 or more. 91,465 passed; the flags that failed, counted separately, were keep 28,027, quality
+  30,594, brand logo 175 and sexual content 11.
+- At the merge 3,851 images with letters on them were dropped (their captions do not spell the letters) and
+  545 under AGPL licences, which leaves 87,069.
+- Images with a longest side of 32 pixels or less were enlarged by the largest whole factor that fits and
+  centred on a transparent 32x32 canvas.
+
+Aurora.3 is among them with 10,270 images (1.1% of the draws), under the CC BY-SA 3.0 statement in its
+README. The 1.0 section above lists Aurora.3 as left out because it was taken to opt out of AI training.
+Both statements are in the project's files; the 1.1 collection notes do not mention an opt-out.
+It was collected on 2026-11-24 under the licence stated in the repository at that commit. What the 1.0 note
+was based on is not recorded; the project's README and contributing guide, read on 2026-11-27, say nothing
+about AI or training.
+
+### The script-made parts
+
+- **Rendered text** (`scripts/gen_rendered_text.py`): short strings drawn with bitmap fonts on plain
+  backgrounds, buttons, signs, badges and similar shapes. `rendered_text2` has 300,000 images with longer
+  strings than the 60,000 of 1.0. 12,885 images of the 1.0 set were excluded from the 1.1 run because the
+  string cannot be read back from their caption by the rule that feeds the character tokens. The images are
+  CC0; the fonts are public-domain X11 bitmap fonts and OFL fonts, listed in the script and named in each
+  sidecar.
+- **Compositions** (`scripts/gen_compositions.py`): 150,000 images whose captions state a count or a
+  position exactly: 83,662 with one to six copies of one object, 62,747 with two objects (left/right,
+  above/below, on top, next to), 2,378 recoloured and 1,213 mirrored or not, captioned with the way they
+  face. They are built from 21,651 single-object sprites of the 1.0 set, which are only copied, mirrored or
+  enlarged by a whole factor. 300 object pairs and 150 object-and-count combinations were kept out of the
+  set, and no caption equals a count or position prompt of the hit-rate benchmark; the kind of prompt is the
+  same as the benchmark's.
+- **Textless UI** (`scripts/gen_textless_ui.py`): 40,000 buttons, signs, banners, speech bubbles, screens and
+  similar shapes without wording: 14,364 blank, 13,036 with a drawn symbol (arrow, heart, check mark) and
+  12,600 carrying a small sprite of the 1.0 set.
+
+### Captions
+
+147,140 captions were edited by rule against the pixels (`scripts/merge_v15.py`), on old and new hand-made
+images alike. No model was involved, and the captions before the edit are kept in the sidecars.
+
+- 88,900: an image that is a 16x16, 10x10 or 8x8 sprite stored at 2x, 3x or 4x says so ("16x16 pixel art").
+- 52,248: "pixel art" removed where the image has anti-aliased edges and more than 32 colours.
+- 12,509: a background named ("on a white background", "on a black background", "filled background") where
+  all four corners are opaque and the caption named none.
+
+The captions of the 1.0 images are otherwise the ones 1.0 was trained on. The captions of the script-made
+parts are written by the scripts.
+
+### Sampling
+
+- Source weight (source size)^0.7, times 0.33 for `pixel_art_atlas`, 0.6 for the two rendered-text sets, 1.3
+  for `compositions` and 0.4 for `luanti_tiles`, a source of full-canvas block textures.
+- Capped at 150 expected draws per image and 200 per cluster of near-duplicates, as in 1.0; 42,864 clusters
+  of two or more among the training images.
+- 123,224 flat black icons of the training split are shown in another colour half of the time, as in 1.0.
+
+### Licences
+
+Images by licence family and by how the licence is known. "Hand-made" adds the verified, conditions and
+stated images.
+
+| Licence family | Hand-made | Drawn by script | Composed from training sprites | AI-generated | All |
+|---|---:|---:|---:|---:|---:|
+| Public domain / CC0 | 184,420 | 374,515 | 36,461 | | 595,396 |
+| Permissive, notice to be kept (MIT, Apache-2.0, ISC, BSD) | 158,630 | | 2,967 | | 161,597 |
+| Attribution (CC BY, OGA-BY) | 155,381 | | 43,705 | | 199,086 |
+| Share-alike or copyleft (CC BY-SA, GPL, LGPL, NetHack GPL, OFL, Free Art) | 187,806 | | 79,353 | | 267,159 |
+| Other (free-use statements, GFDL, government open licences) | 1,417 | | 114 | | 1,531 |
+| CC0 dedication stated by the dataset; the generator's licence terms apply | | | | 1,405,308 | 1,405,308 |
+| All | 687,654 | 374,515 | 162,600 | 1,405,308 | 2,630,077 |
+
+| How the licence is known | Images |
+|---|---:|
+| Verified: read from the upstream licence file or page | 318,172 |
+| Verified, with conditions (attribution, share-alike, copyleft, trademark note) | 251,884 |
+| Stated: what the source or its mirror says; upstream page not fetched | 117,598 |
+| Generated by a script in the code repository | 374,515 |
+| Composed by a script from training sprites, whose licence the image carries | 162,600 |
+| AI-generated; the licence statement of the dataset card, not checked further | 1,405,308 |
+
+- The 1.0 images keep the status they have in the 1.0 tables.
+- The 27 added sources are "verified" where the licence is public domain or permissive (12,277) and
+  "conditions" otherwise (74,792). For them the licence was read from files of the upstream repository: of
+  the 91,465 images that passed the selection, 52,792 have a per-file or per-package record and 38,673 a
+  statement for the whole repository.
+- A composed image is listed under the licences of the sprites it is built from, as the 1.0 attribution has
+  them. Two different sprites were combined only under one licence or when one of them is public domain or
+  CC0. By the weakest status among its sprites: 27,462 verified, 81,075 conditions, 54,063 stated. The sidecar
+  written by the generator agrees with this for all but 1,083 images, where it has "CC0" for "CC0-1.0" or no
+  licence for a sprite.
+
+### Left out
+
+- Everything left out of 1.0, except that Aurora.3 is now in (above).
+- From the new sources: files under non-commercial, no-derivatives or unclear licences, AGPL-licensed media,
+  and images with letters on them.
+- The 12,885 rendered-text images on the exclude list.
+
+### Known gaps
+
+- Everything under "Known gaps" for 1.0 applies.
+- The AI-generated part rests on one dataset card. The terms of the model that made the sprites apply to
+  them, and the legal status of AI-generated images differs by country.
+- Several of the added game repositories state one licence for all their art. Sprites carried over from
+  other codebases under other terms cannot be told apart in them; the collection notes say so for Aurora.3.
+- The held-out benchmark set was drawn before any of the 1.1 additions, and the added images were not
+  filtered against it. Checked afterwards: 10 of the 5,000 held-out images are within RMSE 10 of an added
+  image (3 within RMSE 1, none identical), 4 of them Angband tiles that the held-out set has from an
+  OpenGameArt copy and 6 Luanti textures and sprites. For 1.0 the figure against its own training set is 818.
+- Label and quality counts like those given for 1.0 were not recomputed for the 1.1 set.

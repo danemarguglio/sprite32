@@ -9,6 +9,7 @@ loss-uncertainty head (UncertaintyHead), and these options, all off unless set i
   - qk_norm        cosine attention: RMS-normalised q and k, no learned gain (bounded logits)
   - conv_in_fp32   first conv outside autocast (bf16 quantises the low-noise input)
   - text_adapter   trainable adapter over frozen LLM token states (hf_text.py: Qwen3) for cross-attention
+  - char_tokens    character tokens for the string to draw, inside the text adapter (hf_chars.py)
   - lr_schedule "constant_cosine_tail"
 """
 
@@ -26,6 +27,8 @@ from diffusers.models.embeddings import GaussianFourierProjection
 from safetensors.torch import load_file
 from transformers import CLIPTextModel, CLIPTokenizerFast
 from transformers.utils import logging as hf_logging
+
+import hf_chars
 
 hf_logging.set_verbosity_error()  # CLIPTextModel from the full CLIP checkpoint lists unused vision keys
 
@@ -142,8 +145,10 @@ class TextAdapter(nn.Module):
     context of an empty caption), learned positions, and `layers` bidirectional transformer blocks: the states of a
     causal LM only see the tokens before them."""
 
-    def __init__(self, in_dim, dim, layers=2, head_dim=64, max_tokens=64):
+    def __init__(self, in_dim, dim, layers=2, head_dim=64, max_tokens=64, char_tokens=0):
         super().__init__()
+        if char_tokens:  # hf_chars: the string to draw, character by character, appended after the text tokens
+            self.chars = CharTokens(char_tokens, dim, head_dim)
         self.register_buffer("feat_mean", torch.zeros(in_dim))
         self.register_buffer("feat_std", torch.ones(in_dim))
         self.proj = nn.Linear(in_dim, dim)
@@ -157,7 +162,12 @@ class TextAdapter(nn.Module):
         self.feat_std.copy_(std.clamp(min=1e-3))
 
     def forward(self, ctx, mask):
-        """ctx (B, T, in_dim), mask (B, T) with 1 = token -> (B, T + 1, dim), (B, T + 1)."""
+        """ctx (B, T, in_dim), mask (B, T) with 1 = token -> (B, T + 1, dim), (B, T + 1).
+        With char_tokens the last char_tokens rows of ctx carry character ids (hf_chars.pack) and come back as
+        that many more tokens."""
+        chars = self._modules.get("chars")
+        if chars is not None:
+            ctx, mask, ids = hf_chars.unpack(ctx, mask, chars.n)
         x = ((ctx.to(self.feat_mean.dtype) - self.feat_mean) / self.feat_std).clamp(-10.0, 10.0)
         x = self.proj(x)
         x = torch.cat([self.first.to(x.dtype).expand(x.shape[0], 1, -1), x], 1) + self.pos[: x.shape[1] + 1].to(x.dtype)
@@ -165,33 +175,66 @@ class TextAdapter(nn.Module):
         bias = (1 - mask.to(x.dtype))[:, None, :] * -10000.0
         for block in self.blocks:
             x = block(x, attention_mask=bias)
-        return self.norm_out(x), mask
+        x = self.norm_out(x)
+        if chars is not None:
+            c, cmask = chars(ids)
+            x, mask = torch.cat([x, c.to(x.dtype)], 1), torch.cat([mask, cmask.to(mask.dtype)], 1)
+        return x, mask
+
+
+class CharTokens(nn.Module):
+    """hf_chars: ids (B, n) -> tokens (B, n, dim) and their mask. Each token is its character + its position + the length
+    of the string (where a string sits in 32 pixels depends on how long it is), then one transformer block over
+    the string and a LayerNorm, the scale of the text tokens they are appended to."""
+
+    def __init__(self, n, dim, head_dim=64):
+        super().__init__()
+        self.n = n
+        self.char = nn.Embedding(hf_chars.N_IDS, dim, padding_idx=0)
+        self.pos = nn.Parameter(torch.randn(n, dim) * 0.02)
+        self.length = nn.Embedding(n + 1, dim)
+        self.block = BasicTransformerBlock(dim, dim // head_dim, head_dim)
+        self.norm = nn.LayerNorm(dim)
+
+    def forward(self, ids):
+        mask = ids > 0
+        x = self.char(ids) + self.pos + self.length(mask.sum(1))[:, None]
+        bias = (1 - mask.to(x.dtype))[:, None, :] * -10000.0
+        return self.norm(self.block(x, attention_mask=bias)), mask
 
 
 class Sprite32UNet(UNet2DConditionModel):
     """UNet2DConditionModel plus the optional `text_adapter` submodule (attached by build_unet), so the adapter
-    is trained, EMA'd, compiled and saved with the UNet. Same constructor and config as the parent."""
+    is trained, EMA'd, compiled and saved with the UNet. Same constructor and config as the parent.
+    `tiny_text` (tiny_text.TinyText) is the same idea for a whole text encoder: the model then takes token ids."""
 
     def forward(self, sample, timestep, encoder_hidden_states, *args, encoder_attention_mask=None, **kwargs):
         adapter = self._modules.get("text_adapter")
         if adapter is not None:
             encoder_hidden_states, encoder_attention_mask = adapter(encoder_hidden_states, encoder_attention_mask)
+        tiny = self._modules.get("tiny_text")
+        if tiny is not None:  # the "states" are token ids and class_labels only the label one-hots (hf_text.TinyTokens)
+            encoder_hidden_states, encoder_attention_mask, pooled = tiny(encoder_hidden_states.long(),
+                                                                         encoder_attention_mask)
+            kwargs["class_labels"] = torch.cat([pooled, kwargs["class_labels"].to(pooled.dtype)], 1)
         return super().forward(sample, timestep, encoder_hidden_states, *args,
                                encoder_attention_mask=encoder_attention_mask, **kwargs)
 
 
 def build_unet(cfg):
-    """One level per entry of block_out_channels, attention + cross-attention at every level, pooled
+    """One level per entry of block_out_channels, attention + cross-attention at every level (or the levels
+    of attention_levels), pooled
     CLIP text added to the time embedding (class_embed_type="projection"), Fourier
     noise embedding of c_noise = log(sigma)/4 (EDM). Plus the config's options (module docstring)."""
     ch = list(cfg["block_out_channels"])
     n = len(ch)
+    attn = cfg.get("attention_levels") or [True] * n  # per level, full resolution first; the mid block always has it
     unet = Sprite32UNet(
         sample_size=cfg.get("image_size", 32),
         in_channels=cfg.get("channels", 4),
         out_channels=cfg.get("channels", 4),
-        down_block_types=("CrossAttnDownBlock2D",) * n,
-        up_block_types=("CrossAttnUpBlock2D",) * n,
+        down_block_types=tuple("CrossAttnDownBlock2D" if a else "DownBlock2D" for a in attn),
+        up_block_types=tuple("CrossAttnUpBlock2D" if a else "UpBlock2D" for a in reversed(attn)),
         block_out_channels=ch,
         layers_per_block=cfg.get("layers_per_block", 2),
         # diffusers naming quirk: in UNet2DConditionModel `attention_head_dim` is the
@@ -207,9 +250,13 @@ def build_unet(cfg):
     )
     if cfg.get("text_adapter"):
         unet.text_adapter = TextAdapter(cfg["text_adapter_in_dim"], cfg["cross_attention_dim"],
-                                        cfg.get("text_adapter_layers", 2), max_tokens=cfg.get("llm_max_tokens", 64))
+                                        cfg.get("text_adapter_layers", 2), max_tokens=cfg.get("llm_max_tokens", 64),
+                                        char_tokens=cfg.get("char_tokens", 0))
     if cfg.get("qk_norm"):
         apply_qk_norm(unet, cfg.get("qk_norm_scale", 1.0))
+    if cfg.get("tiny_text_config"):  # after qk_norm, which is for the diffusers attention layers
+        from tiny_text import TinyText
+        unet.tiny_text = TinyText(**cfg["tiny_text_config"])
     if cfg.get("conv_in_fp32"):
         unet.conv_in.__class__ = Conv2dFP32
     return unet
@@ -324,6 +371,9 @@ def load_run_meta(run_dir):
     llm = cfg.get("llm_model")
     if llm and (Path(run_dir) / llm / "config.json").exists():
         cfg["llm_model"] = str(Path(run_dir) / llm)
+    tiny = cfg.get("tiny_text")
+    if tiny and (Path(run_dir) / tiny / "tokenizer.json").exists():
+        cfg["tiny_text"] = str(Path(run_dir) / tiny)
     return cfg
 
 

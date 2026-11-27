@@ -67,6 +67,22 @@ def _features(folder, device):
     return np.mean(feats, axis=0), np.cov(feats, rowvar=False)
 
 
+def frechet_distance(mu1, sigma1, mu2, sigma2, eps=1e-6):
+    """clean-fid's frechet_distance, unchanged in its result; clean-fid 0.1.35 passes scipy's removed
+    `disp` argument to sqrtm, which fails with scipy >= 1.18 (ada's venv, 2026-11-21)."""
+    from scipy import linalg
+    diff = mu1 - mu2
+    covmean = linalg.sqrtm(sigma1.dot(sigma2))
+    if not np.isfinite(covmean).all():
+        offset = np.eye(sigma1.shape[0]) * eps
+        covmean = linalg.sqrtm((sigma1 + offset).dot(sigma2 + offset))
+    if np.iscomplexobj(covmean):
+        if not np.allclose(np.diagonal(covmean).imag, 0, atol=1e-3):
+            raise ValueError(f"imaginary component {np.max(np.abs(covmean.imag))}")
+        covmean = covmean.real
+    return float(diff.dot(diff) + np.trace(sigma1) + np.trace(sigma2) - 2 * np.trace(covmean))
+
+
 def precompute_real_stats(holdout_list, stats_path):
     """Inception statistics (mu, sigma) of the held-out images, each rendered exactly as training sees it
     (32x32 via ImageDataset) and composited over white like the generated samples, so real and generated
@@ -98,8 +114,6 @@ def compute_fid(sample, device, stats_path, num_samples=10000, batch_size=64, ca
     sample(captions) returns one image per caption, premultiplied RGBA in [-1, 1]. The captions are cycled
     through in order; without captions every image is sampled from the empty caption, the model's trained
     unconditional branch. keep_dir: also save the PNGs and their prompts (prompts.jsonl) there."""
-    from cleanfid import fid as cleanfid
-
     stats = np.load(stats_path)
     mu_real, sigma_real = stats["mu"], stats["sigma"]
     tmpdir = tempfile.mkdtemp(prefix="fid_gen_")
@@ -124,7 +138,7 @@ def compute_fid(sample, device, stats_path, num_samples=10000, batch_size=64, ca
         pbar.close()
 
         mu_gen, sigma_gen = _features(tmpdir, device)
-        fid_score = cleanfid.frechet_distance(mu_real, sigma_real, mu_gen, sigma_gen)
+        fid_score = frechet_distance(mu_real, sigma_real, mu_gen, sigma_gen)
         print(f"FID: {fid_score:.2f} ({num_samples} samples)")
         if keep_dir:
             keep = Path(keep_dir)
@@ -200,11 +214,12 @@ def main():
         if cfg.get("label_cond"):
             ql = [(0, 0) if not c else caption_labels.get(c, default) for c in caps]
             labels = (torch.tensor([q for q, _ in ql]), torch.tensor([k for _, k in ql]))
-        shape = (len(caps), cfg.get("channels", 4), 32, 32)
+        size = cfg.get("image_size", 32)
+        shape = (len(caps), cfg.get("channels", 4), size, size)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=args.amp and device.type == "cuda"):
             if dpm is not None:
                 return sample_images(unet, text, dpm, caps, 1, args.num_steps, args.guidance_scale,
-                                     seed=next(batch_seed), channels=shape[1], labels=labels)
+                                     seed=next(batch_seed), channels=shape[1], size=size, labels=labels)
             return heun_sample(unet, text, edm, shape, device, args.num_steps, caps, args.guidance_scale, None,
                                cfg.get("sigma_min", 0.002), cfg.get("sigma_max", 80.0), cfg.get("rho", 7.0),
                                labels=labels)

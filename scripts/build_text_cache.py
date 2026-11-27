@@ -43,7 +43,8 @@ def main():
     ap.add_argument("config")
     ap.add_argument("--set", nargs="*", default=[], help="key=value overrides (YAML values)")
     ap.add_argument("--train_subset", action="store_true", help="only the images the config trains on (smoke tests)")
-    ap.add_argument("--prompt_files", nargs="*", default=["curation/prompt_grid.txt", "curation/text_prompts.txt"])
+    ap.add_argument("--prompt_files", nargs="*", default=["curation/prompt_grid.txt", "curation/text_prompts.txt",
+                                                         "curation/text_prompts_typed.txt"])
     ap.add_argument("--image_lists", nargs="*", default=["curation/holdout.txt"],
                     help="lists of image paths whose sidecar captions are added (skipped with --train_subset)")
     ap.add_argument("--max_batch_tokens", type=int, default=16000, help="padded tokens per LLM batch")

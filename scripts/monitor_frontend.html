@@ -2,786 +2,1366 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>sprite32 monitor</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231a1a19'/%3E%3Cpath fill='%233987e5' d='M1 5h2v2H1zM3 3h2v2H3zM5 1h2v2H5z'/%3E%3C/svg%3E">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #0e0e10;
-    --surface: #18181b;
-    --surface2: #1e1e22;
-    --border: #2a2a2e;
-    --text: #e4e4e7;
-    --text-dim: #71717a;
-    --accent: #818cf8;
-    --accent-dim: rgba(129, 140, 248, 0.15);
-    --green: #4ade80;
-    --red: #f87171;
-    --yellow: #fbbf24;
-    --radius: 8px;
+    color-scheme: light;
+    --bg: #f3f3f0;
+    --surface: #fcfcfb;
+    --surface2: #efeeea;
+    --border: #e0dfd9;
+    --grid: #e8e7e1;
+    --axis: #c9c8c1;
+    --text: #0b0b0b;
+    --text2: #52514e;
+    --muted: #807f79;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --good: #0ca30c;
+    --warn: #fab219;
+    --crit: #d03b3b;
+    --good-text: #006300;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    --radius: 12px;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #101010;
+      --surface: #1a1a19;
+      --surface2: #252523;
+      --border: #30302d;
+      --grid: #2a2a27;
+      --axis: #4a4a45;
+      --text: #f0efec;
+      --text2: #c3c2b7;
+      --muted: #8f8e86;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --good-text: #0ca30c;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101010;
+    --surface: #1a1a19;
+    --surface2: #252523;
+    --border: #30302d;
+    --grid: #2a2a27;
+    --axis: #4a4a45;
+    --text: #f0efec;
+    --text2: #c3c2b7;
+    --muted: #8f8e86;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --good-text: #0ca30c;
+    --shadow: none;
   }
 
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
     min-height: 100vh;
+    overflow-x: clip;
+    font-variant-numeric: tabular-nums;
   }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+  [hidden] { display: none !important; }
 
-  .container {
-    max-width: 1280px;
+  .wrap {
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 24px 20px;
+    padding: 12px max(14px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
 
   /* Header */
   header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-top: env(safe-area-inset-top);
   }
-
-  header h1 {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-  }
-
-  header h1 span { color: var(--text-dim); font-weight: 400; }
-
-  select {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 8px 12px;
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    min-width: 180px;
-  }
-
-  select:focus { outline: none; border-color: var(--accent); }
-
-  /* Status bar */
-  .status-bar {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  @media (max-width: 900px) {
-    .status-bar {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  @media (max-width: 500px) {
-    .status-bar {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 10px 12px;
+  header h1 { font-size: 17px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+  header h1 span { color: var(--muted); font-weight: 400; }
+  header select {
+    flex: 1 1 auto;
     min-width: 0;
-  }
-
-  .stat-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-dim);
-    margin-bottom: 2px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-  }
-
-  .stat-value {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    white-space: nowrap;
-    overflow: hidden;
+    max-width: 320px;
+    margin-left: auto;
+    height: 38px;
+    padding: 0 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
     text-overflow: ellipsis;
   }
-
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--red);
-    display: inline-block;
+  .icon-btn {
+    flex: none;
+    height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text2);
   }
 
-  .pulse-dot.active {
-    background: var(--green);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  /* Chart */
-  .chart-container {
+  .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 24px;
-    position: relative;
-    height: 340px;
-  }
-
-  .chart-container canvas { width: 100% !important; }
-
-  /* Gallery */
-  .gallery-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    box-shadow: var(--shadow);
+    padding: 14px;
     margin-bottom: 12px;
+    min-width: 0;
   }
-
-  .gallery-header h2 {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-dim);
-  }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-  }
-
-  .sample-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.15s;
-  }
-
-  .sample-card:hover { border-color: var(--accent); }
-
-  .sample-card img {
-    width: 100%;
-    display: block;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
-
-  .sample-card .sample-label {
-    padding: 6px 10px;
-    font-size: 11px;
-    color: var(--text-dim);
-    border-top: 1px solid var(--border);
-  }
-
-  /* Lightbox */
-  .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
-  .lightbox.open { display: flex; }
-
-  .lightbox img {
-    max-width: 90vw;
-    max-height: 90vh;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    border-radius: var(--radius);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-
-  /* Progress bar */
-  .progress-wrap {
+  section > h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin: 20px 2px 8px;
     display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  section > h2 small { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .sub { font-size: 12px; color: var(--muted); }
+  .empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
+
+  /* Summary */
+  .state-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pill {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-
-  .progress-bar {
-    flex: 1;
-    height: 6px;
+    gap: 7px;
+    height: 26px;
+    padding: 0 11px 0 9px;
+    border-radius: 13px;
     background: var(--surface2);
-    border-radius: 3px;
-    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
   }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+  .pill[data-state="training"] .dot { background: var(--good); animation: pulse 2s ease-in-out infinite; }
+  .pill[data-state="benchmarking"] .dot { background: var(--warn); animation: pulse 2s ease-in-out infinite; }
+  .pill[data-state="finished"] .dot { background: var(--s1); }
+  .pill[data-state="stopped"] .dot, .pill[data-state="offline"] .dot { background: var(--crit); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
+  .state-row .sub:last-child { margin-left: auto; }
 
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    transition: width 0.5s ease;
-    width: 0%;
-  }
+  .hero { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .hero-step { font-size: 30px; font-weight: 680; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+  .hero-step small { font-size: 15px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .hero-pct { font-size: 22px; font-weight: 600; color: var(--text2); white-space: nowrap; }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface2); margin: 10px 0 6px; }
+  .bar-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 5px; background: var(--s1); transition: width .6s ease; }
+  .bar-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--axis); }
+  .bar-tick.done { background: var(--text2); }
 
-  .progress-text {
-    font-size: 11px;
-    color: var(--text-dim);
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  @media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 980px) { .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .tile { background: var(--surface2); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+  .tile-label { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .tile-value { font-size: 20px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile-value small { font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .tile-sub { font-size: 12px; color: var(--text2); overflow-wrap: anywhere; }
+  .meter { height: 4px; border-radius: 2px; background: var(--border); margin-top: 5px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--s1); border-radius: 2px; transition: width .6s ease; }
+
+  /* Chips */
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+  .chips.scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 13px;
+    color: var(--text2);
     white-space: nowrap;
   }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 600; }
 
-  /* Empty states */
-  .empty {
-    text-align: center;
-    color: var(--text-dim);
-    padding: 40px 20px;
-    font-size: 14px;
-  }
-
-  .empty code {
-    background: var(--surface2);
-    padding: 2px 6px;
-    border-radius: 4px;
+  /* Charts */
+  .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .chart-grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+  .chart-grid .card { margin-bottom: 0; }
+  .chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .chart-head h3 { font-size: 14px; font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend b { color: var(--text); font-weight: 600; }
+  .key { display: inline-block; width: 14px; height: 0; border-top: 2px solid; border-radius: 1px; flex: none; }
+  .plot { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .plot svg { display: block; width: 100%; overflow: visible; }
+  .plot text { font-size: 11px; fill: var(--muted); font-family: inherit; }
+  .plot .gridline { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+  .plot .zero { stroke: var(--axis); }
+  .plot .cross { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+  .plot path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .plot circle { stroke: var(--surface); stroke-width: 2; }
+  .tip {
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .16);
+    padding: 6px 9px;
     font-size: 12px;
+    white-space: nowrap;
   }
+  .tip div { display: flex; align-items: center; gap: 6px; color: var(--text2); }
+  .tip div:first-child { color: var(--muted); margin-bottom: 2px; }
+  .tip b { color: var(--text); font-weight: 650; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 0 -14px; padding: 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 8px 5px; white-space: nowrap; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .03em; vertical-align: bottom; white-space: normal; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr.sel td { background: var(--surface2); }
+  tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--s1); padding-left: 8px; }
+  tbody tr[data-name] { cursor: pointer; }
+  td:first-child { font-weight: 600; }
+  .delta { font-size: 11px; color: var(--muted); margin-left: 4px; }
+
+  details { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--text2); padding: 4px 0; min-height: 30px; }
+  details pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text2); margin-top: 6px; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0 22px; margin-top: 4px; }
+  .kv div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .kv span { color: var(--text2); overflow-wrap: anywhere; }
+  .kv b { font-weight: 600; white-space: nowrap; }
+
+  /* Images */
+  .pix { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+  .shot {
+    margin: 10px -14px 0;
+    padding: 0 14px;
+    max-height: 440px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shot img { display: block; max-width: none; cursor: zoom-in; border-radius: 4px; background: var(--surface2); }
+  .shot-note { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper .nav {
+    flex: none;
+    width: 46px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .stepper .nav:disabled { opacity: .35; cursor: default; }
+  .stepper .where { flex: 1; text-align: center; min-width: 0; }
+  .stepper .where b { display: block; font-size: 17px; font-weight: 650; }
+  input[type="range"] { width: 100%; margin: 12px 0 2px; accent-color: var(--s1); height: 24px; }
+  .preview {
+    display: block;
+    width: 100%;
+    max-width: 684px;
+    margin: 8px auto 0;
+    aspect-ratio: 1;
+    background: var(--surface2);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+    cursor: zoom-in;
+  }
+  .preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8, 8, 8, .96); display: flex; flex-direction: column; color: #f0efec; }
+  .lb-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+  }
+  .lb-title { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c3c2b7; }
+  .lb-bar button {
+    flex: none;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 9px;
+    border-radius: 10px;
+    border: 1px solid #3a3a37;
+    background: #1f1f1e;
+    color: #f0efec;
+    font-size: 15px;
+  }
+  .lb-bar button:disabled { opacity: .35; }
+  .lb-zoom { min-width: 44px; text-align: center; font-size: 13px; color: #c3c2b7; }
+  .lb-body { flex: 1; overflow: auto; display: flex; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
+  .lb-body img { margin: auto; display: block; flex: none; max-width: none; }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
   <header>
     <h1>sprite32 <span>monitor</span></h1>
-    <select id="run-select">
-      <option value="">loading runs...</option>
-    </select>
+    <select id="run-select" aria-label="Training run"><option value="">loading…</option></select>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Colour theme">Auto</button>
   </header>
 
-  <div class="status-bar">
-    <div class="stat-card">
-      <div class="stat-label"><span class="pulse-dot" id="active-dot"></span> Step</div>
-      <div class="stat-value" id="stat-step">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Loss</div>
-      <div class="stat-value" id="stat-loss">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Learning Rate</div>
-      <div class="stat-value" id="stat-lr">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Speed</div>
-      <div class="stat-value" id="stat-speed">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Val Loss</div>
-      <div class="stat-value" id="stat-val-loss">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">FID</div>
-      <div class="stat-value" id="stat-fid">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">ETA</div>
-      <div class="stat-value" id="stat-eta">—</div>
-    </div>
-  </div>
+  <div id="no-runs" class="card empty" hidden>No training runs found in the output directory.</div>
 
-  <div class="progress-wrap" id="progress-wrap" style="display:none">
-    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-    <span class="progress-text" id="progress-text"></span>
-  </div>
+  <main id="main" hidden>
+    <!-- 1. summary -->
+    <div class="card" id="summary">
+      <div class="state-row">
+        <span class="pill" id="pill" data-state=""><i class="dot"></i><span id="pill-text">Loading</span></span>
+        <span class="sub" id="log-age"></span>
+        <span class="sub" id="updated"></span>
+      </div>
+      <div class="hero">
+        <div class="hero-step"><span id="hero-step">—</span> <small id="hero-total"></small></div>
+        <div class="hero-pct" id="hero-pct"></div>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="bar-fill" id="bar-fill"></div></div>
+      <div class="sub" id="next-line"></div>
+      <div class="tiles">
+        <div class="tile"><div class="tile-label">ETA</div><div class="tile-value" id="t-eta">—</div><div class="tile-sub" id="t-eta-sub"></div></div>
+        <div class="tile"><div class="tile-label">Speed</div><div class="tile-value" id="t-speed">—</div><div class="tile-sub" id="t-speed-sub"></div></div>
+        <div class="tile"><div class="tile-label">Held-out loss</div><div class="tile-value" id="t-val">—</div><div class="tile-sub" id="t-val-sub"></div></div>
+        <div class="tile"><div class="tile-label">Training loss</div><div class="tile-value" id="t-loss">—</div><div class="tile-sub" id="t-loss-sub"></div></div>
+        <div class="tile"><div class="tile-label">Latest FID</div><div class="tile-value" id="t-fid">—</div><div class="tile-sub" id="t-fid-sub"></div></div>
+        <div class="tile" id="tile-gpu"><div class="tile-label">GPU</div><div class="tile-value" id="t-gpu">—</div><div class="tile-sub" id="t-gpu-sub"></div><div class="meter" id="gpu-meter" title="GPU memory"><i></i></div></div>
+      </div>
+    </div>
 
-  <div class="chart-container">
-    <canvas id="loss-chart"></canvas>
-  </div>
+    <!-- 2. benchmarks -->
+    <section id="sec-bench">
+      <h2>Benchmarks <small id="bench-note"></small></h2>
+      <div id="bench-empty" class="card empty" hidden>No benchmark results for this run yet.</div>
+      <div id="bench-body" hidden>
+        <div class="chart-grid two" id="bench-charts"></div>
+        <div class="card" style="margin-top:12px" id="bench-table-card">
+          <div class="table-wrap"><table id="bench-table"><thead></thead><tbody></tbody></table></div>
+          <div class="sub" style="margin-top:6px">Tap a row to view that export's images below.</div>
+        </div>
+        <div class="card" id="viewer">
+          <div class="chart-head"><h3 id="viewer-title">Export</h3><span class="sub" id="viewer-meta"></span></div>
+          <div class="chips scroll" id="exp-chips" role="group" aria-label="Export"></div>
+          <div class="chips scroll" id="kind-chips" role="group" aria-label="Image" style="margin-top:8px"></div>
+          <div class="shot" id="shot" hidden><img id="shot-img" alt=""></div>
+          <div class="shot-note sub" id="shot-note" hidden><span id="shot-size"></span><span>tap to zoom · swipe sideways</span></div>
+          <details id="prompts" hidden><summary>Prompts in this grid</summary><pre id="prompts-pre"></pre></details>
+          <details id="allmetrics"><summary>All metrics for this export</summary><div class="kv" id="kv"></div></details>
+        </div>
+      </div>
+    </section>
 
-  <div class="chart-container" id="eval-chart-container" style="display:none">
-    <canvas id="eval-chart"></canvas>
-  </div>
+    <!-- 3. previews -->
+    <section id="sec-prev">
+      <h2>Previews <small id="prev-note"></small></h2>
+      <div id="prev-empty" class="card empty" hidden>No preview images for this run yet.</div>
+      <div class="card" id="prev-card" hidden>
+        <div class="stepper">
+          <button class="nav" id="pv-prev" type="button" aria-label="Previous preview">‹</button>
+          <div class="where"><b id="pv-step">—</b><span class="sub" id="pv-pos"></span></div>
+          <button class="nav" id="pv-next" type="button" aria-label="Next preview">›</button>
+          <button class="chip" id="pv-latest" type="button" aria-pressed="true">Latest</button>
+        </div>
+        <input type="range" id="pv-range" min="0" max="0" step="1" value="0" aria-label="Preview step">
+        <button class="preview" id="pv-btn" type="button" aria-label="Zoom preview"><img id="pv-img" class="pix" alt=""></button>
+      </div>
+    </section>
 
-  <div class="gallery-header">
-    <h2>Samples</h2>
-    <span id="sample-count" style="font-size:12px;color:var(--text-dim)"></span>
-  </div>
-  <div class="gallery" id="gallery"></div>
-
-  <div id="empty-msg" class="empty" style="display:none">
-    Select a training run above to view progress.
-  </div>
+    <!-- 4. loss -->
+    <section id="sec-loss">
+      <h2>Loss</h2>
+      <div id="loss-empty" class="card empty" hidden>No training log for this run.</div>
+      <div id="loss-body" hidden>
+        <div class="chips" id="range-chips" role="group" aria-label="Step range" style="margin-bottom:10px">
+          <button class="chip" type="button" data-range="all" aria-pressed="true">All steps</button>
+          <button class="chip" type="button" data-range="100000" aria-pressed="false">Last 100k</button>
+          <button class="chip" type="button" data-range="20000" aria-pressed="false">Last 20k</button>
+        </div>
+        <div class="card" id="val-card">
+          <div class="chart-head"><h3>Held-out loss</h3><span class="sub" id="val-sub"></span></div>
+          <div class="chart" id="ch-val"></div>
+          <div class="sub" style="margin-top:4px">Mean over noise levels, measured at each validation: held-out images vs a sample of training images. A widening gap means overfitting.</div>
+          <details id="sigma-details"><summary>By noise level (latest validation)</summary>
+            <div class="table-wrap"><table id="sigma-table"><thead></thead><tbody></tbody></table></div>
+          </details>
+        </div>
+        <div class="card">
+          <div class="chart-head"><h3>Training loss</h3><span class="sub" id="loss-sub"></span></div>
+          <div class="chart" id="ch-loss"></div>
+          <div class="sub" style="margin-top:4px" id="loss-note"></div>
+        </div>
+        <div class="chart-grid">
+          <div class="card"><div class="chart-head"><h3>Learning rate</h3><span class="sub" id="lr-sub"></span></div><div class="chart" id="ch-lr"></div></div>
+          <div class="card"><div class="chart-head"><h3>Gradient norm</h3><span class="sub" id="gn-sub"></span></div><div class="chart" id="ch-gn"></div></div>
+          <div class="card"><div class="chart-head"><h3>Steps / s</h3><span class="sub" id="sps-sub"></span></div><div class="chart" id="ch-sps"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
 
-<div class="lightbox" id="lightbox">
-  <img id="lightbox-img" src="" alt="Sample enlarged">
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title"></span>
+    <button type="button" id="lb-prev" aria-label="Previous">‹</button>
+    <button type="button" id="lb-next" aria-label="Next">›</button>
+    <button type="button" id="lb-out" aria-label="Zoom out">−</button>
+    <span class="lb-zoom" id="lb-zoom"></span>
+    <button type="button" id="lb-in" aria-label="Zoom in">+</button>
+    <button type="button" id="lb-fit">Fit</button>
+    <button type="button" id="lb-close" aria-label="Close">✕</button>
+  </div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" class="pix" alt=""></div>
 </div>
 
 <script>
-const $ = s => document.querySelector(s);
-const runSelect = $('#run-select');
-const gallery = $('#gallery');
-const lightbox = $('#lightbox');
-const lightboxImg = $('#lightbox-img');
-const emptyMsg = $('#empty-msg');
+'use strict';
+const $ = id => document.getElementById(id);
+const POLL_MS = 5000;        // status + new log records
+const SLOW_EVERY = 6;        // benchmark + preview listings every 6th poll (30 s)
 
-let chart = null;
-let evalChart = null;
-let currentRun = '';
-let lastStep = -1;
-let knownSamples = new Set();
-let pollTimer = null;
-let totalSteps = null;
+const S = {
+  run: '', gen: 0, status: null, statusAt: 0, offline: false,
+  log: { offset: 0, loss: [], val: [], ver: 0 },
+  bench: null, benchSig: '', exp: null, expFollow: true, kind: 'grid',
+  samples: [], pv: -1, pvFollow: true,
+  range: 'all', ticks: 0, timer: null, busy: false,
+};
 
-// --- Chart setup ---
-function initChart() {
-  const ctx = $('#loss-chart').getContext('2d');
-  chart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: [],
-      datasets: [
-        {
-          label: 'Loss (raw)',
-          data: [],
-          borderColor: 'rgba(129, 140, 248, 0.2)',
-          borderWidth: 1,
-          pointRadius: 0,
-          tension: 0,
-          yAxisID: 'y',
-          order: 2,
-        },
-        {
-          label: 'Loss (smoothed)',
-          data: [],
-          borderColor: '#818cf8',
-          borderWidth: 2,
-          pointRadius: 0,
-          tension: 0.3,
-          yAxisID: 'y',
-          order: 1,
-        },
-        {
-          label: 'Learning Rate',
-          data: [],
-          borderColor: 'rgba(251, 191, 36, 0.5)',
-          borderWidth: 1,
-          pointRadius: 0,
-          borderDash: [4, 4],
-          tension: 0.3,
-          yAxisID: 'y1',
-          order: 3,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: {
-          labels: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 11 } }
-        },
-        tooltip: {
-          backgroundColor: '#18181b',
-          titleColor: '#e4e4e7',
-          bodyColor: '#e4e4e7',
-          borderColor: '#2a2a2e',
-          borderWidth: 1,
-          titleFont: { family: "'SF Mono', monospace" },
-          bodyFont: { family: "'SF Mono', monospace" },
-          callbacks: {
-            label: ctx => {
-              const label = ctx.dataset.label || '';
-              const v = ctx.parsed.y;
-              if (label.includes('Learning Rate')) return `${label}: ${v.toExponential(2)}`;
-              return `${label}: ${v.toFixed(6)}`;
-            },
-          },
-        },
-      },
-      scales: {
-        x: {
-          title: { display: true, text: 'Step', color: '#71717a', font: { family: "'SF Mono', monospace", size: 11 } },
-          ticks: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 10 }, maxTicksLimit: 12 },
-          grid: { color: 'rgba(42, 42, 46, 0.5)' },
-        },
-        y: {
-          title: { display: true, text: 'Loss', color: '#71717a', font: { family: "'SF Mono', monospace", size: 11 } },
-          ticks: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 10 } },
-          grid: { color: 'rgba(42, 42, 46, 0.5)' },
-          position: 'left',
-        },
-        y1: {
-          title: { display: true, text: 'LR', color: '#71717a', font: { family: "'SF Mono', monospace", size: 11 } },
-          ticks: {
-            color: '#71717a',
-            font: { family: "'SF Mono', monospace", size: 10 },
-            callback: v => v.toExponential(1),
-          },
-          grid: { drawOnChartArea: false },
-          position: 'right',
-        },
-      },
-    },
-  });
+// ---------------------------------------------------------------- helpers
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+function show(el, on) { if (el.hidden === on) el.hidden = !on; }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const num = v => typeof v === 'number' && isFinite(v);
+const fmtInt = v => num(v) ? Math.round(v).toLocaleString('en-US') : '—';
+function fmtK(v) {
+  if (!num(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e6) return +(v / 1e6).toFixed(2) + 'M';
+  if (a >= 1e3) return +(v / 1e3).toFixed(1) + 'k';
+  return String(Math.round(v));
+}
+function fmtNum(v, digits) { return num(v) ? v.toFixed(digits).replace('-', '−') : '—'; }
+function fmtSigned(v, digits) { return num(v) ? (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(digits) : '—'; }
+function fmtPct(v, digits) { return num(v) ? (v * 100).toFixed(digits == null ? (Math.abs(v) < 0.1 ? 2 : 1) : digits) + '%' : '—'; }
+function fmtLr(v) { return num(v) ? v.toExponential(1).replace('e-', 'e−') : '—'; }
+function fmtDur(s) {
+  if (!num(s)) return '—';
+  s = Math.max(0, s);
+  if (s < 90) return Math.round(s) + 's';
+  const m = Math.round(s / 60);
+  if (m < 60) return m + 'm';
+  const h = Math.floor(m / 60);
+  if (h < 48) return h + 'h ' + String(m % 60).padStart(2, '0') + 'm';
+  return Math.floor(h / 24) + 'd ' + (h % 24) + 'h';
+}
+function fmtClock(date) {
+  const now = new Date();
+  const time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diff = Math.round((day(date) - day(now)) / 86400000);
+  if (diff === 0) return { time, day: 'today' };
+  if (diff === 1) return { time, day: 'tomorrow' };
+  return { time, day: date.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }) };
+}
+function stepOf(file) { const m = /(\d+)/.exec(file); return m ? parseInt(m[1], 10) : null; }
+const enc = encodeURIComponent;
+function fileUrl(run, path, v) { return '/file/' + enc(run) + '/' + path.split('/').map(enc).join('/') + (v ? '?v=' + v : ''); }
+
+async function getJSON(url) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: ctl.signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    return undefined;   // network failure (null = server said no)
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-function initEvalChart() {
-  const ctx = $('#eval-chart').getContext('2d');
-  evalChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: [],
-      datasets: [
-        {
-          label: 'Val Loss',
-          data: [],
-          borderColor: '#4ade80',
-          backgroundColor: 'rgba(74, 222, 128, 0.1)',
-          borderWidth: 2,
-          pointRadius: 4,
-          pointBackgroundColor: '#4ade80',
-          tension: 0.3,
-          yAxisID: 'y',
-        },
-        {
-          label: 'FID',
-          data: [],
-          borderColor: '#f87171',
-          backgroundColor: 'rgba(248, 113, 113, 0.1)',
-          borderWidth: 2,
-          pointRadius: 4,
-          pointBackgroundColor: '#f87171',
-          tension: 0.3,
-          yAxisID: 'y1',
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: {
-          labels: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 11 } }
-        },
-        tooltip: {
-          backgroundColor: '#18181b',
-          titleColor: '#e4e4e7',
-          bodyColor: '#e4e4e7',
-          borderColor: '#2a2a2e',
-          borderWidth: 1,
-          titleFont: { family: "'SF Mono', monospace" },
-          bodyFont: { family: "'SF Mono', monospace" },
-        },
-      },
-      scales: {
-        x: {
-          title: { display: true, text: 'Step', color: '#71717a', font: { family: "'SF Mono', monospace", size: 11 } },
-          ticks: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 10 }, maxTicksLimit: 12 },
-          grid: { color: 'rgba(42, 42, 46, 0.5)' },
-        },
-        y: {
-          title: { display: true, text: 'Val Loss', color: '#4ade80', font: { family: "'SF Mono', monospace", size: 11 } },
-          ticks: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 10 } },
-          grid: { color: 'rgba(42, 42, 46, 0.5)' },
-          position: 'left',
-        },
-        y1: {
-          title: { display: true, text: 'FID', color: '#f87171', font: { family: "'SF Mono', monospace", size: 11 } },
-          ticks: { color: '#71717a', font: { family: "'SF Mono', monospace", size: 10 } },
-          grid: { drawOnChartArea: false },
-          position: 'right',
-        },
-      },
-    },
-  });
+// ---------------------------------------------------------------- theme
+const THEMES = ['auto', 'light', 'dark'];
+function applyTheme(t) {
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  setText($('theme-btn'), t[0].toUpperCase() + t.slice(1));
+  $('theme-btn').dataset.theme = t;
 }
+function storedTheme() { try { const t = localStorage.getItem('sprite32-theme'); return THEMES.includes(t) ? t : 'auto'; } catch (e) { return 'auto'; } }
+applyTheme(storedTheme());
+$('theme-btn').addEventListener('click', () => {
+  const next = THEMES[(THEMES.indexOf($('theme-btn').dataset.theme) + 1) % THEMES.length];
+  try { localStorage.setItem('sprite32-theme', next); } catch (e) { /* private mode */ }
+  applyTheme(next);
+});
 
-// --- EMA smoothing ---
-function emaSmooth(values, alpha = 0.05) {
+// ---------------------------------------------------------------- charts (inline SVG, no library)
+const SVGNS = 'http://www.w3.org/2000/svg';
+let chartSeq = 0;
+const resizeObs = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+  for (const e of entries) {
+    const host = e.target;
+    const w = Math.floor(e.contentRect.width);
+    if (host._w !== w) requestAnimationFrame(() => drawChart(host));
+  }
+}) : null;
+
+function niceStep(span, count) {
+  const raw = span / Math.max(1, count);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / mag;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+}
+function ticksFor(lo, hi, count) {
+  const step = niceStep(hi - lo, count);
   const out = [];
-  let s = values[0] ?? 0;
-  for (const v of values) {
-    s = alpha * v + (1 - alpha) * s;
-    out.push(s);
+  for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + step * 1e-9; i++) out.push(+(i * step).toPrecision(12));
+  return { step, values: out };
+}
+function quantile(sorted, q) {
+  if (!sorted.length) return NaN;
+  const i = (sorted.length - 1) * q, a = Math.floor(i), b = Math.ceil(i);
+  return sorted[a] + (sorted[b] - sorted[a]) * (i - a);
+}
+function nearest(pts, x) {   // pts sorted by x
+  if (!pts.length) return null;
+  let lo = 0, hi = pts.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid][0] < x) lo = mid; else hi = mid; }
+  return Math.abs(pts[lo][0] - x) <= Math.abs(pts[hi][0] - x) ? pts[lo] : pts[hi];
+}
+function ema(pts, alpha) {
+  const out = [];
+  let s = 0, w = 1;                     // bias-corrected, so the start is not dragged toward the first value
+  for (const p of pts) {
+    if (p[1] == null) continue;
+    s = alpha * p[1] + (1 - alpha) * s;
+    w *= 1 - alpha;
+    out.push([p[0], s / (1 - w)]);
   }
   return out;
 }
 
-// --- Data fetching ---
-async function fetchJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) return null;
-  return res.json();
-}
+/* drawChart(host, cfg) — cfg: {
+     series: [{name, color: '--s1', pts: [[x, y]], faint, dots, last}],   one y-axis, always linear
+     h, x0, x1, fmt(v) for tooltip/legend, axisFmt(v, step), zero (include 0), skipX (ignore x < skipX for the y-range), robust (y-range from the 2–98 % band) } */
+function drawChart(host, cfg) {
+  if (cfg) host._cfg = cfg; else cfg = host._cfg;
+  if (!cfg) return;
+  let plot = host._plot;
+  if (!plot) {
+    host._legend = host.appendChild(el('div', 'legend'));
+    plot = host._plot = host.appendChild(el('div', 'plot'));
+    host._svg = plot.appendChild(document.createElementNS(SVGNS, 'svg'));
+    host._tip = plot.appendChild(el('div', 'tip'));
+    host._tip.hidden = true;
+    host._id = 'c' + (++chartSeq);
+    plot.addEventListener('pointermove', e => { host._hx = e.clientX; hoverChart(host); });
+    plot.addEventListener('pointerdown', e => { host._hx = e.clientX; hoverChart(host); });
+    const leave = () => { host._hx = null; hoverChart(host); };
+    plot.addEventListener('pointerleave', leave);
+    plot.addEventListener('pointercancel', leave);
+    if (resizeObs) resizeObs.observe(host);
+  }
+  const W = Math.floor(host.clientWidth);
+  host._w = W;
+  if (W < 60) return;
+  const H = cfg.h || 180;
+  const series = cfg.series.filter(s => s.pts && s.pts.length);
+  const svg = host._svg;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('height', H);
 
-async function loadRuns() {
-  const runs = await fetchJSON('/api/runs');
-  if (!runs) return;
+  // legend: every series, with its latest value; identity is never colour alone
+  const legendSig = cfg.series.length < 2 ? '' : series.map(s => s.name + '|' + s.color + '|' + (s.last == null ? '' : cfg.fmt(s.last))).join(';');
+  if (host._legendSig !== legendSig) {
+    host._legendSig = legendSig;
+    host._legend.textContent = '';
+    if (legendSig) for (const s of series) {
+      const item = el('span');
+      const key = el('i', 'key');
+      key.style.borderColor = `var(${s.color})`;
+      if (s.faint) key.style.opacity = '.45';
+      item.append(key, document.createTextNode(s.name));
+      if (s.last != null) item.append(el('b', '', cfg.fmt(s.last)));
+      host._legend.append(item);
+    }
+    show(host._legend, !!legendSig);
+  }
 
-  runSelect.innerHTML = '';
-  if (runs.length === 0) {
-    runSelect.innerHTML = '<option value="">no runs found</option>';
-    emptyMsg.style.display = 'block';
-    emptyMsg.innerHTML = 'No training runs found in <code>outputs/</code>.';
+  if (!series.length) {
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">no data</text>`;
+    host._st = null;
     return;
   }
 
-  runSelect.innerHTML = '<option value="">select a run</option>';
-  for (const r of runs) {
-    const opt = document.createElement('option');
-    opt.value = r.name;
-    let tag = '';
-    if (r.has_log && r.has_samples) tag = ' (log + samples)';
-    else if (r.has_log) tag = ' (log only)';
-    else tag = ' (samples only)';
-    opt.textContent = r.name + tag;
-    runSelect.appendChild(opt);
-  }
+  // x domain
+  let x0 = cfg.x0, x1 = cfg.x1;
+  if (x0 == null) x0 = Math.min(...series.map(s => s.pts[0][0]));
+  if (x1 == null) x1 = Math.max(...series.map(s => s.pts[s.pts.length - 1][0]));
+  if (x1 <= x0) { const pad = Math.max(1, Math.abs(x0) * 0.25); x0 -= pad; x1 += pad; }
+  const vis = series.map(s => s.pts.filter(p => p[0] >= x0 && p[0] <= x1 && num(p[1])));
 
-  // Auto-select the most recently updated run
-  if (runs.length > 0) {
-    const latest = runs.reduce((a, b) => ((b.mtime || 0) > (a.mtime || 0) ? b : a));
-    runSelect.value = latest.name;
-    selectRun(latest.name);
+  // y domain: the main series decide; faint (raw) series may only widen it to their 2–98 % band
+  const skip = cfg.skipX != null ? cfg.skipX : -Infinity;
+  const ysOf = (i, from) => vis[i].filter(p => p[0] >= from).map(p => p[1]);
+  let main = [], faint = [];
+  series.forEach((s, i) => { (s.faint ? faint : main).push(...ysOf(i, skip)); });
+  if (!main.length && !faint.length) series.forEach((s, i) => { (s.faint ? faint : main).push(...ysOf(i, -Infinity)); });
+  let y0 = Infinity, y1 = -Infinity;
+  if (main.length && cfg.robust && main.length > 20) { main.sort((a, b) => a - b); y0 = quantile(main, 0.02); y1 = quantile(main, 0.98); }
+  else if (main.length) { y0 = Math.min(...main); y1 = Math.max(...main); }
+  if (faint.length) {
+    faint.sort((a, b) => a - b);
+    y0 = Math.min(y0, quantile(faint, main.length ? 0.02 : 0));
+    y1 = Math.max(y1, quantile(faint, main.length ? 0.98 : 1));
+  }
+  if (!isFinite(y0)) { y0 = 0; y1 = 1; }
+  if (cfg.zero) { y0 = Math.min(y0, 0); y1 = Math.max(y1, 0); }
+  if (y1 - y0 < 1e-12) { const pad = Math.abs(y0) * 0.05 || 1; y0 -= pad; y1 += pad; }
+  else { const pad = (y1 - y0) * 0.08; if (!(cfg.zero && y0 === 0)) y0 -= pad; y1 += pad; }
+
+  const yt = ticksFor(y0, y1, H < 150 ? 3 : 4);
+  const decimals = Math.min(8, Math.max(0, -Math.floor(Math.log10(yt.step) + 1e-9)));
+  const axisFmt = cfg.axisFmt || (v => (Math.abs(v) < 1e-12 ? '0' : v.toFixed(decimals).replace('-', '−')));
+  const yLabels = yt.values.map(v => axisFmt(v, yt.step));
+  const m = { l: Math.max(30, 9 + 6.2 * Math.max(...yLabels.map(t => t.length))), r: 10, t: 8, b: 20 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const sx = x => m.l + (x - x0) / (x1 - x0) * pw;
+  const sy = y => m.t + (1 - (y - y0) / (y1 - y0)) * ph;
+  const xt = ticksFor(x0, x1, pw < 330 ? 3 : pw < 560 ? 5 : 8);
+
+  let g = `<defs><clipPath id="${host._id}"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath></defs>`;
+  yt.values.forEach((v, i) => {
+    const y = Math.round(sy(v)) + 0.5;
+    g += `<line class="gridline${Math.abs(v) < 1e-12 && y0 < 0 ? ' zero' : ''}" x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}"/>`;
+    g += `<text x="${m.l - 6}" y="${y + 3.5}" text-anchor="end">${yLabels[i]}</text>`;
+  });
+  xt.values.forEach(v => {
+    const x = sx(v);
+    const anchor = x < m.l + 14 ? 'start' : x > W - m.r - 14 ? 'end' : 'middle';
+    g += `<text x="${x.toFixed(1)}" y="${H - 5}" text-anchor="${anchor}">${fmtK(v)}</text>`;
+  });
+  let dots = '';
+  g += `<g clip-path="url(#${host._id})">`;
+  series.forEach((s, i) => {
+    const pts = vis[i];
+    if (!pts.length) return;
+    let d = '';
+    if (pts.length > pw * 3) {          // more points than pixels: draw each pixel column's min–max
+      let col = null, lo = 0, hi = 0, first = 0, last = 0;
+      const flush = () => { if (col == null) return; const x = m.l + col; d += `${d ? 'L' : 'M'}${x} ${sy(first).toFixed(1)}L${x} ${sy(lo).toFixed(1)}L${x} ${sy(hi).toFixed(1)}L${x} ${sy(last).toFixed(1)}`; };
+      for (const p of pts) {
+        const c = Math.round(sx(p[0]) - m.l);
+        if (c !== col) { flush(); col = c; lo = hi = first = p[1]; }
+        lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); last = p[1];
+      }
+      flush();
+    } else {
+      for (const p of pts) d += `${d ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)}`;
+    }
+    g += `<path d="${d}" style="stroke:var(${s.color})" stroke-width="${s.faint ? 1 : 2}"${s.faint ? ' opacity=".4"' : ''}/>`;
+    if (s.dots && pts.length <= pw / 9) for (const p of pts) dots += `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="4" style="fill:var(${s.color})"/>`;
+  });
+  g += `</g>${dots}<g class="hover"></g>`;
+  svg.innerHTML = g;
+  host._st = { series, vis, sx, sy, x0, x1, m, W, H, pw, cfg };
+  hoverChart(host);
+}
+
+function hoverChart(host) {
+  const st = host._st, tip = host._tip;
+  const layer = host._svg.querySelector('.hover');
+  if (!st || host._hx == null || !layer) { tip.hidden = true; if (layer) layer.innerHTML = ''; return; }
+  const rect = host._plot.getBoundingClientRect();
+  const px = Math.min(st.W - st.m.r, Math.max(st.m.l, host._hx - rect.left));
+  const xv = st.x0 + (px - st.m.l) / st.pw * (st.x1 - st.x0);
+  let best = null;                       // snap to the nearest x that has data (main series first)
+  const snapTo = st.series.some(s => !s.faint) ? st.series.map((s, i) => s.faint ? [] : st.vis[i]) : st.vis;
+  for (const pts of snapTo) { const p = nearest(pts, xv); if (p && (best == null || Math.abs(p[0] - xv) < Math.abs(best - xv))) best = p[0]; }
+  if (best == null) { tip.hidden = true; layer.innerHTML = ''; return; }
+  const bx = st.sx(best);
+  let g = `<line class="cross" x1="${bx.toFixed(1)}" x2="${bx.toFixed(1)}" y1="${st.m.t}" y2="${st.H - st.m.b}"/>`;
+  tip.textContent = '';
+  tip.append(el('div', '', 'step ' + fmtInt(best)));
+  st.series.forEach((s, i) => {
+    const p = nearest(st.vis[i], best);
+    if (!p || Math.abs(st.sx(p[0]) - bx) > 6) return;
+    if (!s.faint) g += `<circle cx="${bx.toFixed(1)}" cy="${st.sy(p[1]).toFixed(1)}" r="4" style="fill:var(${s.color})"/>`;
+    const row = el('div');
+    const key = el('i', 'key');
+    key.style.borderColor = `var(${s.color})`;
+    if (s.faint) key.style.opacity = '.45';
+    row.append(key, el('b', '', st.cfg.fmt(p[1])), document.createTextNode(s.name));
+    tip.append(row);
+  });
+  layer.innerHTML = g;
+  tip.hidden = false;
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.round(bx + 12 + tw > st.W ? Math.max(0, bx - 12 - tw) : bx + 12) + 'px';
+}
+document.addEventListener('pointerdown', e => {   // touch: a tap elsewhere dismisses an open tooltip
+  for (const host of document.querySelectorAll('.chart')) if (host._hx != null && !host.contains(e.target)) { host._hx = null; hoverChart(host); }
+});
+
+// ---------------------------------------------------------------- summary
+function renderStatus() {
+  const st = S.status;
+  const pill = $('pill');
+  if (!st) return;
+  const state = S.offline ? 'offline' : st.state;
+  const labels = { training: 'Training', benchmarking: 'Benchmarking', finished: 'Finished', stopped: 'Stopped', empty: 'No log', offline: 'Monitor unreachable' };
+  pill.dataset.state = state;
+  setText($('pill-text'), labels[state] || state);
+  const age = st.log_age_s == null ? null : st.log_age_s + (Date.now() - S.statusAt) / 1000;
+  setText($('log-age'), age == null ? '' : 'log written ' + (age < 5 ? 'just now' : fmtDur(age) + ' ago'));
+  setText($('updated'), S.offline ? 'last update ' + new Date(S.statusAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : 'updated ' + new Date(S.statusAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+
+  const step = st.step, total = st.total_steps;
+  setText($('hero-step'), fmtInt(step));
+  setText($('hero-total'), total ? '/ ' + fmtInt(total) : (step != null ? 'steps' : ''));
+  const pct = num(step) && total ? Math.min(100, step / total * 100) : null;
+  setText($('hero-pct'), pct == null ? '' : pct.toFixed(1) + '%');
+  show($('bar'), pct != null);
+  if (pct != null) {
+    $('bar-fill').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', pct.toFixed(1));
+    const marks = (st.export_steps || []).filter(s => s > 0 && s < total);
+    const sig = marks.join(',') + '|' + marks.filter(s => s <= step).length + '|' + total;
+    if ($('bar').dataset.sig !== sig) {
+      $('bar').dataset.sig = sig;
+      $('bar').querySelectorAll('.bar-tick').forEach(t => t.remove());
+      for (const s of marks) { const t = el('i', 'bar-tick' + (s <= step ? ' done' : '')); t.style.left = (s / total * 100) + '%'; $('bar').append(t); }
+    }
+  }
+  document.title = (pct != null ? pct.toFixed(0) + '% · ' : '') + st.name + ' · sprite32';
+
+  // one line under the bar: what the run is doing / what comes next
+  let next = '';
+  if (state === 'benchmarking') {
+    const r = st.bench_running;
+    next = 'Benchmarking the step ' + fmtK(step) + ' export' + (r ? ' — ' + fmtDur(r.elapsed_s + (Date.now() - S.statusAt) / 1000) + ' so far' : '')
+      + (st.eta_parts && st.eta_parts.bench_avg_s ? ' (usually ~' + fmtDur(st.eta_parts.bench_avg_s) + ')' : '') + '; training is paused.';
+  } else if (state === 'stopped') {
+    next = 'No log record for ' + fmtDur(age) + ' — training does not appear to be running' + (total && step < total ? ' (it stopped before the last step).' : '.');
+  } else if (state === 'training' && st.next_bench_step && st.speed) {
+    next = 'Next benchmark at ' + fmtK(st.next_bench_step) + ' · in about ' + fmtDur((st.next_bench_step - step) / st.speed)
+      + ((st.export_steps || []).length ? ' · marks on the bar are benchmark steps' : '');
+  }
+  setText($('next-line'), next);
+
+  // ETA
+  const p = st.eta_parts;
+  if (state === 'finished') { setText($('t-eta'), 'Done'); setText($('t-eta-sub'), st.train_time_s ? fmtDur(st.train_time_s) + ' of training' : ''); }
+  else if (num(st.eta_s) && (state === 'training' || state === 'benchmarking')) {
+    const c = fmtClock(new Date(S.statusAt + st.eta_s * 1000));
+    setText($('t-eta'), c.time);
+    let sub = c.day + ' · in ' + fmtDur(st.eta_s);
+    if (p && p.bench_left) sub += p.bench_avg_s ? ' · incl. ' + p.bench_left + ' benchmark' + (p.bench_left > 1 ? 's' : '') + ' (~' + fmtDur(p.bench_avg_s) + ' each)' : ' · plus ' + p.bench_left + ' benchmark' + (p.bench_left > 1 ? 's' : '') + ' (not timed yet)';
+    setText($('t-eta-sub'), sub);
+  } else { setText($('t-eta'), '—'); setText($('t-eta-sub'), state === 'stopped' && num(st.eta_s) ? fmtDur(st.eta_s) + ' of work left' : ''); }
+
+  setText($('t-speed'), num(st.speed) ? st.speed.toFixed(2) : '—');
+  if (num(st.speed)) $('t-speed').append(' ', el('small', '', 'steps/s'));
+  setText($('t-speed-sub'), num(st.train_time_s) ? fmtDur(st.train_time_s) + ' training so far' : '');
+
+  setText($('t-val'), fmtNum(st.val_loss, 4));
+  let vs = '';
+  if (num(st.val_loss)) {
+    if (num(st.val_train_loss)) vs = 'train ' + fmtNum(st.val_train_loss, 4) + ' · gap ' + fmtSigned(st.val_loss - st.val_train_loss, 4) + ' · ';
+    vs += 'at ' + fmtK(st.val_step);
+  }
+  setText($('t-val-sub'), vs);
+
+  setText($('t-loss'), fmtNum(num(st.loss_avg) ? st.loss_avg : st.loss, 4));
+  setText($('t-loss-sub'), num(st.loss) ? 'mean of last 1k steps · lr ' + fmtLr(st.lr) : '');
+
+  const gpu = st.gpu && st.gpu[0];
+  show($('tile-gpu'), !!gpu);
+  if (gpu) {
+    setText($('t-gpu'), num(gpu.util) ? gpu.util.toFixed(0) + '%' : '—');
+    const bits = [];
+    if (num(gpu.mem_used) && num(gpu.mem_total)) bits.push((gpu.mem_used / 1024).toFixed(1) + ' / ' + (gpu.mem_total / 1024).toFixed(1) + ' GB');
+    if (num(gpu.temp)) bits.push(gpu.temp.toFixed(0) + '°C');
+    if (num(gpu.power)) bits.push(gpu.power.toFixed(0) + ' W');
+    setText($('t-gpu-sub'), bits.join(' · '));
+    $('gpu-meter').firstElementChild.style.width = (num(gpu.mem_used) && gpu.mem_total ? Math.min(100, gpu.mem_used / gpu.mem_total * 100) : 0) + '%';
   }
 }
+
+// ---------------------------------------------------------------- benchmarks
+// metric lookup: exact key, else "<key>_g<guidance>" (results.txt names FID/CLIP rows "long_g3.0"), else summary.json
+function metric(exp, key) {
+  const m = exp.metrics || {};
+  if (num(m[key])) return m[key];
+  const re = new RegExp('^' + key + '_g[\\d.]+$');
+  for (const k in m) if (re.test(k) && num(m[k])) return m[k];
+  const s = exp.summary || {};
+  return num(s[key]) ? s[key] : null;
+}
+const f2 = v => fmtNum(v, 2), fp = v => fmtPct(v);
+const BENCH_CHARTS = [
+  { id: 'fid', title: 'FID', sub: 'lower is better', fmt: f2, series: [['fid_long', 'long captions'], ['fid_short', 'short captions']] },
+  { id: 'text', title: 'Text rendered exactly', sub: 'higher is better', fmt: fp, pct: true, zero: true, series: [['text_exact', 'all'], ['text_site_exact', 'site'], ['text_typed_exact', 'typed']] },
+  { id: 'copy', title: 'Near-copies of real images', sub: 'lower is better', fmt: fp, pct: true, zero: true, series: [['copy_train_near', 'of training set'], ['copy_holdout_near', 'of held-out set']] },
+  { id: 'clip', title: 'CLIP score', sub: 'higher is better', fmt: f2, series: [['clip_long', 'long captions'], ['clip_short', 'short captions']] },
+];
+const BENCH_COLS = [
+  ['fid_long', 'FID long', f2], ['fid_short', 'FID short', f2], ['text_exact', 'Text exact', fp],
+  ['copy_train_near', 'Copy train', fp], ['clip_long', 'CLIP long', f2], ['seed_rmse', 'Seed RMSE', v => fmtNum(v, 1)],
+];
+const COLORS = ['--s1', '--s2', '--s3'];
+const expLabel = e => e.step != null ? fmtK(e.step) : e.name;
+
+function renderBench() {
+  const b = S.bench;
+  const exps = b ? b.exports : [];
+  const withData = exps.filter(e => Object.keys(e.metrics || {}).length || e.summary);
+  show($('bench-empty'), !exps.length);
+  show($('bench-body'), !!exps.length);
+  const running = S.status && S.status.state === 'benchmarking';
+  setText($('bench-note'), exps.length ? exps.length + ' export' + (exps.length > 1 ? 's' : '') + (running ? ' · one running now' : '') : (running ? 'first one running now' : ''));
+  if (!exps.length) return;
+
+  // charts
+  const grid = $('bench-charts');
+  for (const def of BENCH_CHARTS) {
+    let card = $('bc-' + def.id);
+    const series = def.series.map(([key, name], i) => {
+      const pts = withData.filter(e => e.step != null && metric(e, key) != null).map(e => [e.step, metric(e, key)]);
+      return { name, color: COLORS[i], pts, dots: true, last: pts.length ? pts[pts.length - 1][1] : null };
+    });
+    const any = series.some(s => s.pts.length);
+    if (!card) {
+      card = el('div', 'card');
+      card.id = 'bc-' + def.id;
+      const head = el('div', 'chart-head');
+      head.append(el('h3', '', def.title), el('span', 'sub', def.sub));
+      card.append(head, el('div', 'chart'));
+      grid.append(card);
+    }
+    show(card, any);
+    if (any) drawChart(card.lastElementChild, { series, h: 150, fmt: def.fmt, zero: def.zero, axisFmt: def.pct ? (v, step) => (v * 100).toFixed(step < 0.01 ? 1 : 0) + '%' : null });
+  }
+
+  // table: one row per export
+  const cols = BENCH_COLS.filter(c => withData.some(e => metric(e, c[0]) != null));
+  show($('bench-table-card'), !!cols.length);
+  const thead = $('bench-table').tHead, tbody = $('bench-table').tBodies[0];
+  thead.textContent = '';
+  tbody.textContent = '';
+  const hr = thead.insertRow();
+  hr.append(el('th', '', 'Step'), ...cols.map(c => el('th', '', c[1])));
+  for (const e of exps) {
+    const tr = tbody.insertRow();
+    tr.dataset.name = e.name;
+    tr.append(el('td', '', expLabel(e)), ...cols.map(c => el('td', '', metric(e, c[0]) == null ? '—' : c[2](metric(e, c[0])))));
+  }
+
+  // viewer
+  if (S.expFollow || !exps.some(e => e.name === S.exp)) S.exp = exps[exps.length - 1].name;
+  const chips = $('exp-chips');
+  chips.textContent = '';
+  for (const e of exps) {
+    const c = el('button', 'chip', expLabel(e));
+    c.type = 'button';
+    c.dataset.name = e.name;
+    chips.append(c);
+  }
+  renderViewer();
+}
+
+function renderViewer() {
+  const exps = S.bench ? S.bench.exports : [];
+  const i = exps.findIndex(e => e.name === S.exp);
+  if (i < 0) return;
+  const exp = exps[i], prev = exps[i - 1];
+  for (const c of $('exp-chips').children) c.setAttribute('aria-pressed', String(c.dataset.name === S.exp));
+  for (const tr of $('bench-table').tBodies[0].rows) tr.classList.toggle('sel', tr.dataset.name === S.exp);
+  const pressed = $('exp-chips').querySelector('[aria-pressed="true"]');
+  if (pressed && pressed.scrollIntoView && S._expScrolled !== S.exp) { S._expScrolled = S.exp; $('exp-chips').scrollLeft = pressed.offsetLeft - 60; }
+  setText($('viewer-title'), 'Export at step ' + (exp.step != null ? fmtInt(exp.step) : exp.name));
+  setText($('viewer-meta'), exp.started && exp.done ? 'benchmark took ' + fmtDur(exp.done - exp.started) : '');
+
+  const kinds = $('kind-chips');
+  kinds.textContent = '';
+  if (!exp.images.some(im => im.kind === S.kind)) S.kind = exp.images.length ? exp.images[0].kind : null;
+  for (const im of exp.images) {
+    const c = el('button', 'chip', im.title);
+    c.type = 'button';
+    c.dataset.kind = im.kind;
+    c.setAttribute('aria-pressed', String(im.kind === S.kind));
+    kinds.append(c);
+  }
+  const im = exp.images.find(x => x.kind === S.kind);
+  show($('shot'), !!im);
+  show($('shot-note'), !!im);
+  if (im) {
+    const url = fileUrl(S.run, im.path, im.v);
+    const img = $('shot-img');
+    if (img.dataset.url !== url) {
+      img.dataset.url = url;
+      img.dataset.title = expLabel(exp) + ' · ' + im.title;
+      swapImage(img, url, () => {
+        // natural size unless that is taller than the box: then fit the box height (tap opens the zoom view)
+        const z = Math.min(1, 420 / img.naturalHeight);
+        img.style.width = Math.round(img.naturalWidth * z) + 'px';
+        img.classList.toggle('pix', z >= 1);
+        $('shot').scrollLeft = 0;
+        setText($('shot-size'), img.naturalWidth + ' × ' + img.naturalHeight + ' px' + (z < 1 ? ' · shown at ' + Math.round(z * 100) + '%' : ''));
+      });
+    }
+  }
+  // prompts for the grid
+  const wantPrompts = im && im.kind === 'grid' && exp.prompts;
+  show($('prompts'), !!wantPrompts);
+  $('prompts').dataset.path = wantPrompts ? exp.prompts : '';
+  if (wantPrompts && $('prompts').open) loadPrompts();
+
+  // every number for this export, with the change since the previous export
+  const kv = $('kv');
+  kv.textContent = '';
+  const all = Object.assign({}, exp.summary || {}, exp.metrics || {});
+  const before = prev ? Object.assign({}, prev.summary || {}, prev.metrics || {}) : {};
+  const keys = Object.keys(all).filter(k => num(all[k])).sort();
+  for (const k of keys) {
+    const row = el('div');
+    const val = el('b', '', String(+all[k].toPrecision(5)));
+    if (num(before[k]) && before[k] !== all[k]) val.append(el('span', 'delta', fmtSigned(+(all[k] - before[k]).toPrecision(3), Math.abs(all[k] - before[k]) < 1 ? 4 : 2)));
+    row.append(el('span', '', k), val);
+    kv.append(row);
+  }
+  if (exp.summary && typeof exp.summary.weights === 'string') { const row = el('div'); row.append(el('span', '', 'weights'), el('b', '', exp.summary.weights)); kv.append(row); }
+  show($('allmetrics'), kv.childElementCount > 0);
+}
+
+async function loadPrompts() {
+  const path = $('prompts').dataset.path;
+  if (!path || $('prompts-pre').dataset.path === path) return;
+  $('prompts-pre').dataset.path = path;
+  setText($('prompts-pre'), 'loading…');
+  try {
+    const res = await fetch(fileUrl(S.run, path), { cache: 'no-store' });
+    const text = res.ok ? await res.text() : 'could not load prompts';
+    if ($('prompts-pre').dataset.path === path) setText($('prompts-pre'), text.trim());
+  } catch (e) {
+    $('prompts-pre').dataset.path = '';
+    setText($('prompts-pre'), 'could not load prompts');
+  }
+}
+$('prompts').addEventListener('toggle', () => { if ($('prompts').open) loadPrompts(); });
+$('exp-chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (!c) return;
+  selectExport(c.dataset.name);
+});
+$('bench-table').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-name]');
+  if (!tr) return;
+  selectExport(tr.dataset.name);
+  $('viewer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+function selectExport(name) {
+  const exps = S.bench ? S.bench.exports : [];
+  S.exp = name;
+  S.expFollow = exps.length > 0 && exps[exps.length - 1].name === name;
+  renderViewer();
+}
+$('kind-chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (!c) return;
+  S.kind = c.dataset.kind;
+  renderViewer();
+});
+$('shot-img').addEventListener('click', () => { const img = $('shot-img'); if (img.dataset.url) openLightbox({ url: img.dataset.url, title: img.dataset.title }); });
+
+// swap an <img> without a blank frame: decode off-screen first, keep the old picture until then
+function swapImage(img, url, onReady) {
+  img._want = url;
+  const pre = new Image();
+  pre.onload = () => { if (img._want !== url) return; img.src = url; img.alt = img.dataset.title || ''; if (onReady) { if (img.complete && img.naturalWidth) onReady(); else img.onload = () => { img.onload = null; onReady(); }; } };
+  pre.onerror = () => { if (img._want === url) img.alt = 'image not available'; };
+  pre.src = url;
+}
+
+// ---------------------------------------------------------------- previews
+const pvUrl = i => '/samples/' + enc(S.run) + '/' + enc(S.samples[i]);
+function renderPreviews() {
+  const n = S.samples.length;
+  show($('prev-empty'), !n);
+  show($('prev-card'), !!n);
+  setText($('prev-note'), n ? n + ' saved' : '');
+  if (!n) return;
+  if (S.pvFollow || S.pv < 0 || S.pv >= n) S.pv = n - 1;
+  const i = S.pv;
+  const step = stepOf(S.samples[i]);
+  setText($('pv-step'), step != null ? 'step ' + fmtInt(step) : S.samples[i]);
+  setText($('pv-pos'), (i + 1) + ' of ' + n + (i === n - 1 ? ' · latest' : ''));
+  $('pv-prev').disabled = i <= 0;
+  $('pv-next').disabled = i >= n - 1;
+  $('pv-latest').setAttribute('aria-pressed', String(i === n - 1));
+  const range = $('pv-range');
+  if (range.max !== String(n - 1)) range.max = String(n - 1);
+  if (range.value !== String(i)) range.value = String(i);
+  show(range, n > 1);
+  const img = $('pv-img');
+  const url = pvUrl(i);
+  if (img.dataset.url !== url) {
+    img.dataset.url = url;
+    img.dataset.title = step != null ? 'preview · step ' + fmtInt(step) : S.samples[i];
+    swapImage(img, url, () => { $('pv-btn').style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight; });
+    for (const j of [i - 1, i + 1]) if (j >= 0 && j < n) new Image().src = pvUrl(j);   // neighbours, so stepping is instant
+  }
+  if (LB.open && LB.ctx === 'preview') showLightboxImage(url, img.dataset.title);
+}
+function pvGo(i) {
+  const n = S.samples.length;
+  if (!n) return;
+  S.pv = Math.min(n - 1, Math.max(0, i));
+  S.pvFollow = S.pv === n - 1;
+  renderPreviews();
+}
+$('pv-prev').addEventListener('click', () => pvGo(S.pv - 1));
+$('pv-next').addEventListener('click', () => pvGo(S.pv + 1));
+$('pv-latest').addEventListener('click', () => pvGo(S.samples.length - 1));
+$('pv-range').addEventListener('input', () => pvGo(parseInt($('pv-range').value, 10)));
+$('pv-btn').addEventListener('click', () => { const img = $('pv-img'); if (img.dataset.url) openLightbox({ url: img.dataset.url, title: img.dataset.title, ctx: 'preview' }); });
+
+// ---------------------------------------------------------------- lightbox (native scrolling pans; buttons zoom)
+const LB = { open: false, ctx: null, zoom: 1, fit: 1, url: '' };
+const ZOOMS = [0.25, 0.5, 1, 2, 3, 4, 6, 8];
+function openLightbox(o) {
+  LB.open = true;
+  LB.ctx = o.ctx || null;
+  LB.url = '';
+  $('lightbox').hidden = false;
+  document.body.style.overflow = 'hidden';
+  show($('lb-prev'), LB.ctx === 'preview');
+  show($('lb-next'), LB.ctx === 'preview');
+  showLightboxImage(o.url, o.title, true);
+}
+function showLightboxImage(url, title, resetZoom) {
+  setText($('lb-title'), title || '');
+  if (LB.ctx === 'preview') { $('lb-prev').disabled = S.pv <= 0; $('lb-next').disabled = S.pv >= S.samples.length - 1; }
+  if (LB.url === url) return;
+  LB.url = url;
+  const img = $('lb-img');
+  const first = resetZoom || !img.naturalWidth;
+  const ready = () => {
+    if (LB.url !== url) return;
+    const body = $('lb-body');
+    LB.fit = Math.min(body.clientWidth / img.naturalWidth, body.clientHeight / img.naturalHeight);
+    // small images fill the screen; big sheets open at 2× (or 1×) and scroll
+    if (first) LB.zoom = LB.fit >= 1 ? LB.fit : (img.naturalHeight * 2 <= body.clientHeight ? 2 : img.naturalHeight <= body.clientHeight ? 1 : LB.fit);
+    applyZoom();
+    if (first) { body.scrollLeft = 0; body.scrollTop = 0; }
+  };
+  if (first) img.style.visibility = 'hidden';
+  img.onload = () => { img.style.visibility = ''; ready(); };
+  img.src = url;
+}
+function applyZoom() {
+  const img = $('lb-img');
+  if (!img.naturalWidth) return;
+  img.style.width = Math.max(1, Math.round(img.naturalWidth * LB.zoom)) + 'px';
+  img.classList.toggle('pix', LB.zoom >= 1);
+  setText($('lb-zoom'), (LB.zoom >= 1 ? +LB.zoom.toFixed(1) : +LB.zoom.toFixed(2)) + '×');
+}
+function zoomBy(dir) {
+  const body = $('lb-body');
+  const cx = (body.scrollLeft + body.clientWidth / 2) / Math.max(1, body.scrollWidth), cy = (body.scrollTop + body.clientHeight / 2) / Math.max(1, body.scrollHeight);
+  const next = dir > 0 ? ZOOMS.find(z => z > LB.zoom * 1.01) : [...ZOOMS].reverse().find(z => z < LB.zoom * 0.99);
+  if (next == null) return;
+  LB.zoom = next;
+  applyZoom();
+  body.scrollLeft = cx * body.scrollWidth - body.clientWidth / 2;
+  body.scrollTop = cy * body.scrollHeight - body.clientHeight / 2;
+}
+function closeLightbox() {
+  LB.open = false;
+  $('lightbox').hidden = true;
+  document.body.style.overflow = '';
+  $('lb-img').removeAttribute('src');
+  LB.url = '';
+}
+$('lb-in').addEventListener('click', () => zoomBy(1));
+$('lb-out').addEventListener('click', () => zoomBy(-1));
+$('lb-fit').addEventListener('click', () => { LB.zoom = LB.fit; applyZoom(); });
+$('lb-close').addEventListener('click', closeLightbox);
+$('lb-prev').addEventListener('click', () => pvGo(S.pv - 1));
+$('lb-next').addEventListener('click', () => pvGo(S.pv + 1));
+$('lb-body').addEventListener('click', e => { if (e.target === $('lb-body')) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, select, textarea')) return;
+  if (LB.open) {
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === '+' || e.key === '=') zoomBy(1);
+    else if (e.key === '-') zoomBy(-1);
+    else if (LB.ctx === 'preview' && e.key === 'ArrowLeft') pvGo(S.pv - 1);
+    else if (LB.ctx === 'preview' && e.key === 'ArrowRight') pvGo(S.pv + 1);
+  }
+});
+
+// ---------------------------------------------------------------- loss charts
+function renderLoss() {
+  const L = S.log.loss, V = S.log.val;
+  show($('loss-empty'), !L.length && !V.length);
+  show($('loss-body'), L.length > 0 || V.length > 0);
+  if (!L.length && !V.length) return;
+  const lastStep = Math.max(L.length ? L[L.length - 1][0] : 0, V.length ? V[V.length - 1].step : 0);
+  const firstStep = L.length ? L[0][0] : V[0].step;
+  const x1 = lastStep;
+  const x0 = S.range === 'all' ? firstStep : Math.max(firstStep, lastStep - parseInt(S.range, 10));
+  // "all steps": the first few % are a steep start-up transient; keep it off the y-range so the rest stays readable
+  const skipX = S.range === 'all' && L.length > 200 ? x0 + (x1 - x0) * 0.04 : null;
+  const col = i => L.map(r => [r[0], r[i]]);
+
+  const valPts = V.filter(v => num(v.val)).map(v => [v.step, v.val]);
+  const trnPts = V.filter(v => num(v.train)).map(v => [v.step, v.train]);
+  show($('val-card'), valPts.length > 0);
+  if (valPts.length) {
+    const f = v => fmtNum(v, 4);
+    drawChart($('ch-val'), {
+      x0, x1, h: 200, fmt: f,
+      series: [
+        { name: 'held-out', color: '--s1', pts: valPts, dots: true, last: valPts[valPts.length - 1][1] },
+        { name: 'training sample', color: '--s2', pts: trnPts, dots: true, last: trnPts.length ? trnPts[trnPts.length - 1][1] : null },
+      ],
+    });
+    const best = valPts.reduce((a, b) => (b[1] < a[1] ? b : a));
+    setText($('val-sub'), 'best ' + f(best[1]) + ' at ' + fmtK(best[0]));
+    renderSigmas();
+  }
+
+  const raw = col(1);
+  const smooth = ema(raw, 0.05);
+  const f4 = v => fmtNum(v, 4);
+  drawChart($('ch-loss'), {
+    x0, x1, h: 220, fmt: f4, skipX,
+    series: [
+      { name: 'per 100 steps', color: '--s1', pts: raw, faint: true },
+      { name: 'smoothed', color: '--s1', pts: smooth, last: smooth.length ? smooth[smooth.length - 1][1] : null },
+    ],
+  });
+  const inView = smooth.filter(p => p[0] >= x0);
+  setText($('loss-sub'), inView.length ? 'smoothed ' + f4(inView[inView.length - 1][1]) : '');
+  const neg = raw.some(p => num(p[1]) && p[1] < 0);
+  setText($('loss-note'), 'Linear axis' + (neg ? '; this objective goes below zero, so lower (more negative) is better' : '') + '.'
+    + (skipX != null ? ' The steep first 4% of steps is clipped from the vertical range.' : '') + ' Not comparable with the held-out loss above.');
+
+  const fg = v => fmtNum(v, 2);
+  const lr = col(2), gn = col(3), sps = col(4);
+  drawChart($('ch-lr'), { x0, x1, h: 130, fmt: fmtLr, zero: true, axisFmt: v => (v === 0 ? '0' : fmtLr(v)), series: [{ name: 'learning rate', color: '--s1', pts: lr }] });
+  setText($('lr-sub'), lr.length ? fmtLr(lr[lr.length - 1][1]) : '');
+  const gs = ema(gn, 0.05);
+  drawChart($('ch-gn'), { x0, x1, h: 130, fmt: fg, skipX, series: [{ name: 'per record', color: '--s1', pts: gn, faint: true }, { name: 'smoothed', color: '--s1', pts: gs, last: gs.length ? gs[gs.length - 1][1] : null }] });
+  setText($('gn-sub'), gs.length ? 'smoothed ' + fg(gs[gs.length - 1][1]) : '');
+  drawChart($('ch-sps'), { x0, x1, h: 130, fmt: fg, robust: true, series: [{ name: 'steps/s', color: '--s1', pts: sps }] });
+  setText($('sps-sub'), sps.length && num(sps[sps.length - 1][1]) ? fg(sps[sps.length - 1][1]) : '');
+}
+
+function renderSigmas() {
+  const V = S.log.val;
+  const last = V[V.length - 1], prev = V[V.length - 2];
+  const keys = last && last.sigmas ? Object.keys(last.sigmas).sort((a, b) => parseFloat(a) - parseFloat(b)) : [];
+  show($('sigma-details'), keys.length > 0);
+  if (!keys.length) return;
+  const table = $('sigma-table');
+  table.tHead.textContent = '';
+  table.tBodies[0].textContent = '';
+  table.tHead.insertRow().append(el('th', '', 'Noise σ'), el('th', '', 'Held-out'), el('th', '', 'Train'), el('th', '', 'Gap'), el('th', '', prev ? 'vs ' + fmtK(prev.step) : ''));
+  for (const k of keys) {
+    const [v, t] = last.sigmas[k];
+    const before = prev && prev.sigmas && prev.sigmas[k] ? prev.sigmas[k][0] : null;
+    table.tBodies[0].insertRow().append(el('td', '', k), el('td', '', fmtNum(v, 4)), el('td', '', fmtNum(t, 4)),
+      el('td', '', num(v) && num(t) ? fmtSigned(v - t, 4) : '—'), el('td', '', num(v) && num(before) ? fmtSigned(v - before, 4) : '—'));
+  }
+  const tr = table.tBodies[0].insertRow();
+  tr.append(el('td', '', 'mean'), el('td', '', fmtNum(last.val, 4)), el('td', '', fmtNum(last.train, 4)),
+    el('td', '', num(last.val) && num(last.train) ? fmtSigned(last.val - last.train, 4) : '—'), el('td', '', prev && num(prev.val) && num(last.val) ? fmtSigned(last.val - prev.val, 4) : '—'));
+}
+
+$('range-chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (!c) return;
+  S.range = c.dataset.range;
+  for (const b of $('range-chips').children) b.setAttribute('aria-pressed', String(b === c));
+  renderLoss();
+});
+
+// ---------------------------------------------------------------- data
+function ingestLog(d) {
+  const log = S.log;
+  if (d.reset) { log.loss = []; log.val = []; }
+  // a resumed run appends steps it already logged: the newer records replace the older ones
+  for (const r of d.loss) { while (log.loss.length && log.loss[log.loss.length - 1][0] >= r[0]) log.loss.pop(); log.loss.push(r); }
+  for (const v of d.val) { while (log.val.length && log.val[log.val.length - 1].step >= v.step) log.val.pop(); log.val.push(v); }
+  log.offset = d.offset;
+  return d.reset || d.loss.length > 0 || d.val.length > 0;
+}
+
+async function tick(forceSlow) {
+  if (S.busy || !S.run) return;
+  S.busy = true;
+  const gen = S.gen, run = S.run;
+  const stale = () => gen !== S.gen;
+  try {
+    const slow = forceSlow || S.ticks % SLOW_EVERY === 0;
+    S.ticks++;
+    const prevState = S.status && S.status.state;
+    const [status, log] = await Promise.all([
+      getJSON('/api/status/' + enc(run)),
+      getJSON('/api/log/' + enc(run) + '?offset=' + S.log.offset),
+    ]);
+    if (stale()) return;
+    if (status && !status.error) { S.status = status; S.statusAt = Date.now(); S.offline = false; }
+    else if (status === undefined) S.offline = true;
+    renderStatus();
+    if (log && !log.error && ingestLog(log)) renderLoss();
+    else if (S.ticks === 1) renderLoss();
+    // listings: every 30 s, and right away when the run changes state (a benchmark just started or finished)
+    if (slow || (status && prevState && status.state !== prevState)) {
+      const [bench, samples] = await Promise.all([getJSON('/api/benchmark/' + enc(run)), getJSON('/api/samples/' + enc(run))]);
+      if (stale()) return;
+      if (bench && !bench.error) {
+        const sig = JSON.stringify(bench.exports) + '|' + (S.status ? S.status.state : '');
+        S.bench = bench;
+        if (sig !== S.benchSig) { S.benchSig = sig; renderBench(); renderFid(); }
+      }
+      if (Array.isArray(samples)) {
+        const sorted = samples.slice().sort((a, b) => (stepOf(a) ?? 0) - (stepOf(b) ?? 0) || a.localeCompare(b));
+        if (sorted.join('|') !== S.samples.join('|')) {
+          const keep = S.pvFollow ? null : S.samples[S.pv];
+          S.samples = sorted;
+          if (keep) S.pv = sorted.indexOf(keep);
+          renderPreviews();
+        } else if (S.ticks === 1) renderPreviews();
+      }
+    }
+  } finally {
+    S.busy = false;
+  }
+}
+
+function renderFid() {
+  const exps = S.bench ? S.bench.exports.filter(e => metric(e, 'fid_long') != null || metric(e, 'fid_short') != null) : [];
+  const e = exps[exps.length - 1];
+  if (!e) { setText($('t-fid'), '—'); setText($('t-fid-sub'), 'no benchmark yet'); return; }
+  const a = metric(e, 'fid_long'), b = metric(e, 'fid_short');
+  setText($('t-fid'), a != null && b != null ? fmtNum(a, 2) + ' / ' + fmtNum(b, 2) : fmtNum(a != null ? a : b, 2));
+  const prev = exps[exps.length - 2];
+  const pa = prev ? metric(prev, 'fid_long') : null;
+  setText($('t-fid-sub'), (a != null && b != null ? 'long / short' : a != null ? 'long' : 'short') + ' captions · at ' + expLabel(e) + (a != null && pa != null ? ' · ' + fmtSigned(a - pa, 2) + ' since ' + expLabel(prev) : ''));
+}
+
+function schedule() {
+  clearTimeout(S.timer);
+  S.timer = setTimeout(async () => {
+    if (!document.hidden) await tick();
+    schedule();
+  }, POLL_MS);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(true); });
+setInterval(() => { if (!document.hidden && S.status) renderStatus(); }, 1000);   // keeps "log written … ago" honest between polls
 
 function selectRun(name) {
-  currentRun = name;
-  lastStep = -1;
-  totalSteps = null;
-  knownSamples.clear();
-  gallery.innerHTML = '';
-  emptyMsg.style.display = name ? 'none' : 'block';
-
-  // Clear charts
-  if (chart) {
-    chart.data.labels = [];
-    chart.data.datasets.forEach(ds => ds.data = []);
-    chart.update();
-  }
-  if (evalChart) {
-    evalChart.data.labels = [];
-    evalChart.data.datasets.forEach(ds => ds.data = []);
-    evalChart.update();
-  }
-  $('#eval-chart-container').style.display = 'none';
-  $('#progress-wrap').style.display = 'none';
-
-  // Reset stat cards
-  ['stat-step','stat-loss','stat-lr','stat-speed','stat-val-loss','stat-fid','stat-eta'].forEach(
-    id => $('#' + id).textContent = '—'
-  );
-  $('#active-dot').className = 'pulse-dot';
-  $('#sample-count').textContent = '';
-
-  if (name) {
-    poll();
-  }
+  S.gen++;
+  S.busy = false;
+  S.run = name;
+  S.status = null; S.offline = false;
+  S.log = { offset: 0, loss: [], val: [] };
+  S.bench = null; S.benchSig = ''; S.exp = null; S.expFollow = true; S.kind = 'grid'; S._expScrolled = null;
+  S.samples = []; S.pv = -1; S.pvFollow = true;
+  S.ticks = 0;
+  show($('main'), !!name);
+  if (!name) return;
+  try { history.replaceState(null, '', '#' + enc(name)); } catch (e) { /* ignore */ }
+  for (const id of ['hero-step', 't-eta', 't-speed', 't-val', 't-loss', 't-fid', 't-gpu']) setText($(id), '—');
+  for (const id of ['hero-total', 'hero-pct', 'next-line', 'log-age', 'updated', 't-eta-sub', 't-speed-sub', 't-val-sub', 't-loss-sub', 't-fid-sub', 't-gpu-sub', 'bench-note', 'prev-note']) setText($(id), '');
+  $('pill').dataset.state = '';
+  setText($('pill-text'), 'Loading');
+  show($('bar'), false);
+  for (const id of ['bench-empty', 'bench-body', 'prev-empty', 'prev-card', 'loss-empty', 'loss-body']) show($(id), false);
+  for (const id of ['shot-img', 'pv-img']) { const img = $(id); img.removeAttribute('src'); img.dataset.url = ''; img._want = null; }
+  $('prompts-pre').dataset.path = '';
+  tick(true);
+  schedule();
 }
 
-async function poll() {
-  if (!currentRun) return;
-
-  // Fetch status (cheap)
-  const status = await fetchJSON(`/api/status/${currentRun}`);
-  if (status && !status.error) {
-    updateStatus(status);
-
-    // If step increased or first load, fetch new log entries
-    if (status.step !== null && (status.step > lastStep || lastStep === -1)) {
-      const entries = await fetchJSON(`/api/log/${currentRun}?since_step=${lastStep}`);
-      if (entries && entries.length > 0) {
-        appendLogEntries(entries);
-        lastStep = entries[entries.length - 1].step;
-      }
+async function loadRuns(initial) {
+  const runs = await getJSON('/api/runs');
+  if (!Array.isArray(runs)) { if (initial) setTimeout(() => loadRuns(true), 3000); return; }
+  const sel = $('run-select');
+  const sig = runs.map(r => r.name + (r.active ? '*' : '')).join('|');
+  if (sel.dataset.sig !== sig) {
+    sel.dataset.sig = sig;
+    sel.textContent = '';
+    const ordered = runs.slice().sort((a, b) => (b.mtime || 0) - (a.mtime || 0));
+    for (const r of ordered) {
+      const opt = el('option', '', r.name + (r.active ? '  ● live' : ''));
+      opt.value = r.name;
+      sel.append(opt);
     }
+    if (!runs.length) sel.append(el('option', '', 'no runs'));
+    if (S.run) sel.value = S.run;
   }
-
-  // Check for new samples
-  const samples = await fetchJSON(`/api/samples/${currentRun}`);
-  if (samples && samples.length > 0) {
-    updateGallery(samples);
-  }
-
-  // Schedule next poll
-  clearTimeout(pollTimer);
-  pollTimer = setTimeout(poll, 5000);
-}
-
-function updateStatus(status) {
-  const dot = $('#active-dot');
-  dot.className = status.active ? 'pulse-dot active' : 'pulse-dot';
-
-  if (status.step !== null) {
-    $('#stat-step').textContent = status.step.toLocaleString();
-  }
-  if (status.loss !== null) {
-    $('#stat-loss').textContent = status.loss.toFixed(6);
-  }
-  if (status.lr !== null) {
-    $('#stat-lr').textContent = status.lr.toExponential(2);
-  }
-  if (status.speed !== null) {
-    $('#stat-speed').textContent = status.speed.toFixed(1) + ' steps/s';
-  }
-  if (status.val_loss !== null) {
-    $('#stat-val-loss').textContent = status.val_loss.toFixed(4);
-  }
-  if (status.fid !== null) {
-    $('#stat-fid').textContent = status.fid.toFixed(1);
-  }
-  if (status.total_steps) {
-    totalSteps = status.total_steps;
-  }
-
-  // ETA + progress
-  if (status.step !== null && status.speed !== null && totalSteps) {
-    const remaining = totalSteps - status.step;
-    if (remaining > 0 && status.speed > 0) {
-      const secs = remaining / status.speed;
-      const h = Math.floor(secs / 3600);
-      const m = Math.floor((secs % 3600) / 60);
-      $('#stat-eta').textContent = h > 0 ? `${h}h ${m}m` : `${m}m`;
-    } else {
-      $('#stat-eta').textContent = 'done';
-    }
-    const pct = Math.min(100, (status.step / totalSteps) * 100);
-    $('#progress-wrap').style.display = 'flex';
-    $('#progress-fill').style.width = pct + '%';
-    $('#progress-text').textContent = `${status.step.toLocaleString()} / ${totalSteps.toLocaleString()} (${pct.toFixed(1)}%)`;
+  show($('no-runs'), !runs.length);
+  if (initial && runs.length) {
+    let want = '';
+    try { want = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ignore */ }
+    const pick = runs.find(r => r.name === want) || runs.find(r => r.active) || runs.reduce((a, b) => ((b.mtime || 0) > (a.mtime || 0) ? b : a));
+    sel.value = pick.name;
+    selectRun(pick.name);
   }
 }
-
-function appendLogEntries(entries) {
-  const labels = chart.data.labels;
-  const rawData = chart.data.datasets[0].data;
-  const lrData = chart.data.datasets[2].data;
-
-  const valLabels = evalChart.data.labels;
-  const valData = evalChart.data.datasets[0].data;
-  const fidData = evalChart.data.datasets[1].data;
-  let hasEval = false;
-
-  for (const e of entries) {
-    if ('loss' in e) {
-      labels.push(e.step);
-      rawData.push(e.loss);
-      lrData.push(e.lr ?? null);
-    }
-    if ('val_loss' in e) {
-      // Merge into eval chart — find or create step label
-      const idx = valLabels.indexOf(e.step);
-      if (idx >= 0) {
-        valData[idx] = e.val_loss;
-      } else {
-        // Insert in sorted order
-        let insertAt = valLabels.length;
-        for (let i = 0; i < valLabels.length; i++) {
-          if (valLabels[i] > e.step) { insertAt = i; break; }
-        }
-        valLabels.splice(insertAt, 0, e.step);
-        valData.splice(insertAt, 0, e.val_loss);
-        fidData.splice(insertAt, 0, null);
-      }
-      hasEval = true;
-    }
-    if ('fid' in e) {
-      const idx = valLabels.indexOf(e.step);
-      if (idx >= 0) {
-        fidData[idx] = e.fid;
-      } else {
-        let insertAt = valLabels.length;
-        for (let i = 0; i < valLabels.length; i++) {
-          if (valLabels[i] > e.step) { insertAt = i; break; }
-        }
-        valLabels.splice(insertAt, 0, e.step);
-        valData.splice(insertAt, 0, null);
-        fidData.splice(insertAt, 0, e.fid);
-      }
-      hasEval = true;
-    }
-  }
-
-  // Recompute full EMA smooth
-  chart.data.datasets[1].data = emaSmooth(rawData);
-  chart.update();
-
-  if (hasEval) {
-    $('#eval-chart-container').style.display = 'block';
-    evalChart.update();
-  }
-}
-
-function updateGallery(sampleFiles) {
-  const newFiles = sampleFiles.filter(f => !knownSamples.has(f));
-  if (newFiles.length === 0 && knownSamples.size === sampleFiles.length) return;
-
-  // Rebuild if there are new ones
-  for (const f of sampleFiles) knownSamples.add(f);
-
-  $('#sample-count').textContent = `${sampleFiles.length} images`;
-
-  gallery.innerHTML = '';
-  for (const f of sampleFiles) {
-    const card = document.createElement('div');
-    card.className = 'sample-card';
-    card.innerHTML = `
-      <img src="/samples/${currentRun}/${f}" alt="${f}" loading="lazy">
-      <div class="sample-label">${f.replace('.png', '')}</div>
-    `;
-    card.addEventListener('click', () => openLightbox(`/samples/${currentRun}/${f}`));
-    gallery.appendChild(card);
-  }
-}
-
-// --- Lightbox ---
-function openLightbox(src) {
-  lightboxImg.src = src;
-  lightbox.classList.add('open');
-}
-
-lightbox.addEventListener('click', () => {
-  lightbox.classList.remove('open');
-  lightboxImg.src = '';
-});
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    lightbox.classList.remove('open');
-    lightboxImg.src = '';
-  }
-});
-
-// --- Event listeners ---
-runSelect.addEventListener('change', () => {
-  clearTimeout(pollTimer);
-  selectRun(runSelect.value);
-});
-
-// --- Init ---
-initChart();
-initEvalChart();
-loadRuns();
+$('run-select').addEventListener('change', () => selectRun($('run-select').value));
+setInterval(() => { if (!document.hidden) loadRuns(false); }, 60000);
+loadRuns(true);
 </script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 """Frozen LLM text encoder for cross-attention (Qwen3-4B), with an on-disk cache.
 
-Token states are hidden_states[llm_layer] (default -2) of the causal LM. Qwen has no BOS token and the state at
+Token states are hidden_states[llm_layer] (default -2) of the causal LM, or with llm_layer: "mean" the average
+of all layers' states, each scaled to unit RMS per token (v1.1; late layers alone are shaped for next-token
+prediction). Qwen has no BOS token and the state at
 position 0 is an attention sink (norm ~6,000 against ~600 for the rest, measured 2026-11-11), so every caption is
 prefixed with one `<|im_start|>` token whose state is dropped. An empty caption has no tokens at all (mask all 0);
 the UNet's TextAdapter prepends a learned, always-visible token.
@@ -50,7 +52,14 @@ class LLMEncoder:
         """-> states (B, T, dim) in the model dtype, mask (B, T) bool; T = longest caption in the batch (>= 1)."""
         tok = self.tokenizer([self.prefix + c for c in captions], padding=True, truncation=True,
                              max_length=self.max_tokens, return_tensors="pt").to(self.device)
-        h = self.model(**tok, output_hidden_states=True).hidden_states[self.layer]
+        hs = self.model(**tok, output_hidden_states=True).hidden_states
+        if self.layer == "mean":
+            # Every transformer layer's output (not the embeddings), each token state scaled to unit RMS so
+            # that the late layers, whose norms are several times larger, do not dominate; then the average.
+            h = sum(x.float() / x.float().pow(2).mean(-1, keepdim=True).sqrt().clamp_min(1e-6) for x in hs[1:])
+            h = (h / (len(hs) - 1)).to(hs[-1].dtype)
+        else:
+            h = hs[self.layer]
         h, mask = h[:, 1:], tok.attention_mask[:, 1:].bool()
         if h.shape[1] == 0:  # only empty captions
             h, mask = h.new_zeros(len(captions), 1, self.dim), mask.new_zeros(len(captions), 1)
@@ -102,6 +111,12 @@ class LLMText:
         self.spec = {"model": cfg["llm_model"], "layer": cfg.get("llm_layer", -2),
                      "max_tokens": cfg.get("llm_max_tokens", 64), "prefix": cfg.get("llm_prefix", "<|im_start|>")}
         self.cache, self.llm, self.memo, self.misses = None, None, {}, 0
+        self.char_tokens = cfg.get("char_tokens", 0)  # hf_chars: ids of the string to draw, appended to ctx
+        # llm_short_fix: a prompt that is a single LLM token ("sword", "cat") gets an article ("a sword").
+        # sprite32 1.1 ignores one-token prompts (bench_hit bare group, 2026-11-27: "sword" 1/16, "a sword" fine).
+        self.short_fix, self._tok = cfg.get("llm_short_fix", False), None
+        if self.char_tokens and not cfg.get("text_adapter"):
+            raise ValueError("char_tokens needs text_adapter (the character tokens live in it)")
         cache_dir = cfg.get("text_cache_dir")
         if cache_dir and (Path(cache_dir).expanduser() / "meta.json").exists():
             self.cache = TextCache(Path(cache_dir).expanduser())
@@ -151,8 +166,22 @@ class LLMText:
                     self.memo[captions[i]] = out[i]
         return out
 
+    def fix_short(self, caption):
+        """llm_short_fix: "sword" -> "a sword", "apple" -> "an apple"; anything longer than one LLM token is kept."""
+        c = caption.strip()
+        if not c or " " in c:
+            return caption
+        if self._tok is None:
+            from transformers import AutoTokenizer
+            self._tok = AutoTokenizer.from_pretrained(self.spec["model"])
+        if len(self._tok(self.spec["prefix"] + c)["input_ids"]) - 1 != 1:
+            return caption
+        return ("an " if c[0].lower() in "aeiou" else "a ") + c
+
     def __call__(self, captions):
         captions = list(captions)
+        if self.short_fix:
+            captions = [self.fix_short(c) for c in captions]
         _, _, pooled = self.clip(captions)
         toks = self.tokens(captions)
         T = self.spec["max_tokens"] - 1  # always the full length: a per-batch length makes the compiled UNet's
@@ -162,6 +191,9 @@ class LLMText:
         for i, t in enumerate(toks):
             ctx[i, : len(t)] = t
             mask[i, : len(t)] = 1
+        if self.char_tokens:
+            from hf_chars import char_ids, pack
+            ctx, mask = pack(ctx, mask, char_ids(captions, self.char_tokens))
         return ctx.to(self.device, non_blocking=True), mask.to(self.device), pooled
 
     def feature_stats(self, captions):
@@ -181,7 +213,15 @@ class LLMText:
 
 
 def build_text_encoder(cfg, device):
-    """CLIP only (a config without llm_model), or LLM tokens + CLIP pooled when the config has llm_model."""
+    """CLIP only (a config without llm_model), or LLM tokens + CLIP pooled when the config has llm_model.
+    A config with tiny_text has its whole text side in one small model (tiny_text.py): inside the UNet
+    (tiny_text_config; only the tokenizer is out here) or in front of it."""
+    if cfg.get("tiny_text_config"):
+        from tiny_text import TinyTokens
+        return TinyTokens(cfg["tiny_text"], device, cfg["tiny_text_config"]["max_tokens"])
+    if cfg.get("tiny_text"):
+        from tiny_text import TinyTextEncoder
+        return TinyTextEncoder(cfg["tiny_text"], device, heads=cfg.get("tiny_text_heads", False))
     if cfg.get("llm_model"):
         return LLMText(cfg, device)
     return TextEncoder(cfg["text_model"], device, cfg.get("max_text_tokens", 77))

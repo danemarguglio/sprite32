@@ -1,0 +1,4933 @@
+{
+ "totals": {
+  "images": 2630077,
+  "images_in_tree": 2642962,
+  "on_exclude_list": 12885,
+  "sources": 301,
+  "training_images": 2603774,
+  "by_family": {
+   "Public domain / CC0": 595396,
+   "Permissive (keep notice)": 161597,
+   "Attribution": 199086,
+   "Share-alike / copyleft": 267159,
+   "Other": 1531,
+   "AI-generated (dataset dedicated to CC0; the generator's licence terms apply)": 1405308
+  },
+  "by_family_status": {
+   "AI-generated (dataset dedicated to CC0; the generator's licence terms apply) | ai-generated": 1405308,
+   "Attribution | composed": 43705,
+   "Attribution | conditions": 63539,
+   "Attribution | stated": 91842,
+   "Other | composed": 114,
+   "Other | conditions": 474,
+   "Other | verified": 943,
+   "Permissive (keep notice) | composed": 2967,
+   "Permissive (keep notice) | conditions": 874,
+   "Permissive (keep notice) | stated": 220,
+   "Permissive (keep notice) | verified": 157536,
+   "Public domain / CC0 | composed": 36461,
+   "Public domain / CC0 | conditions": 204,
+   "Public domain / CC0 | generated": 374515,
+   "Public domain / CC0 | stated": 25536,
+   "Public domain / CC0 | verified": 158680,
+   "Share-alike / copyleft | composed": 79353,
+   "Share-alike / copyleft | conditions": 186793,
+   "Share-alike / copyleft | verified": 1013
+  },
+  "by_status": {
+   "generated": 374515,
+   "verified": 318172,
+   "conditions": 251884,
+   "stated": 117598,
+   "composed": 162600,
+   "ai-generated": 1405308
+  },
+  "by_part": {
+   "1.0 sources, hand-made": {
+    "images": 600585,
+    "status": {
+     "conditions": 177092,
+     "verified": 305895,
+     "stated": 117598
+    },
+    "training_images": 594449,
+    "sources": 269
+   },
+   "sources added in 1.1, hand-made": {
+    "images": 87069,
+    "status": {
+     "verified": 12277,
+     "conditions": 74792
+    },
+    "training_images": 86169,
+    "sources": 27
+   },
+   "pixel_art_atlas (AI-generated)": {
+    "images": 1405308,
+    "status": {
+     "ai-generated": 1405308
+    },
+    "training_images": 1391483,
+    "sources": 1
+   },
+   "compositions": {
+    "images": 150000,
+    "status": {
+     "composed": 150000
+    },
+    "training_images": 148445,
+    "sources": 1
+   },
+   "rendered text": {
+    "images": 347115,
+    "status": {
+     "generated": 347115
+    },
+    "training_images": 343639,
+    "sources": 2
+   },
+   "textless_ui": {
+    "images": 40000,
+    "status": {
+     "composed": 12600,
+     "generated": 27400
+    },
+    "training_images": 39589,
+    "sources": 1
+   }
+  },
+  "composed_by_weakest_component_status": {
+   "conditions": 81075,
+   "stated": 54063,
+   "verified": 27462
+  },
+  "atlas_sidecars_checked": {
+   "CC0-1.0 (dataset dedication; AI-generated with Krea 2 Turbo, Krea 2 Community License applies) | True | https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m": 14053
+  },
+  "checks": {
+   "staged_caption_source=opus": 87069,
+   "staged_label_model=claude-cli:claude-opus-5-5": 87069,
+   "composed_component_missing": 0,
+   "composed_no_licence": 0,
+   "composed_licence_differs_from_sidecar": 1083,
+   "atlas_sidecars_read": 14053
+  },
+  "composed_licence_differs_examples": [
+   [
+    "compositions/above_below/108442.png",
+    "CC-BY-SA-4.0 AND CC0",
+    "CC-BY-SA-4.0 AND CC0-1.0"
+   ],
+   [
+    "compositions/above_below/108710.png",
+    "",
+    "GPL-3.0-only"
+   ],
+   [
+    "compositions/above_below/108738.png",
+    "CC0",
+    "CC0-1.0"
+   ],
+   [
+    "compositions/above_below/108784.png",
+    "CC-BY-SA-3.0 AND CC0",
+    "CC-BY-SA-3.0 AND CC0-1.0"
+   ],
+   [
+    "compositions/above_below/108798.png",
+    "CC0 AND GPL-3.0-only",
+    "CC0-1.0 AND GPL-3.0-only"
+   ],
+   [
+    "compositions/above_below/108806.png",
+    "CC0 AND OGA-BY-3.0",
+    "CC0-1.0 AND OGA-BY-3.0"
+   ],
+   [
+    "compositions/above_below/108979.png",
+    "CC0",
+    "CC0-1.0"
+   ],
+   [
+    "compositions/above_below/109042.png",
+    "CC0",
+    "CC0-1.0"
+   ],
+   [
+    "compositions/above_below/109601.png",
+    "CC0",
+    "CC0-1.0"
+   ],
+   [
+    "compositions/above_below/109659.png",
+    "CC0",
+    "CC0-1.0"
+   ],
+   [
+    "compositions/above_below/109682.png",
+    "CC-BY-SA-3.0 AND CC0",
+    "CC-BY-SA-3.0 AND CC0-1.0"
+   ],
+   [
+    "compositions/above_below/109723.png",
+    "",
+    "GPL-3.0-only"
+   ]
+  ]
+ },
+ "sources": {
+  "pixel_art_atlas": {
+   "images": 1405308,
+   "training_images": 1391483,
+   "share_of_draws_pct": 11.5,
+   "licenses": {
+    "CC0-1.0 (dataset dedication; AI-generated with Krea 2 Turbo, Krea 2 Community License applies)": 1405308
+   },
+   "status": {
+    "ai-generated": 1405308
+   },
+   "upstream": "https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m",
+   "new_in_1.1": true,
+   "part": "pixel_art_atlas (AI-generated)"
+  },
+  "rendered_text2": {
+   "images": 300000,
+   "training_images": 296953,
+   "share_of_draws_pct": 7.1,
+   "licenses": {
+    "CC0-1.0": 300000
+   },
+   "status": {
+    "generated": 300000
+   },
+   "upstream": "",
+   "new_in_1.1": true,
+   "part": "rendered text"
+  },
+  "compositions": {
+   "images": 150000,
+   "training_images": 148445,
+   "share_of_draws_pct": 9.5,
+   "licenses": {
+    "GPL-3.0-only": 2068,
+    "CC-BY-SA-3.0": 55590,
+    "CC-BY-3.0": 13275,
+    "CC-BY-4.0": 19355,
+    "CC0-1.0": 32814,
+    "CC-BY-4.0 AND CC0-1.0": 3110,
+    "CC-BY-SA-3.0 AND CC0-1.0": 5471,
+    "CC-BY-SA-4.0": 6262,
+    "CC0-1.0 AND GPL-3.0-only": 247,
+    "CC-BY-3.0 AND CC0-1.0": 1427,
+    "CC0-1.0 AND MIT": 302,
+    "GPL-2.0-or-later": 564,
+    "MIT": 1711,
+    "GPL-2.0-only": 1021,
+    "BSD-2-Clause AND CC0-1.0": 45,
+    "BSD-2-Clause": 479,
+    "OGA-BY-4.0": 226,
+    "OGA-BY-3.0": 2795,
+    "CC0-1.0 AND GPL-2.0-or-later": 168,
+    "CC-BY-SA-4.0 AND CC0-1.0": 615,
+    "CC0-1.0 AND GPL-2.0-only": 194,
+    "CC0-1.0 AND OGA-BY-3.0": 255,
+    "CC-BY-4.0 AND CC-BY-SA-3.0": 133,
+    "GPL-3.0-or-later": 334,
+    "CC0-1.0 AND WTFPL": 37,
+    "LicenseRef-kdeclassic-free-use": 89,
+    "CC-BY-4.0 AND CC-BY-SA-3.0 AND CC0-1.0": 80,
+    "CC0-1.0 AND LicenseRef-kdeclassic-free-use": 25,
+    "CC0-1.0 AND MIT AND CC-BY-SA-4.0": 5,
+    "WTFPL": 48,
+    "CC0-1.0 AND CC0-1.0 AND CC-BY-SA-3.0": 87,
+    "CC0-1.0 AND MIT AND CC-BY-3.0": 33,
+    "CC0-1.0 AND MIT AND CC-BY-SA-3.0": 37,
+    "CC0-1.0 AND CC0-1.0 AND CC-BY-SA-4.0": 12,
+    "CC-BY-3.0 AND CC-BY-SA-3.0 AND CC0-1.0": 30,
+    "CC0-1.0 AND LGPL-2.1-only": 74,
+    "CC0-1.0 AND GPL-3.0-or-later": 52,
+    "CC0-1.0 AND CC-BY-SA-3.0": 222,
+    "CC0-1.0 AND OGA-BY-4.0": 39,
+    "Apache-2.0": 57,
+    "MIT AND CC-BY-SA-3.0": 130,
+    "Apache-2.0 AND CC0-1.0": 9,
+    "CC-BY-4.0 AND CC-BY-SA-4.0 AND CC0-1.0": 15,
+    "LGPL-2.1-only": 88,
+    "CC-BY-3.0 AND CC-BY-SA-3.0": 115,
+    "CC-BY-4.0 AND CC-BY-SA-4.0": 68,
+    "MIT AND CC-BY-3.0": 112,
+    "OFL-1.1": 21,
+    "BSD-3-Clause": 15,
+    "CC0-1.0 AND CC-BY-SA-4.0": 6,
+    "LGPL-2.1-or-later": 16,
+    "MIT AND CC-BY-SA-4.0": 7,
+    "LGPL-3.0-only": 3,
+    "BSD-3-Clause AND CC0-1.0": 4,
+    "CC0-1.0 AND LGPL-2.1-or-later": 3
+   },
+   "status": {
+    "composed": 150000
+   },
+   "upstream": "",
+   "new_in_1.1": true,
+   "part": "compositions"
+  },
+  "iconify_mono": {
+   "images": 125423,
+   "training_images": 124142,
+   "share_of_draws_pct": 6.4,
+   "licenses": {
+    "OFL-1.1": 1024,
+    "MIT": 66394,
+    "CC-BY-4.0": 16083,
+    "Apache-2.0": 31429,
+    "CC0-1.0": 3878,
+    "ISC": 3584,
+    "MIT AND CC-BY-4.0": 2520,
+    "BSD-3-Clause": 122,
+    "Unlicense": 389
+   },
+   "status": {
+    "verified": 105744,
+    "conditions": 17405,
+    "stated": 2274
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "iconify_color": {
+   "images": 50607,
+   "training_images": 50072,
+   "share_of_draws_pct": 3.4,
+   "licenses": {
+    "CC0-1.0": 182,
+    "CC-BY-4.0": 15165,
+    "MIT": 27431,
+    "Apache-2.0": 7829
+   },
+   "status": {
+    "verified": 35409,
+    "conditions": 15198
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "rendered_text": {
+   "images": 47115,
+   "training_images": 46686,
+   "share_of_draws_pct": 1.9,
+   "licenses": {
+    "CC0-1.0": 47115
+   },
+   "status": {
+    "generated": 47115
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "rendered text"
+  },
+  "oga_ccby3": {
+   "images": 42021,
+   "training_images": 41614,
+   "share_of_draws_pct": 2.9,
+   "licenses": {
+    "CC-BY-3.0": 41754,
+    "CC-BY-2.5": 267
+   },
+   "status": {
+    "stated": 41754,
+    "conditions": 267
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kenney": {
+   "images": 40734,
+   "training_images": 40315,
+   "share_of_draws_pct": 2.6,
+   "licenses": {
+    "CC0-1.0": 40734
+   },
+   "status": {
+    "verified": 40621,
+    "conditions": 113
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "textless_ui": {
+   "images": 40000,
+   "training_images": 39589,
+   "share_of_draws_pct": 2.9,
+   "licenses": {
+    "CC-BY-4.0": 2011,
+    "CC0-1.0": 30953,
+    "CC-BY-3.0": 865,
+    "CC-BY-SA-3.0": 4533,
+    "MIT": 292,
+    "CC-BY-SA-4.0": 715,
+    "OGA-BY-3.0": 190,
+    "GPL-3.0-only": 128,
+    "MIT AND CC-BY-SA-3.0": 22,
+    "BSD-2-Clause": 39,
+    "GPL-2.0-or-later": 23,
+    "CC-BY-3.0 AND CC-BY-SA-3.0": 23,
+    "Apache-2.0": 14,
+    "LGPL-2.1-only": 28,
+    "GPL-2.0-only": 25,
+    "CC-BY-4.0 AND CC-BY-SA-3.0": 22,
+    "GPL-3.0-or-later": 51,
+    "WTFPL": 9,
+    "CC0-1.0 AND CC-BY-SA-3.0": 28,
+    "OGA-BY-4.0": 8,
+    "MIT AND CC-BY-SA-4.0": 11,
+    "CC-BY-4.0 AND CC-BY-SA-4.0": 5,
+    "MIT AND CC-BY-3.0": 3,
+    "CC0-1.0 AND CC-BY-3.0": 1,
+    "CC0-1.0 AND CC-BY-SA-4.0": 1
+   },
+   "status": {
+    "composed": 12600,
+    "generated": 27400
+   },
+   "upstream": "",
+   "new_in_1.1": true,
+   "part": "textless_ui"
+  },
+  "opengameart_cc0": {
+   "images": 29317,
+   "training_images": 29026,
+   "share_of_draws_pct": 2.1,
+   "licenses": {
+    "CC0-1.0": 29317
+   },
+   "status": {
+    "stated": 23115,
+    "verified": 6202
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "openclipart": {
+   "images": 26242,
+   "training_images": 25962,
+   "share_of_draws_pct": 2.1,
+   "licenses": {
+    "CC0-1.0": 26242
+   },
+   "status": {
+    "verified": 26154,
+    "conditions": 88
+   },
+   "upstream": "https://openclipart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oga_ccby4": {
+   "images": 24829,
+   "training_images": 24570,
+   "share_of_draws_pct": 1.9,
+   "licenses": {
+    "CC-BY-4.0": 24829
+   },
+   "status": {
+    "stated": 24829
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "luanti_sprites": {
+   "images": 22351,
+   "training_images": 22118,
+   "share_of_draws_pct": 1.9,
+   "licenses": {
+    "CC-BY-SA-4.0": 8008,
+    "CC0-1.0": 2167,
+    "LGPL-2.1-only": 1026,
+    "CC-BY-SA-3.0": 4871,
+    "WTFPL": 372,
+    "GPL-3.0-only": 1397,
+    "LGPL-2.1-or-later": 33,
+    "MIT": 1569,
+    "CC-BY-3.0": 396,
+    "CC-BY-4.0": 1597,
+    "GPL-2.0-only": 77,
+    "Zlib": 25,
+    "LGPL-3.0-only": 437,
+    "GPL-3.0-or-later": 303,
+    "GPL-2.0-or-later": 32,
+    "BSD-3-Clause": 7,
+    "0BSD": 1,
+    "Unlicense": 29,
+    "Apache-2.0": 2,
+    "ISC": 2
+   },
+   "status": {
+    "conditions": 18177,
+    "verified": 4174
+   },
+   "upstream": "https://content.luanti.org",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "oga_mixed": {
+   "images": 22183,
+   "training_images": 21956,
+   "share_of_draws_pct": 1.8,
+   "licenses": {
+    "CC0-1.0": 2238,
+    "CC-BY-3.0": 10188,
+    "CC-BY-4.0": 9342,
+    "OGA-BY-3.0": 148,
+    "OGA-BY-4.0": 267
+   },
+   "status": {
+    "stated": 22183
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "opengameart": {
+   "images": 17121,
+   "training_images": 16926,
+   "share_of_draws_pct": 1.5,
+   "licenses": {
+    "CC0-1.0": 17121
+   },
+   "status": {
+    "verified": 17121
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "luanti_tiles": {
+   "images": 14307,
+   "training_images": 14157,
+   "share_of_draws_pct": 0.6,
+   "licenses": {
+    "LGPL-2.1-only": 524,
+    "CC-BY-SA-3.0": 2841,
+    "WTFPL": 212,
+    "GPL-3.0-only": 887,
+    "MIT": 1189,
+    "CC0-1.0": 1831,
+    "CC-BY-SA-4.0": 5008,
+    "Zlib": 25,
+    "CC-BY-3.0": 297,
+    "CC-BY-4.0": 1050,
+    "GPL-2.0-or-later": 32,
+    "GPL-3.0-or-later": 221,
+    "GPL-2.0-only": 49,
+    "LGPL-3.0-only": 68,
+    "LGPL-2.1-or-later": 6,
+    "0BSD": 2,
+    "Unlicense": 51,
+    "Apache-2.0": 12,
+    "ISC": 1,
+    "BSD-3-Clause": 1
+   },
+   "status": {
+    "conditions": 10983,
+    "verified": 3324
+   },
+   "upstream": "https://content.luanti.org",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "itch_cc0_more": {
+   "images": 13006,
+   "training_images": 12891,
+   "share_of_draws_pct": 1.3,
+   "licenses": {
+    "CC0-1.0": 10735,
+    "CC-BY-4.0": 2271
+   },
+   "status": {
+    "verified": 10735,
+    "conditions": 2271
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tgstation": {
+   "images": 11924,
+   "training_images": 11815,
+   "share_of_draws_pct": 1.2,
+   "licenses": {
+    "CC-BY-SA-3.0": 11924
+   },
+   "status": {
+    "conditions": 11924
+   },
+   "upstream": "https://github.com/tgstation/tgstation",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "itch_cc0": {
+   "images": 10897,
+   "training_images": 10760,
+   "share_of_draws_pct": 1.1,
+   "licenses": {
+    "CC0-1.0": 10349,
+    "CC-BY-4.0": 548
+   },
+   "status": {
+    "verified": 10294,
+    "conditions": 548,
+    "stated": 55
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "aurora": {
+   "images": 10270,
+   "training_images": 10171,
+   "share_of_draws_pct": 1.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 10270
+   },
+   "status": {
+    "conditions": 10270
+   },
+   "upstream": "https://github.com/Aurorastation/Aurora.3",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "vgstation13": {
+   "images": 9912,
+   "training_images": 9804,
+   "share_of_draws_pct": 1.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 9912
+   },
+   "status": {
+    "conditions": 9912
+   },
+   "upstream": "https://github.com/vgstation-coders/vgstation13",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kenney_extra": {
+   "images": 9695,
+   "training_images": 9592,
+   "share_of_draws_pct": 1.0,
+   "licenses": {
+    "CC0-1.0": 9695
+   },
+   "status": {
+    "verified": 9695
+   },
+   "upstream": "https://kenney.nl",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oga_ccbysa3": {
+   "images": 9171,
+   "training_images": 9088,
+   "share_of_draws_pct": 1.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 9171
+   },
+   "status": {
+    "conditions": 9171
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "paradise": {
+   "images": 6324,
+   "training_images": 6246,
+   "share_of_draws_pct": 0.8,
+   "licenses": {
+    "CC-BY-SA-3.0": 6324
+   },
+   "status": {
+    "conditions": 6324
+   },
+   "upstream": "https://github.com/ParadiseSS13/Paradise",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oga_ccbysa4": {
+   "images": 6187,
+   "training_images": 6126,
+   "share_of_draws_pct": 0.8,
+   "licenses": {
+    "CC-BY-SA-4.0": 6187
+   },
+   "status": {
+    "conditions": 6187
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "papirus_32": {
+   "images": 6140,
+   "training_images": 6070,
+   "share_of_draws_pct": 0.7,
+   "licenses": {
+    "GPL-3.0-only": 6140
+   },
+   "status": {
+    "conditions": 6140
+   },
+   "upstream": "https://github.com/PapirusDevelopmentTeam/papirus-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "shiptest": {
+   "images": 6063,
+   "training_images": 6001,
+   "share_of_draws_pct": 0.8,
+   "licenses": {
+    "CC-BY-SA-3.0": 6063
+   },
+   "status": {
+    "conditions": 6063
+   },
+   "upstream": "https://github.com/shiptest-ss13/Shiptest",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "baystation12": {
+   "images": 5299,
+   "training_images": 5241,
+   "share_of_draws_pct": 0.7,
+   "licenses": {
+    "CC-BY-SA-3.0": 5299
+   },
+   "status": {
+    "conditions": 5299
+   },
+   "upstream": "https://github.com/Baystation12/Baystation12",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "ss14": {
+   "images": 5011,
+   "training_images": 4959,
+   "share_of_draws_pct": 0.7,
+   "licenses": {
+    "CC-BY-SA-3.0": 4563,
+    "CC0-1.0": 252,
+    "CC-BY-3.0": 8,
+    "CC-BY-SA-4.0": 182,
+    "CC-BY-4.0": 6
+   },
+   "status": {
+    "conditions": 4759,
+    "verified": 252
+   },
+   "upstream": "https://github.com/space-wizards/space-station-14",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "polaris": {
+   "images": 4901,
+   "training_images": 4853,
+   "share_of_draws_pct": 0.6,
+   "licenses": {
+    "CC-BY-SA-3.0": 4901
+   },
+   "status": {
+    "conditions": 4901
+   },
+   "upstream": "https://github.com/PolarisSS13/Polaris",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "dcss": {
+   "images": 4837,
+   "training_images": 4788,
+   "share_of_draws_pct": 0.6,
+   "licenses": {
+    "CC0-1.0": 4837
+   },
+   "status": {
+    "verified": 4709,
+    "stated": 128
+   },
+   "upstream": "https://github.com/crawl/crawl",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cdda_extra": {
+   "images": 4477,
+   "training_images": 4429,
+   "share_of_draws_pct": 0.6,
+   "licenses": {
+    "CC-BY-SA-3.0": 4477
+   },
+   "status": {
+    "conditions": 4477
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "cdda_msx": {
+   "images": 4065,
+   "training_images": 4013,
+   "share_of_draws_pct": 0.6,
+   "licenses": {
+    "CC-BY-SA-3.0": 4065
+   },
+   "status": {
+    "conditions": 4065
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "openmoji": {
+   "images": 3906,
+   "training_images": 3870,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "CC-BY-SA-4.0": 3906
+   },
+   "status": {
+    "conditions": 3906
+   },
+   "upstream": "https://openmoji.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "fatcow": {
+   "images": 3521,
+   "training_images": 3488,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "CC-BY-3.0-US": 3521
+   },
+   "status": {
+    "conditions": 3521
+   },
+   "upstream": "https://www.fatcow.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "game-icons.net": {
+   "images": 3455,
+   "training_images": 3424,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "CC-BY-3.0": 3356,
+    "CC0-1.0": 99
+   },
+   "status": {
+    "conditions": 3356,
+    "verified": 99
+   },
+   "upstream": "https://game-icons.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "svg_icons": {
+   "images": 3377,
+   "training_images": 3341,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "ISC": 1534,
+    "Apache-2.0": 1843
+   },
+   "status": {
+    "verified": 3377
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oga_ogaby3": {
+   "images": 3260,
+   "training_images": 3226,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "OGA-BY-3.0": 3260
+   },
+   "status": {
+    "stated": 3260
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "burgerstation": {
+   "images": 3251,
+   "training_images": 3217,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "CC-BY-SA-3.0": 3251
+   },
+   "status": {
+    "conditions": 3251
+   },
+   "upstream": "https://github.com/BurgerLUA/burgerstation",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "mulberry": {
+   "images": 3239,
+   "training_images": 3209,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "CC-BY-SA-4.0": 3239
+   },
+   "status": {
+    "conditions": 3239
+   },
+   "upstream": "https://github.com/mulberrysymbols/mulberry-symbols",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cdda_ultica": {
+   "images": 3151,
+   "training_images": 3120,
+   "share_of_draws_pct": 0.5,
+   "licenses": {
+    "CC-BY-SA-3.0": 3151
+   },
+   "status": {
+    "conditions": 3151
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "fugue": {
+   "images": 2816,
+   "training_images": 2789,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC-BY-3.0": 2816
+   },
+   "status": {
+    "conditions": 2816
+   },
+   "upstream": "https://p.yusukekamiyamane.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "luanti_sa": {
+   "images": 2699,
+   "training_images": 2667,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "LGPL-2.1-only": 125,
+    "CC-BY-SA-3.0": 896,
+    "CC-BY-3.0 AND CC-BY-SA-3.0": 129,
+    "CC-BY-SA-4.0": 1113,
+    "GPL-3.0-only": 144,
+    "MIT AND CC-BY-SA-3.0": 82,
+    "MIT AND CC-BY-SA-4.0": 12,
+    "CC-BY-4.0 AND CC-BY-SA-3.0": 47,
+    "LGPL-3.0-only": 8,
+    "CC-BY-4.0 AND CC-BY-SA-4.0": 26,
+    "CC0-1.0 AND CC-BY-SA-3.0": 36,
+    "CC0-1.0 AND CC-BY-SA-4.0": 10,
+    "GPL-2.0-only": 13,
+    "GPL-3.0-or-later": 58
+   },
+   "status": {
+    "conditions": 2699
+   },
+   "upstream": "https://content.luanti.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "blobmoji": {
+   "images": 2660,
+   "training_images": 2636,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "Apache-2.0": 2660
+   },
+   "status": {
+    "verified": 2660
+   },
+   "upstream": "https://github.com/C1710/blobmoji",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "angband": {
+   "images": 2653,
+   "training_images": 2626,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "LicenseRef-AdamBolt-free-use": 930,
+    "CC-BY-3.0": 1723
+   },
+   "status": {
+    "verified": 930,
+    "conditions": 1723
+   },
+   "upstream": "https://github.com/angband/angband",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "cdda_giantdays": {
+   "images": 2631,
+   "training_images": 2604,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC-BY-SA-3.0": 2631
+   },
+   "status": {
+    "conditions": 2631
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nebula": {
+   "images": 2559,
+   "training_images": 2535,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC-BY-SA-3.0": 2559
+   },
+   "status": {
+    "conditions": 2559
+   },
+   "upstream": "https://github.com/NebulaSS13/Nebula",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "emojis": {
+   "images": 2551,
+   "training_images": 2528,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC-BY-4.0": 1255,
+    "Apache-2.0": 1296
+   },
+   "status": {
+    "conditions": 1255,
+    "verified": 1296
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cocomaterial": {
+   "images": 2423,
+   "training_images": 2394,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC0-1.0": 2423
+   },
+   "status": {
+    "verified": 2423
+   },
+   "upstream": "https://cocomaterial.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "lazarus_icons": {
+   "images": 2262,
+   "training_images": 2233,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC0-1.0": 2262
+   },
+   "status": {
+    "verified": 2262
+   },
+   "upstream": "https://gitlab.com/freepascal.org/lazarus",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "crossfire": {
+   "images": 2260,
+   "training_images": 2233,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "GPL-2.0-or-later": 1988,
+    "CC-BY-3.0": 172,
+    "CC0-1.0": 39,
+    "CC-BY-SA-4.0": 44,
+    "CC-BY-SA-2.0": 5,
+    "CC-BY-SA-1.0": 2,
+    "PD": 4,
+    "CC-BY-2.0": 5,
+    "CC-BY-4.0": 1
+   },
+   "status": {
+    "conditions": 2217,
+    "verified": 43
+   },
+   "upstream": "https://sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "openclipart_remainder": {
+   "images": 2084,
+   "training_images": 2066,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC0-1.0": 2084
+   },
+   "status": {
+    "verified": 2084
+   },
+   "upstream": "https://openclipart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cdda_hollowmoon": {
+   "images": 2031,
+   "training_images": 2008,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "CC-BY-SA-3.0": 2031
+   },
+   "status": {
+    "conditions": 2031
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "serenity_pixel": {
+   "images": 1991,
+   "training_images": 1968,
+   "share_of_draws_pct": 0.4,
+   "licenses": {
+    "BSD-2-Clause": 1991
+   },
+   "status": {
+    "verified": 1991
+   },
+   "upstream": "https://github.com/SerenityOS/serenity",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "stendhal": {
+   "images": 1911,
+   "training_images": 1893,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "GPL-2.0-or-later": 140,
+    "CC0-1.0": 195,
+    "OGA-BY-3.0": 994,
+    "CC-BY-3.0": 234,
+    "CC-BY-SA-3.0": 300,
+    "GPL-3.0-only": 16,
+    "CC-BY-SA-3.0 OR CC-BY-SA-4.0": 2,
+    "CC-BY-3.0 OR CC-BY-4.0": 24,
+    "CC-BY-SA-4.0": 6
+   },
+   "status": {
+    "conditions": 1716,
+    "verified": 195
+   },
+   "upstream": "https://github.com/arianne/stendhal",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "bioicons": {
+   "images": 1846,
+   "training_images": 1826,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC0-1.0": 277,
+    "CC-BY-4.0": 539,
+    "CC-BY-SA-4.0": 21,
+    "CC-BY-3.0": 980,
+    "MIT": 29
+   },
+   "status": {
+    "verified": 306,
+    "conditions": 1540
+   },
+   "upstream": "https://github.com/duerrsimon/bioicons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "superpowers": {
+   "images": 1749,
+   "training_images": 1735,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC0-1.0": 1749
+   },
+   "status": {
+    "verified": 1749
+   },
+   "upstream": "https://github.com/sparklinlabs/superpowers-asset-packs",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "phylopic": {
+   "images": 1740,
+   "training_images": 1725,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC0-1.0": 1054,
+    "CC-BY-3.0": 175,
+    "CC-BY-4.0": 381,
+    "LicenseRef-PublicDomainMark-1.0": 130
+   },
+   "status": {
+    "verified": 1184,
+    "conditions": 556
+   },
+   "upstream": "https://www.phylopic.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "font-awesome-free": {
+   "images": 1667,
+   "training_images": 1651,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC-BY-4.0": 1667
+   },
+   "status": {
+    "conditions": 1667
+   },
+   "upstream": "https://fontawesome.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "duelyst": {
+   "images": 1666,
+   "training_images": 1654,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC0-1.0": 1666
+   },
+   "status": {
+    "verified": 1666
+   },
+   "upstream": "https://github.com/open-duelyst/duelyst",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "solarus_quests": {
+   "images": 1647,
+   "training_images": 1627,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC-BY-SA-4.0": 1435,
+    "CC0-1.0": 1,
+    "CC-BY-3.0": 143,
+    "CC-BY-SA-4.0 AND CC-BY-4.0": 34,
+    "CC-BY-4.0": 34
+   },
+   "status": {
+    "conditions": 1646,
+    "verified": 1
+   },
+   "upstream": "https://gitlab.com/solarus-games/solarus-free-resource-pack",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "Icons-50": {
+   "images": 1611,
+   "training_images": 1598,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC-BY-4.0": 1091,
+    "Apache-2.0": 520
+   },
+   "status": {
+    "conditions": 1091,
+    "verified": 520
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "emojitwo": {
+   "images": 1599,
+   "training_images": 1583,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC-BY-4.0": 1599
+   },
+   "status": {
+    "conditions": 1599
+   },
+   "upstream": "https://github.com/EmojiTwo/emojitwo",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "fluent_emoji_color": {
+   "images": 1569,
+   "training_images": 1552,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "MIT": 1569
+   },
+   "status": {
+    "verified": 1569
+   },
+   "upstream": "https://github.com/microsoft/fluentui-emoji (commit 1ffb34c752ecf5d402f04cfb4b392c77f57c54bc)",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "fluent_emoji_flat": {
+   "images": 1538,
+   "training_images": 1527,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "MIT": 1538
+   },
+   "status": {
+    "verified": 1538
+   },
+   "upstream": "https://github.com/microsoft/fluentui-emoji",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "fluent_emoji_3d": {
+   "images": 1532,
+   "training_images": 1510,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "MIT": 1532
+   },
+   "status": {
+    "verified": 1532
+   },
+   "upstream": "https://github.com/microsoft/fluentui-emoji",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "google_cartoonset": {
+   "images": 1493,
+   "training_images": 1484,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "CC-BY-4.0": 1493
+   },
+   "status": {
+    "conditions": 1493
+   },
+   "upstream": "https://google.github.io",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "luanti": {
+   "images": 1468,
+   "training_images": 1453,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "MIT": 835,
+    "WTFPL": 35,
+    "CC0-1.0": 380,
+    "CC-BY-4.0": 157,
+    "CC-BY-3.0": 31,
+    "MIT AND CC-BY-3.0": 16,
+    "CC0-1.0 AND CC-BY-3.0": 8,
+    "0BSD": 2,
+    "Apache-2.0": 4
+   },
+   "status": {
+    "verified": 1256,
+    "conditions": 212
+   },
+   "upstream": "https://content.luanti.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "enigma": {
+   "images": 1400,
+   "training_images": 1385,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "GPL-2.0-or-later": 1400
+   },
+   "status": {
+    "conditions": 1400
+   },
+   "upstream": "https://github.com/Enigma-Game/Enigma",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "oga_gpl3": {
+   "images": 1366,
+   "training_images": 1353,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "GPL-3.0-only": 1366
+   },
+   "status": {
+    "conditions": 1366
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "opengfx": {
+   "images": 1364,
+   "training_images": 1347,
+   "share_of_draws_pct": 0.3,
+   "licenses": {
+    "GPL-2.0-only": 1364
+   },
+   "status": {
+    "conditions": 1364
+   },
+   "upstream": "https://github.com/OpenTTD/OpenGFX",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "libreoffice_colibre": {
+   "images": 1277,
+   "training_images": 1265,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC0-1.0": 1277
+   },
+   "status": {
+    "verified": 1277
+   },
+   "upstream": "https://github.com/LibreOffice/core",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oxygen": {
+   "images": 1265,
+   "training_images": 1253,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "LGPL-3.0-or-later": 1265
+   },
+   "status": {
+    "conditions": 1265
+   },
+   "upstream": "https://github.com/KDE/oxygen-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "art4apps": {
+   "images": 1135,
+   "training_images": 1124,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC-BY-SA (version not stated)": 1135
+   },
+   "status": {
+    "conditions": 1135
+   },
+   "upstream": "https://github.com/godiard/art4apps",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tuxemon": {
+   "images": 1134,
+   "training_images": 1121,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC-BY-SA-4.0": 1129,
+    "CC-BY-SA-3.0": 2,
+    "CC-BY-4.0": 3
+   },
+   "status": {
+    "conditions": 1134
+   },
+   "upstream": "https://github.com/Tuxemon/Tuxemon",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "threedicons": {
+   "images": 1036,
+   "training_images": 1025,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC0-1.0": 1036
+   },
+   "status": {
+    "verified": 1036
+   },
+   "upstream": "https://github.com/realvjy/3dicons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nih_bioart": {
+   "images": 1002,
+   "training_images": 990,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "LicenseRef-PublicDomain": 1002
+   },
+   "status": {
+    "verified": 1002
+   },
+   "upstream": "https://bioart.niaid.nih.gov",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "shattered_pd": {
+   "images": 962,
+   "training_images": 951,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "GPL-3.0-or-later": 962
+   },
+   "status": {
+    "conditions": 962
+   },
+   "upstream": "https://github.com/00-Evan/shattered-pixel-dungeon",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "iconify_emojione-v1": {
+   "images": 949,
+   "training_images": 939,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC-BY-SA-4.0": 949
+   },
+   "status": {
+    "conditions": 949
+   },
+   "upstream": "https://github.com/joypixels/emojione-legacy",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "open_icon_library": {
+   "images": 924,
+   "training_images": 914,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "LGPL-2.1-only": 636,
+    "LGPL-2.1-only AND GPL-2.0-only": 31,
+    "LGPL-2.1-only AND CC-BY-3.0": 9,
+    "LGPL-2.1-only AND CC-BY-SA-3.0": 1,
+    "LGPL-2.1-only AND CC-BY-3.0 AND GPL-2.0-only": 2,
+    "LGPL-2.1-only AND LicenseRef-PublicDomain": 1,
+    "LGPL-2.1-only AND GPL-2.0-only AND CC-BY-SA-3.0": 1,
+    "LGPL-2.1-only AND GPL-2.0-only AND CC-BY-3.0": 8,
+    "CC-BY-SA-3.0": 51,
+    "CC-BY-SA-3.0 AND GPL-2.0-only": 11,
+    "GPL-2.0-only": 65,
+    "GPL-2.0-only AND CC-BY-SA-3.0": 1,
+    "GPL-2.0-only AND LGPL-2.1-only": 9,
+    "GPL-2.0-only AND LGPL-2.1-only AND CC-BY-3.0": 2,
+    "CC-BY-SA-3.0 AND GPL-3.0-only AND GPL-2.0-only": 1,
+    "GPL-3.0-only": 2,
+    "CC-BY-3.0": 70,
+    "CC-BY-3.0 AND GPL-2.0-only": 10,
+    "GPL (version not stated)": 3,
+    "LicenseRef-PublicDomain": 10
+   },
+   "status": {
+    "conditions": 914,
+    "verified": 10
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "oga_gpl2": {
+   "images": 892,
+   "training_images": 885,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "GPL-2.0-only": 892
+   },
+   "status": {
+    "conditions": 892
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gcompris": {
+   "images": 885,
+   "training_images": 878,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC-BY-SA-4.0": 832,
+    "GPL-3.0-only": 10,
+    "Unlicense": 18,
+    "GPL-3.0-or-later": 25
+   },
+   "status": {
+    "conditions": 867,
+    "verified": 18
+   },
+   "upstream": "https://github.com/gcompris/GCompris-qt",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cdda_brownlikebears": {
+   "images": 847,
+   "training_images": 841,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC-BY-SA-3.0": 847
+   },
+   "status": {
+    "conditions": 847
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_2_10": {
+   "images": 834,
+   "training_images": 827,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "GPL-2.0-only": 834
+   },
+   "status": {
+    "conditions": 834
+   },
+   "upstream": "https://download.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "widelands": {
+   "images": 826,
+   "training_images": 814,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "GPL-2.0-or-later": 826
+   },
+   "status": {
+    "conditions": 826
+   },
+   "upstream": "https://github.com/widelands/widelands",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "glitch": {
+   "images": 825,
+   "training_images": 821,
+   "share_of_draws_pct": 0.2,
+   "licenses": {
+    "CC0-1.0": 825
+   },
+   "status": {
+    "verified": 825
+   },
+   "upstream": "https://github.com/tinyspeck/glitch-items",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nethack_variants": {
+   "images": 816,
+   "training_images": 810,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "NGPL": 816
+   },
+   "status": {
+    "conditions": 816
+   },
+   "upstream": "https://github.com/SLASHEM-Extended/SLASHEM-Extended",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "josm_presets": {
+   "images": 803,
+   "training_images": 797,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 803
+   },
+   "status": {
+    "conditions": 803
+   },
+   "upstream": "https://github.com/JOSM/josm",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "zeroad": {
+   "images": 746,
+   "training_images": 734,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 746
+   },
+   "status": {
+    "conditions": 746
+   },
+   "upstream": "https://github.com/0ad/0ad",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "wesnoth": {
+   "images": 738,
+   "training_images": 729,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 738
+   },
+   "status": {
+    "conditions": 738
+   },
+   "upstream": "https://github.com/wesnoth/wesnoth",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "supertux": {
+   "images": 707,
+   "training_images": 698,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-or-later": 707
+   },
+   "status": {
+    "conditions": 707
+   },
+   "upstream": "https://github.com/SuperTux/supertux",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "wesnoth_frames": {
+   "images": 703,
+   "training_images": 699,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 703
+   },
+   "status": {
+    "conditions": 703
+   },
+   "upstream": "https://github.com/wesnoth/wesnoth",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nethack": {
+   "images": 669,
+   "training_images": 659,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "NGPL": 669
+   },
+   "status": {
+    "conditions": 669
+   },
+   "upstream": "https://github.com/NetHack/NetHack",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "wyrmsun": {
+   "images": 658,
+   "training_images": 654,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 657,
+    "CC-BY-SA-3.0": 1
+   },
+   "status": {
+    "verified": 657,
+    "conditions": 1
+   },
+   "upstream": "https://github.com/Andrettin/Wyrmsun",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "haiku_icons": {
+   "images": 649,
+   "training_images": 641,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "MIT": 649
+   },
+   "status": {
+    "verified": 649
+   },
+   "upstream": "https://github.com/darealshinji/haiku-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "numix": {
+   "images": 646,
+   "training_images": 635,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-or-later": 646
+   },
+   "status": {
+    "conditions": 646
+   },
+   "upstream": "https://github.com/numixproject/numix-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tmw": {
+   "images": 646,
+   "training_images": 639,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 303,
+    "GPL-2.0-only": 294,
+    "CC-BY-SA-4.0": 47,
+    "CC0-1.0": 2
+   },
+   "status": {
+    "conditions": 644,
+    "verified": 2
+   },
+   "upstream": "https://github.com/themanaworld/tmwa-client-data",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tuxpaint_stamps": {
+   "images": 625,
+   "training_images": 617,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 625
+   },
+   "status": {
+    "conditions": 625
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "libreoffice_elementary": {
+   "images": 615,
+   "training_images": 609,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0": 615
+   },
+   "status": {
+    "conditions": 615
+   },
+   "upstream": "https://github.com/LibreOffice/core",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "silk": {
+   "images": 600,
+   "training_images": 591,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-2.5": 600
+   },
+   "status": {
+    "conditions": 600
+   },
+   "upstream": "http://www.famfamfam.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "breeze": {
+   "images": 596,
+   "training_images": 585,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-3.0-or-later": 596
+   },
+   "status": {
+    "conditions": 596
+   },
+   "upstream": "https://github.com/KDE/breeze-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cryptoadz": {
+   "images": 590,
+   "training_images": 585,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 590
+   },
+   "status": {
+    "verified": 590
+   },
+   "upstream": "https://github.com/wattsyart/cryptoadz-chained",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "aoo_gallery": {
+   "images": 585,
+   "training_images": 580,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "Apache-2.0": 585
+   },
+   "status": {
+    "verified": 585
+   },
+   "upstream": "https://github.com/apache/openoffice",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "libreoffice_karasa_jaga": {
+   "images": 583,
+   "training_images": 580,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-3.0": 583
+   },
+   "status": {
+    "conditions": 583
+   },
+   "upstream": "https://github.com/LibreOffice/core",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "freeorion": {
+   "images": 557,
+   "training_images": 553,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 557
+   },
+   "status": {
+    "conditions": 557
+   },
+   "upstream": "https://github.com/freeorion/freeorion",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "veloren_icons": {
+   "images": 542,
+   "training_images": 537,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 542
+   },
+   "status": {
+    "conditions": 542
+   },
+   "upstream": "https://gitlab.com/veloren/veloren",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "kde_crystalclear": {
+   "images": 503,
+   "training_images": 500,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-2.1-or-later": 503
+   },
+   "status": {
+    "conditions": 503
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "moubootaur": {
+   "images": 503,
+   "training_images": 491,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 151,
+    "GPL-2.0-only": 248,
+    "CC-BY-SA-4.0": 67,
+    "MIT": 23,
+    "GPL-3.0-only": 7,
+    "CC0-1.0": 2,
+    "CC-BY-4.0": 3,
+    "CC-BY-3.0": 2
+   },
+   "status": {
+    "conditions": 478,
+    "verified": 25
+   },
+   "upstream": "https://git.themanaworld.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oga_ogaby4": {
+   "images": 501,
+   "training_images": 496,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "OGA-BY-4.0": 501
+   },
+   "status": {
+    "conditions": 501
+   },
+   "upstream": "https://opengameart.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "libreoffice_breeze": {
+   "images": 488,
+   "training_images": 483,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-3.0": 488
+   },
+   "status": {
+    "conditions": 488
+   },
+   "upstream": "https://github.com/LibreOffice/core",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_commons_pd": {
+   "images": 457,
+   "training_images": 452,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 457
+   },
+   "status": {
+    "verified": 457
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "makecode_arcade": {
+   "images": 448,
+   "training_images": 443,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "MIT": 448
+   },
+   "status": {
+    "verified": 448
+   },
+   "upstream": "https://github.com/microsoft/pxt-arcade",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "ryzom_icons": {
+   "images": 447,
+   "training_images": 441,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0 AND LicenseRef-FAL-1.3": 447
+   },
+   "status": {
+    "conditions": 447
+   },
+   "upstream": "https://github.com/ryzom/ryzomcore_graphics",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "chess_pieces": {
+   "images": 442,
+   "training_images": 440,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-4.0": 107,
+    "CC-BY-SA-3.0": 230,
+    "LicenseRef-PublicDomain": 15,
+    "CC0-1.0": 43,
+    "GFDL-1.2-or-later": 14,
+    "CC-BY-4.0": 9,
+    "LGPL (version per file page)": 24
+   },
+   "status": {
+    "conditions": 384,
+    "verified": 58
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "rltiles_nh": {
+   "images": 435,
+   "training_images": 432,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 435
+   },
+   "status": {
+    "verified": 435
+   },
+   "upstream": "https://github.com/statico/rltiles",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "gartoon_redux": {
+   "images": 431,
+   "training_images": 427,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 431
+   },
+   "status": {
+    "conditions": 431
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "zafiro": {
+   "images": 430,
+   "training_images": 426,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 430
+   },
+   "status": {
+    "conditions": 430
+   },
+   "upstream": "https://github.com/zayronxio/Zafiro-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde_crystalproject": {
+   "images": 427,
+   "training_images": 423,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-2.1-or-later": 427
+   },
+   "status": {
+    "conditions": 427
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "wayfinding_pictograms": {
+   "images": 423,
+   "training_images": 420,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 100,
+    "CC-BY-SA-4.0": 32,
+    "CC-BY-3.0": 11,
+    "LicenseRef-PublicDomain": 218,
+    "CC0-1.0": 21,
+    "CC-BY-4.0": 2,
+    "CC-BY-SA-2.5": 4,
+    "CC-BY-2.0": 27,
+    "CC-BY-2.5": 8
+   },
+   "status": {
+    "conditions": 184,
+    "verified": 239
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kdeclassic": {
+   "images": 421,
+   "training_images": 415,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-kdeclassic-free-use": 421
+   },
+   "status": {
+    "conditions": 421
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "pixel_dungeon_forks": {
+   "images": 420,
+   "training_images": 417,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-or-later": 420
+   },
+   "status": {
+    "conditions": 420
+   },
+   "upstream": "https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "freeciv": {
+   "images": 408,
+   "training_images": 406,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 408
+   },
+   "status": {
+    "conditions": 408
+   },
+   "upstream": "https://github.com/freeciv/freeciv",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tela": {
+   "images": 404,
+   "training_images": 402,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 404
+   },
+   "status": {
+    "conditions": 404
+   },
+   "upstream": "https://github.com/vinceliuice/Tela-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "pidgin_pixmaps": {
+   "images": 400,
+   "training_images": 394,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-or-later": 400
+   },
+   "status": {
+    "conditions": 400
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "symbols_misc": {
+   "images": 397,
+   "training_images": 394,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 55,
+    "CC-BY-SA-4.0": 285,
+    "CC-BY-4.0": 2,
+    "CC0-1.0": 22,
+    "CC-BY-SA-3.0": 30,
+    "CC-BY-3.0": 1,
+    "LicenseRef-Attribution": 1,
+    "OFL-1.1": 1
+   },
+   "status": {
+    "verified": 78,
+    "conditions": 319
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "qogir": {
+   "images": 392,
+   "training_images": 391,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 392
+   },
+   "status": {
+    "conditions": 392
+   },
+   "upstream": "https://github.com/vinceliuice/Qogir-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "sports_pictograms": {
+   "images": 391,
+   "training_images": 385,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 142,
+    "CC-BY-SA-4.0": 136,
+    "CC0-1.0": 35,
+    "CC-BY-SA-3.0": 60,
+    "CC-BY-2.0": 2,
+    "CC-BY-3.0": 9,
+    "LicenseRef-CopyrightedFreeUse": 4,
+    "CC-BY-4.0": 2,
+    "CC-BY-SA-2.5": 1
+   },
+   "status": {
+    "verified": 181,
+    "conditions": 210
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "volpeon": {
+   "images": 391,
+   "training_images": 387,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "Apache-2.0": 390,
+    "CC0-1.0": 1
+   },
+   "status": {
+    "verified": 391
+   },
+   "upstream": "https://volpeon.ink",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "duelyst_extra": {
+   "images": 381,
+   "training_images": 379,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 381
+   },
+   "status": {
+    "verified": 381
+   },
+   "upstream": "https://github.com/open-duelyst/duelyst",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "silk_companion": {
+   "images": 370,
+   "training_images": 365,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-2.5": 370
+   },
+   "status": {
+    "conditions": 370
+   },
+   "upstream": "https://damieng.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "hazard_signs": {
+   "images": 364,
+   "training_images": 363,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 285,
+    "CC-BY-SA-4.0": 16,
+    "CC-BY-SA-2.0": 2,
+    "CC0-1.0": 32,
+    "CC-BY-SA-3.0": 16,
+    "GPL (version per file page)": 4,
+    "LicenseRef-CopyrightedFreeUse": 3,
+    "CC-BY-SA-2.5": 1,
+    "CC-BY-3.0": 2,
+    "CC-BY-4.0": 3
+   },
+   "status": {
+    "verified": 320,
+    "conditions": 44
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "iso7010": {
+   "images": 364,
+   "training_images": 359,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 146,
+    "CC-BY-4.0": 1,
+    "LicenseRef-OGL-v1-0": 1,
+    "CC-BY-SA-4.0": 14,
+    "CC0-1.0": 201,
+    "CC-BY-SA-3.0": 1
+   },
+   "status": {
+    "verified": 347,
+    "conditions": 17
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "elementary": {
+   "images": 360,
+   "training_images": 356,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-or-later": 360
+   },
+   "status": {
+    "conditions": 360
+   },
+   "upstream": "https://github.com/elementary/icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "evol": {
+   "images": 351,
+   "training_images": 347,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-only": 85,
+    "CC-BY-SA-3.0": 210,
+    "CC-BY-SA-4.0": 55,
+    "MIT": 1
+   },
+   "status": {
+    "conditions": 350,
+    "verified": 1
+   },
+   "upstream": "https://gitlab.com/evol/clientdata",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "scidraw": {
+   "images": 349,
+   "training_images": 348,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 65,
+    "CC-BY-4.0": 284
+   },
+   "status": {
+    "verified": 65,
+    "conditions": 284
+   },
+   "upstream": "https://scidraw.io",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "sensa_emoji": {
+   "images": 344,
+   "training_images": 341,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "MIT": 344
+   },
+   "status": {
+    "verified": 344
+   },
+   "upstream": "https://github.com/sensadesign/sensaemoji",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "map_symbols": {
+   "images": 332,
+   "training_images": 330,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 48,
+    "LicenseRef-PublicDomain": 92,
+    "CC-BY-SA-4.0": 76,
+    "CC-BY-4.0": 6,
+    "GPL (version per file page)": 10,
+    "CC0-1.0": 60,
+    "CC-BY-2.5": 1,
+    "CC-BY-2.0": 29,
+    "CC-BY-3.0": 9,
+    "CC-BY-SA-2.5": 1
+   },
+   "status": {
+    "conditions": 180,
+    "verified": 152
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "svg_animals": {
+   "images": 332,
+   "training_images": 329,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 44,
+    "CC-BY-4.0": 29,
+    "LicenseRef-PublicDomain": 67,
+    "CC-BY-SA-3.0": 127,
+    "CC-BY-SA-4.0": 33,
+    "CC-BY-SA-2.5": 4,
+    "CC-BY-3.0": 11,
+    "BSD (variant per file page)": 2,
+    "CC-BY-2.5": 5,
+    "LicenseRef-Attribution": 2,
+    "CC-BY-SA-2.0": 1,
+    "LGPL (version per file page)": 2,
+    "MIT": 1,
+    "GPL (version per file page)": 1,
+    "CC-BY-2.0": 1,
+    "LicenseRef-OGL-3": 2
+   },
+   "status": {
+    "verified": 114,
+    "conditions": 218
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "megaglest": {
+   "images": 319,
+   "training_images": 316,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 319
+   },
+   "status": {
+    "conditions": 319
+   },
+   "upstream": "https://github.com/MegaGlest/megaglest-data",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "ocha_humanitarian": {
+   "images": 317,
+   "training_images": 315,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 317
+   },
+   "status": {
+    "verified": 317
+   },
+   "upstream": "https://github.com/UN-OCHA/humanitarian-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kora": {
+   "images": 316,
+   "training_images": 313,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 316
+   },
+   "status": {
+    "conditions": 316
+   },
+   "upstream": "https://github.com/bikass/kora",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "svg_food_plants": {
+   "images": 316,
+   "training_images": 312,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-3.0": 50,
+    "LicenseRef-PublicDomain": 62,
+    "CC0-1.0": 42,
+    "CC-BY-SA-4.0": 59,
+    "CC-BY-4.0": 89,
+    "CC-BY-3.0": 6,
+    "GPL (version per file page)": 1,
+    "CC-BY-SA-2.5": 2,
+    "CC-BY-2.5": 3,
+    "MIT": 1,
+    "BSD (variant per file page)": 1
+   },
+   "status": {
+    "conditions": 210,
+    "verified": 106
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cdogs": {
+   "images": 315,
+   "training_images": 313,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC0-1.0": 174,
+    "CC-BY-3.0 AND CC-BY-SA-3.0": 4,
+    "CC-BY-3.0": 116,
+    "CC-BY-SA-3.0": 3,
+    "CC-BY-3.0 AND OGA-BY-3.0": 2,
+    "CC0-1.0 AND CC-BY-3.0 AND CC-BY-SA-3.0 AND GPL-3.0-only AND GPL-2.0-only": 12,
+    "OGA-BY-3.0": 2,
+    "CC0-1.0 AND CC-BY-3.0": 1,
+    "CC-BY-3.0 AND OGA-BY-3.0 AND GPL-3.0-only AND GPL-2.0-only": 1
+   },
+   "status": {
+    "verified": 174,
+    "conditions": 141
+   },
+   "upstream": "https://github.com/cxong/cdogs-sdl",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nuvola": {
+   "images": 315,
+   "training_images": 313,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-2.1-only": 315
+   },
+   "status": {
+    "conditions": 315
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "elementary_xfce": {
+   "images": 308,
+   "training_images": 304,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-or-later": 308
+   },
+   "status": {
+    "conditions": 308
+   },
+   "upstream": "https://github.com/shimmerproject/elementary-xfce",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "libreoffice_sukapura": {
+   "images": 305,
+   "training_images": 305,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "MPL-2.0": 305
+   },
+   "status": {
+    "conditions": 305
+   },
+   "upstream": "https://github.com/LibreOffice/core",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mindustry": {
+   "images": 297,
+   "training_images": 295,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 297
+   },
+   "status": {
+    "conditions": 297
+   },
+   "upstream": "https://github.com/Anuken/Mindustry",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "freecol": {
+   "images": 292,
+   "training_images": 292,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-2.0-only": 292
+   },
+   "status": {
+    "conditions": 292
+   },
+   "upstream": "https://github.com/FreeCol/freecol",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "svg_vehicles": {
+   "images": 291,
+   "training_images": 287,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 135,
+    "CC-BY-SA-3.0": 42,
+    "CC-BY-SA-4.0": 47,
+    "CC-BY-3.0": 6,
+    "CC0-1.0": 34,
+    "GPL (version per file page)": 11,
+    "CC-BY-4.0": 11,
+    "MIT": 3,
+    "CC-BY-2.5": 1,
+    "LicenseRef-CopyrightedFreeUse": 1
+   },
+   "status": {
+    "verified": 173,
+    "conditions": 118
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "freedoom": {
+   "images": 278,
+   "training_images": 275,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "BSD-3-Clause": 278
+   },
+   "status": {
+    "verified": 278
+   },
+   "upstream": "https://github.com/freedoom/freedoom",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde3_crystalsvg": {
+   "images": 270,
+   "training_images": 267,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LGPL-2.1-only": 270
+   },
+   "status": {
+    "conditions": 270
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "svg_objects": {
+   "images": 264,
+   "training_images": 261,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "LicenseRef-PublicDomain": 44,
+    "CC0-1.0": 63,
+    "CC-BY-SA-4.0": 55,
+    "CC-BY-SA-3.0": 68,
+    "LicenseRef-Attribution": 1,
+    "CC-BY-SA-2.5": 4,
+    "CC-BY-3.0": 3,
+    "CC-BY-4.0": 12,
+    "LGPL (version per file page)": 2,
+    "GPL (version per file page)": 6,
+    "MIT": 4,
+    "GFDL-1.2-or-later": 1,
+    "CC-BY-2.5": 1
+   },
+   "status": {
+    "verified": 111,
+    "conditions": 153
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "yaru": {
+   "images": 258,
+   "training_images": 257,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "CC-BY-SA-4.0": 258
+   },
+   "status": {
+    "conditions": 258
+   },
+   "upstream": "https://github.com/ubuntu/yaru",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gruvbox_plus": {
+   "images": 257,
+   "training_images": 257,
+   "share_of_draws_pct": 0.1,
+   "licenses": {
+    "GPL-3.0-only": 257
+   },
+   "status": {
+    "conditions": 257
+   },
+   "upstream": "https://github.com/SylEleuth/gruvbox-plus-icon-pack",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "feather": {
+   "images": 254,
+   "training_images": 252,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "MIT": 254
+   },
+   "status": {
+    "verified": 254
+   },
+   "upstream": "",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "humanity": {
+   "images": 254,
+   "training_images": 251,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 254
+   },
+   "status": {
+    "conditions": 254
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "flare": {
+   "images": 252,
+   "training_images": 249,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 252
+   },
+   "status": {
+    "conditions": 252
+   },
+   "upstream": "https://github.com/flareteam/flare-game",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_3_12": {
+   "images": 251,
+   "training_images": 249,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only OR CC-BY-SA-3.0": 251
+   },
+   "status": {
+    "conditions": 251
+   },
+   "upstream": "https://download.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde_noia": {
+   "images": 247,
+   "training_images": 246,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-2.1-only": 247
+   },
+   "status": {
+    "conditions": 247
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nuovo": {
+   "images": 246,
+   "training_images": 244,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 246
+   },
+   "status": {
+    "conditions": 246
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "colloid": {
+   "images": 236,
+   "training_images": 233,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 236
+   },
+   "status": {
+    "conditions": 236
+   },
+   "upstream": "https://github.com/vinceliuice/Colloid-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tinkers_construct": {
+   "images": 232,
+   "training_images": 231,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "MIT": 232
+   },
+   "status": {
+    "verified": 232
+   },
+   "upstream": "https://github.com/SlimeKnights/TinkersConstruct",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "libreoffice_sifr": {
+   "images": 222,
+   "training_images": 217,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 222
+   },
+   "status": {
+    "conditions": 222
+   },
+   "upstream": "https://github.com/LibreOffice/core",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "obsidian": {
+   "images": 219,
+   "training_images": 219,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 219
+   },
+   "status": {
+    "conditions": 219
+   },
+   "upstream": "https://github.com/madmaxms/iconpack-obsidian",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nouns": {
+   "images": 217,
+   "training_images": 214,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 217
+   },
+   "status": {
+    "verified": 217
+   },
+   "upstream": "https://github.com/nounsDAO/nouns-monorepo",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gartoon": {
+   "images": 214,
+   "training_images": 212,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-or-later": 214
+   },
+   "status": {
+    "conditions": 214
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "weather_symbols": {
+   "images": 213,
+   "training_images": 211,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-4.0": 4,
+    "CC-BY-SA-3.0": 56,
+    "LicenseRef-PublicDomain": 71,
+    "BSD (variant per file page)": 3,
+    "GPL (version per file page)": 5,
+    "CC0-1.0": 29,
+    "CC-BY-SA-4.0": 31,
+    "CC-BY-3.0": 4,
+    "LicenseRef-OGL-v1-0": 1,
+    "MIT": 2,
+    "CC-BY-SA-1.0": 1,
+    "LGPL (version per file page)": 1,
+    "FAL-1.3": 5
+   },
+   "status": {
+    "conditions": 108,
+    "verified": 105
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tango": {
+   "images": 209,
+   "training_images": 205,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 209
+   },
+   "status": {
+    "verified": 209
+   },
+   "upstream": "https://tango.freedesktop.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde_gorilla": {
+   "images": 201,
+   "training_images": 199,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-or-later": 201
+   },
+   "status": {
+    "conditions": 201
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mint_x": {
+   "images": 197,
+   "training_images": 196,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-or-later": 197
+   },
+   "status": {
+    "conditions": 197
+   },
+   "upstream": "https://github.com/linuxmint/mint-x-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "diagona": {
+   "images": 192,
+   "training_images": 189,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-3.0": 192
+   },
+   "status": {
+    "conditions": 192
+   },
+   "upstream": "https://p.yusukekamiyamane.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mutcd_signs": {
+   "images": 192,
+   "training_images": 188,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 192
+   },
+   "status": {
+    "verified": 192
+   },
+   "upstream": "https://github.com/whizy76/mutcd-svg",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nps_symbols": {
+   "images": 190,
+   "training_images": 188,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "BSD-3-Clause": 190
+   },
+   "status": {
+    "verified": 190
+   },
+   "upstream": "https://github.com/nationalparkservice/symbol-library",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "beautyline": {
+   "images": 189,
+   "training_images": 187,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 189
+   },
+   "status": {
+    "conditions": 189
+   },
+   "upstream": "https://github.com/Tekh-ops/Garuda-Linux-Icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "paper": {
+   "images": 189,
+   "training_images": 186,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 189
+   },
+   "status": {
+    "conditions": 189
+   },
+   "upstream": "https://github.com/snwh/paper-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "yasis": {
+   "images": 183,
+   "training_images": 181,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 183
+   },
+   "status": {
+    "conditions": 183
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "phantom_open_emoji": {
+   "images": 182,
+   "training_images": 179,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-3.0": 182
+   },
+   "status": {
+    "conditions": 182
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "faba": {
+   "images": 181,
+   "training_images": 180,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only OR CC-BY-SA-4.0": 181
+   },
+   "status": {
+    "conditions": 181
+   },
+   "upstream": "https://github.com/snwh/faba-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "vimix": {
+   "images": 181,
+   "training_images": 178,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 181
+   },
+   "status": {
+    "conditions": 181
+   },
+   "upstream": "https://github.com/vinceliuice/vimix-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_2_18": {
+   "images": 180,
+   "training_images": 179,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 180
+   },
+   "status": {
+    "conditions": 180
+   },
+   "upstream": "https://download.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "scratch14": {
+   "images": 175,
+   "training_images": 174,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 175
+   },
+   "status": {
+    "conditions": 175
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "pop": {
+   "images": 170,
+   "training_images": 167,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 170
+   },
+   "status": {
+    "conditions": 170
+   },
+   "upstream": "https://github.com/pop-os/icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde_crystal": {
+   "images": 166,
+   "training_images": 162,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-or-later": 166
+   },
+   "status": {
+    "conditions": 166
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "aiga_dot": {
+   "images": 160,
+   "training_images": 160,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 148,
+    "CC-BY-SA-3.0": 3,
+    "CC0-1.0": 6,
+    "CC-BY-SA-4.0": 1,
+    "LicenseRef-CopyrightedFreeUse": 1,
+    "CC-BY-2.5": 1
+   },
+   "status": {
+    "verified": 155,
+    "conditions": 5
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "breathe": {
+   "images": 160,
+   "training_images": 158,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 160
+   },
+   "status": {
+    "conditions": 160
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "deepin": {
+   "images": 159,
+   "training_images": 158,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-or-later": 159
+   },
+   "status": {
+    "conditions": 159
+   },
+   "upstream": "https://github.com/linuxdeepin/deepin-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "ivan": {
+   "images": 155,
+   "training_images": 153,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-or-later": 155
+   },
+   "status": {
+    "conditions": 155
+   },
+   "upstream": "https://github.com/Attnam/ivan",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "drawio_clipart": {
+   "images": 153,
+   "training_images": 151,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "Apache-2.0": 153
+   },
+   "status": {
+    "verified": 153
+   },
+   "upstream": "https://github.com/jgraph/drawio",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "minetest_game": {
+   "images": 153,
+   "training_images": 151,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 153
+   },
+   "status": {
+    "conditions": 153
+   },
+   "upstream": "https://github.com/luanti-org/minetest_game",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "candy": {
+   "images": 149,
+   "training_images": 148,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 149
+   },
+   "status": {
+    "conditions": 149
+   },
+   "upstream": "https://github.com/EliverLara/candy-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "fluent_theme": {
+   "images": 148,
+   "training_images": 143,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 148
+   },
+   "status": {
+    "conditions": 148
+   },
+   "upstream": "https://github.com/vinceliuice/Fluent-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "suru_plus": {
+   "images": 146,
+   "training_images": 145,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 146
+   },
+   "status": {
+    "conditions": 146
+   },
+   "upstream": "https://github.com/gusbemacbe/suru-plus",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "human": {
+   "images": 145,
+   "training_images": 144,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-2.5": 145
+   },
+   "status": {
+    "conditions": 145
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_oxygen": {
+   "images": 137,
+   "training_images": 136,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0 OR LGPL-3.0-or-later": 137
+   },
+   "status": {
+    "conditions": 137
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_animal": {
+   "images": 137,
+   "training_images": 136,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 46,
+    "LicenseRef-PublicDomain": 18,
+    "CC-BY-SA-3.0": 32,
+    "CC0-1.0": 22,
+    "CC-BY-3.0": 5,
+    "CC-BY-4.0": 11,
+    "CC-BY-SA-2.5": 3
+   },
+   "status": {
+    "conditions": 97,
+    "verified": 40
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "moka": {
+   "images": 135,
+   "training_images": 134,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only OR CC-BY-SA-4.0": 135
+   },
+   "status": {
+    "conditions": 135
+   },
+   "upstream": "https://github.com/snwh/moka-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_colors": {
+   "images": 134,
+   "training_images": 134,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 134
+   },
+   "status": {
+    "conditions": 134
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_wpclipart": {
+   "images": 131,
+   "training_images": 131,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 131
+   },
+   "status": {
+    "verified": 131
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cosmic_icons": {
+   "images": 129,
+   "training_images": 129,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 129
+   },
+   "status": {
+    "conditions": 129
+   },
+   "upstream": "https://github.com/pop-os/cosmic-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde_nuovext": {
+   "images": 129,
+   "training_images": 127,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 129
+   },
+   "status": {
+    "conditions": 129
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "easyrpg_rtp": {
+   "images": 128,
+   "training_images": 127,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-4.0": 128
+   },
+   "status": {
+    "conditions": 128
+   },
+   "upstream": "https://github.com/EasyRPG/RTP",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "dlg_neu": {
+   "images": 126,
+   "training_images": 126,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 126
+   },
+   "status": {
+    "conditions": 126
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "childsplay": {
+   "images": 125,
+   "training_images": 122,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 125
+   },
+   "status": {
+    "conditions": 125
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "faenza": {
+   "images": 112,
+   "training_images": 111,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-or-later": 112
+   },
+   "status": {
+    "conditions": 112
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "kde_kneu": {
+   "images": 109,
+   "training_images": 109,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 109
+   },
+   "status": {
+    "conditions": 109
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_nuvola": {
+   "images": 104,
+   "training_images": 104,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-2.1-only": 104
+   },
+   "status": {
+    "conditions": 104
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cards_tiles_dice": {
+   "images": 103,
+   "training_images": 102,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 19,
+    "CC-BY-SA-4.0": 51,
+    "CC0-1.0": 15,
+    "CC-BY-4.0": 4,
+    "GPL (version per file page)": 2,
+    "LicenseRef-PublicDomain": 7,
+    "CC-BY-3.0": 3,
+    "LGPL (version per file page)": 2
+   },
+   "status": {
+    "conditions": 81,
+    "verified": 22
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_gnome": {
+   "images": 99,
+   "training_images": 97,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 99
+   },
+   "status": {
+    "conditions": 99
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "neu": {
+   "images": 98,
+   "training_images": 96,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 98
+   },
+   "status": {
+    "conditions": 98
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "luv": {
+   "images": 96,
+   "training_images": 95,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 96
+   },
+   "status": {
+    "conditions": 96
+   },
+   "upstream": "https://github.com/Nitrux/luv-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "iconify_flat-ui": {
+   "images": 88,
+   "training_images": 87,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-3.0 AND MIT": 88
+   },
+   "status": {
+    "conditions": 88
+   },
+   "upstream": "https://github.com/designmodo/Flat-UI",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mate": {
+   "images": 85,
+   "training_images": 85,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only OR CC-BY-SA-3.0": 85
+   },
+   "status": {
+    "conditions": 85
+   },
+   "upstream": "https://github.com/mate-desktop/mate-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "blankon": {
+   "images": 83,
+   "training_images": 82,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-1.0-or-later": 83
+   },
+   "status": {
+    "conditions": 83
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "metno_weathericons": {
+   "images": 83,
+   "training_images": 82,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "MIT": 83
+   },
+   "status": {
+    "verified": 83
+   },
+   "upstream": "https://github.com/metno/weathericons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mint_y": {
+   "images": 82,
+   "training_images": 82,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-or-later AND CC-BY-SA-4.0": 82
+   },
+   "status": {
+    "conditions": 82
+   },
+   "upstream": "https://github.com/linuxmint/mint-y-icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mate_faenza": {
+   "images": 79,
+   "training_images": 76,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 79
+   },
+   "status": {
+    "conditions": 79
+   },
+   "upstream": "https://github.com/mate-desktop/mate-icon-theme-faenza",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "moblin": {
+   "images": 77,
+   "training_images": 77,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0-US": 77
+   },
+   "status": {
+    "conditions": 77
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_object": {
+   "images": 74,
+   "training_images": 73,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 9,
+    "CC0-1.0": 17,
+    "CC-BY-SA-2.5": 2,
+    "CC-BY-SA-4.0": 13,
+    "CC-BY-3.0": 9,
+    "CC-BY-4.0": 9,
+    "LicenseRef-PublicDomain": 12,
+    "MIT": 2,
+    "GPL (version per file page)": 1
+   },
+   "status": {
+    "conditions": 43,
+    "verified": 31
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_echo": {
+   "images": 69,
+   "training_images": 69,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 69
+   },
+   "status": {
+    "conditions": 69
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_intrigue": {
+   "images": 63,
+   "training_images": 63,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 63
+   },
+   "status": {
+    "conditions": 63
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "lxde_nuovext": {
+   "images": 58,
+   "training_images": 58,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only": 58
+   },
+   "status": {
+    "conditions": 58
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "adwaita_legacy": {
+   "images": 56,
+   "training_images": 55,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only OR CC-BY-SA-3.0": 56
+   },
+   "status": {
+    "conditions": 56
+   },
+   "upstream": "https://gitlab.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "suru": {
+   "images": 54,
+   "training_images": 54,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only OR CC-BY-SA-4.0": 54
+   },
+   "status": {
+    "conditions": 54
+   },
+   "upstream": "https://github.com/snwh/suru-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "browserquest": {
+   "images": 52,
+   "training_images": 52,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 52
+   },
+   "status": {
+    "conditions": 52
+   },
+   "upstream": "https://github.com/mozilla/BrowserQuest",
+   "new_in_1.1": true,
+   "part": "sources added in 1.1, hand-made"
+  },
+  "emelfm2_svg": {
+   "images": 52,
+   "training_images": 52,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 52
+   },
+   "status": {
+    "conditions": 52
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_crystal_clear": {
+   "images": 49,
+   "training_images": 49,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-2.1-only": 49
+   },
+   "status": {
+    "conditions": 49
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_plant": {
+   "images": 47,
+   "training_images": 47,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 12,
+    "CC-BY-4.0": 2,
+    "CC0-1.0": 7,
+    "CC-BY-SA-4.0": 15,
+    "CC-BY-SA-2.5": 3,
+    "LicenseRef-PublicDomain": 8
+   },
+   "status": {
+    "conditions": 32,
+    "verified": 15
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_colombia": {
+   "images": 39,
+   "training_images": 39,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 39
+   },
+   "status": {
+    "verified": 39
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_greece": {
+   "images": 39,
+   "training_images": 38,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 5,
+    "CC0-1.0": 1,
+    "CC-BY-SA-4.0": 32,
+    "CC-BY-SA-3.0": 1
+   },
+   "status": {
+    "verified": 6,
+    "conditions": 33
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_mexico": {
+   "images": 39,
+   "training_images": 39,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 4,
+    "LicenseRef-PublicDomain": 35
+   },
+   "status": {
+    "conditions": 4,
+    "verified": 35
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_tango_harm": {
+   "images": 38,
+   "training_images": 38,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-3.0": 38
+   },
+   "status": {
+    "conditions": 38
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_austria": {
+   "images": 38,
+   "training_images": 38,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 38
+   },
+   "status": {
+    "verified": 38
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_brazil": {
+   "images": 38,
+   "training_images": 37,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 19,
+    "CC-BY-SA-3.0": 19
+   },
+   "status": {
+    "verified": 19,
+    "conditions": 19
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_hungary": {
+   "images": 38,
+   "training_images": 38,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 38
+   },
+   "status": {
+    "verified": 38
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_southern_african_development_community": {
+   "images": 38,
+   "training_images": 38,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 38
+   },
+   "status": {
+    "verified": 38
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "tangerine": {
+   "images": 38,
+   "training_images": 38,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-2.5": 38
+   },
+   "status": {
+    "conditions": 38
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_canada": {
+   "images": 37,
+   "training_images": 37,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 37
+   },
+   "status": {
+    "verified": 37
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_chile": {
+   "images": 37,
+   "training_images": 37,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 37
+   },
+   "status": {
+    "verified": 37
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_russia": {
+   "images": 37,
+   "training_images": 37,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 3,
+    "CC-BY-SA-3.0": 10,
+    "LicenseRef-PublicDomain": 23,
+    "CC0-1.0": 1
+   },
+   "status": {
+    "conditions": 13,
+    "verified": 24
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_ukraine": {
+   "images": 37,
+   "training_images": 37,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 36,
+    "CC-BY-SA-4.0": 1
+   },
+   "status": {
+    "verified": 36,
+    "conditions": 1
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_iceland": {
+   "images": 36,
+   "training_images": 36,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 36
+   },
+   "status": {
+    "verified": 36
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_indonesia": {
+   "images": 36,
+   "training_images": 36,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 3,
+    "LicenseRef-PublicDomain": 17,
+    "CC-BY-SA-4.0": 16
+   },
+   "status": {
+    "verified": 20,
+    "conditions": 16
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_vienna": {
+   "images": 36,
+   "training_images": 36,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 36
+   },
+   "status": {
+    "verified": 36
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "ubuntu_touch_suru": {
+   "images": 36,
+   "training_images": 36,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 36
+   },
+   "status": {
+    "conditions": 36
+   },
+   "upstream": "https://gitlab.com/ubports/development",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_2_31": {
+   "images": 35,
+   "training_images": 35,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only OR CC-BY-SA-3.0": 35
+   },
+   "status": {
+    "conditions": 35
+   },
+   "upstream": "https://download.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_malaysia": {
+   "images": 35,
+   "training_images": 35,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 6,
+    "CC-BY-SA-4.0": 19,
+    "CC0-1.0": 10
+   },
+   "status": {
+    "verified": 16,
+    "conditions": 19
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_spain": {
+   "images": 35,
+   "training_images": 35,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 5,
+    "LicenseRef-PublicDomain": 17,
+    "CC0-1.0": 12,
+    "CC-BY-4.0": 1
+   },
+   "status": {
+    "conditions": 6,
+    "verified": 29
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_switzerland": {
+   "images": 35,
+   "training_images": 35,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 35
+   },
+   "status": {
+    "verified": 35
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_food": {
+   "images": 35,
+   "training_images": 33,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 7,
+    "CC-BY-4.0": 7,
+    "CC-BY-SA-3.0": 8,
+    "LicenseRef-PublicDomain": 4,
+    "CC-BY-SA-4.0": 5,
+    "MIT": 1,
+    "GPL (version per file page)": 1,
+    "CC-BY-3.0": 1,
+    "CC-BY-1.0": 1
+   },
+   "status": {
+    "verified": 12,
+    "conditions": 23
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_vietnam": {
+   "images": 34,
+   "training_images": 34,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-4.0": 3,
+    "CC-BY-SA-4.0": 22,
+    "CC0-1.0": 5,
+    "LicenseRef-PublicDomain": 4
+   },
+   "status": {
+    "conditions": 25,
+    "verified": 9
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "suede": {
+   "images": 34,
+   "training_images": 34,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-1.0-or-later": 34
+   },
+   "status": {
+    "conditions": 34
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_france": {
+   "images": 33,
+   "training_images": 33,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 13,
+    "LicenseRef-PublicDomain": 16,
+    "CC0-1.0": 3,
+    "CC-BY-SA-3.0": 1
+   },
+   "status": {
+    "conditions": 14,
+    "verified": 19
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_india": {
+   "images": 33,
+   "training_images": 33,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 23,
+    "LicenseRef-GODL-India": 10
+   },
+   "status": {
+    "verified": 23,
+    "conditions": 10
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_place": {
+   "images": 33,
+   "training_images": 33,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 6,
+    "LicenseRef-PublicDomain": 7,
+    "CC-BY-SA-4.0": 7,
+    "CC-BY-4.0": 2,
+    "MIT": 1,
+    "CC-BY-SA-3.0": 3,
+    "GPL (version per file page)": 7
+   },
+   "status": {
+    "verified": 14,
+    "conditions": 19
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_latvia": {
+   "images": 32,
+   "training_images": 32,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 14,
+    "LicenseRef-PublicDomain": 16,
+    "CC-BY-SA-3.0": 2
+   },
+   "status": {
+    "conditions": 16,
+    "verified": 16
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_philippines": {
+   "images": 32,
+   "training_images": 32,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 32
+   },
+   "status": {
+    "verified": 32
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_south_korea": {
+   "images": 32,
+   "training_images": 32,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 30,
+    "CC0-1.0": 2
+   },
+   "status": {
+    "verified": 32
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_denmark": {
+   "images": 31,
+   "training_images": 31,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 31
+   },
+   "status": {
+    "verified": 31
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_norway": {
+   "images": 31,
+   "training_images": 31,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 31
+   },
+   "status": {
+    "verified": 31
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_taiwan": {
+   "images": 31,
+   "training_images": 31,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 30,
+    "CC0-1.0": 1
+   },
+   "status": {
+    "verified": 31
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_thailand": {
+   "images": 31,
+   "training_images": 31,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 28,
+    "CC0-1.0": 1,
+    "CC-BY-SA-4.0": 2
+   },
+   "status": {
+    "verified": 29,
+    "conditions": 2
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_openclipart": {
+   "images": 30,
+   "training_images": 29,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 30
+   },
+   "status": {
+    "verified": 30
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_belgium": {
+   "images": 30,
+   "training_images": 30,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 28,
+    "CC-BY-SA-3.0": 1,
+    "CC0-1.0": 1
+   },
+   "status": {
+    "verified": 29,
+    "conditions": 1
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_germany": {
+   "images": 30,
+   "training_images": 30,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 30
+   },
+   "status": {
+    "verified": 30
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_netherlands": {
+   "images": 30,
+   "training_images": 30,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 30
+   },
+   "status": {
+    "verified": 30
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_turkey": {
+   "images": 30,
+   "training_images": 30,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 30
+   },
+   "status": {
+    "conditions": 30
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gion": {
+   "images": 29,
+   "training_images": 29,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 29
+   },
+   "status": {
+    "conditions": 29
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_israel": {
+   "images": 28,
+   "training_images": 27,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 10,
+    "LicenseRef-PublicDomain": 12,
+    "CC-BY-SA-4.0": 6
+   },
+   "status": {
+    "conditions": 16,
+    "verified": 12
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "mate_menta": {
+   "images": 27,
+   "training_images": 26,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only OR CC-BY-SA-3.0": 27
+   },
+   "status": {
+    "conditions": 27
+   },
+   "upstream": "https://github.com/mate-desktop/mate-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_ireland": {
+   "images": 27,
+   "training_images": 27,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 24,
+    "CC-BY-SA-3.0": 2,
+    "CC0-1.0": 1
+   },
+   "status": {
+    "verified": 25,
+    "conditions": 2
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_sweden": {
+   "images": 27,
+   "training_images": 27,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 26,
+    "CC-BY-SA-4.0": 1
+   },
+   "status": {
+    "verified": 26,
+    "conditions": 1
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_czech_republic": {
+   "images": 26,
+   "training_images": 26,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 11,
+    "LicenseRef-PublicDomain": 7,
+    "CC-BY-4.0": 8
+   },
+   "status": {
+    "conditions": 19,
+    "verified": 7
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_poland": {
+   "images": 26,
+   "training_images": 26,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 25,
+    "CC0-1.0": 1
+   },
+   "status": {
+    "verified": 26
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_crystal": {
+   "images": 25,
+   "training_images": 24,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-2.1-only": 25
+   },
+   "status": {
+    "conditions": 25
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_vehicle": {
+   "images": 25,
+   "training_images": 25,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 6,
+    "CC0-1.0": 5,
+    "CC-BY-4.0": 1,
+    "GPL (version per file page)": 8,
+    "CC-BY-3.0": 1,
+    "CC-BY-SA-3.0": 2,
+    "LicenseRef-PublicDomain": 1,
+    "MIT": 1
+   },
+   "status": {
+    "conditions": 18,
+    "verified": 7
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "adwaita": {
+   "images": 24,
+   "training_images": 24,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only OR CC-BY-SA-3.0": 24
+   },
+   "status": {
+    "conditions": 24
+   },
+   "upstream": "https://gitlab.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_cambodia": {
+   "images": 23,
+   "training_images": 23,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 13,
+    "LicenseRef-PublicDomain": 10
+   },
+   "status": {
+    "conditions": 13,
+    "verified": 10
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_creature": {
+   "images": 20,
+   "training_images": 20,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-2.5": 4,
+    "CC-BY-SA-3.0": 9,
+    "CC-BY-SA-4.0": 3,
+    "CC-BY-SA-2.5": 1,
+    "CC-BY-4.0": 1,
+    "CC0-1.0": 1,
+    "CC-BY-3.0": 1
+   },
+   "status": {
+    "conditions": 19,
+    "verified": 1
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "arc_icons": {
+   "images": 19,
+   "training_images": 19,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 19
+   },
+   "status": {
+    "conditions": 19
+   },
+   "upstream": "https://github.com/horst3180/arc-icon-theme",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_iran": {
+   "images": 19,
+   "training_images": 19,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 8,
+    "CC0-1.0": 11
+   },
+   "status": {
+    "verified": 19
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "boston": {
+   "images": 18,
+   "training_images": 17,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 18
+   },
+   "status": {
+    "conditions": 18
+   },
+   "upstream": "https://github.com/heychrisd/Boston-Icons",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "foxtrot": {
+   "images": 18,
+   "training_images": 17,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-2.5": 18
+   },
+   "status": {
+    "conditions": 18
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "nuvola_1_0": {
+   "images": 18,
+   "training_images": 18,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-2.1-only": 18
+   },
+   "status": {
+    "conditions": 18
+   },
+   "upstream": "https://old-releases.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_argentina": {
+   "images": 17,
+   "training_images": 17,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 17
+   },
+   "status": {
+    "verified": 17
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_finland": {
+   "images": 16,
+   "training_images": 16,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 16
+   },
+   "status": {
+    "verified": 16
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_japan": {
+   "images": 16,
+   "training_images": 16,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 16
+   },
+   "status": {
+    "verified": 16
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_soviet_union": {
+   "images": 16,
+   "training_images": 16,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 2,
+    "LicenseRef-PublicDomain": 14
+   },
+   "status": {
+    "verified": 16
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "thin_profession": {
+   "images": 16,
+   "training_images": 16,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 2,
+    "CC-BY-SA-2.5": 1,
+    "CC-BY-SA-3.0": 6,
+    "CC0-1.0": 4,
+    "CC-BY-4.0": 1,
+    "GPL (version per file page)": 2
+   },
+   "status": {
+    "verified": 6,
+    "conditions": 10
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_tango": {
+   "images": 15,
+   "training_images": 15,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 15
+   },
+   "status": {
+    "verified": 15
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_italy": {
+   "images": 15,
+   "training_images": 15,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 13,
+    "CC-BY-SA-4.0": 1,
+    "CC-BY-SA-3.0": 1
+   },
+   "status": {
+    "verified": 13,
+    "conditions": 2
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_slovakia": {
+   "images": 15,
+   "training_images": 15,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 13,
+    "CC-BY-SA-4.0": 2
+   },
+   "status": {
+    "verified": 13,
+    "conditions": 2
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "flat_remix": {
+   "images": 13,
+   "training_images": 13,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-3.0-only": 13
+   },
+   "status": {
+    "conditions": 13
+   },
+   "upstream": "https://github.com/daniruiz/flat-remix",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_united_kingdom": {
+   "images": 13,
+   "training_images": 13,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-OGL-v1-0": 13
+   },
+   "status": {
+    "conditions": 13
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_alternative": {
+   "images": 12,
+   "training_images": 12,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "GPL-2.0-only": 12
+   },
+   "status": {
+    "conditions": 12
+   },
+   "upstream": "https://archive.ubuntu.com",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_australia": {
+   "images": 11,
+   "training_images": 11,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC0-1.0": 1,
+    "LicenseRef-PublicDomain": 8,
+    "GFDL-1.2-or-later": 2
+   },
+   "status": {
+    "verified": 9,
+    "conditions": 2
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "cdda_mushroom_dream": {
+   "images": 9,
+   "training_images": 9,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-4.0": 9
+   },
+   "status": {
+    "conditions": 9
+   },
+   "upstream": "https://github.com/I-am-Erk/CDDA-Tilesets",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "gnome_extras": {
+   "images": 8,
+   "training_images": 8,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "CC-BY-SA-3.0": 8
+   },
+   "status": {
+    "conditions": 8
+   },
+   "upstream": "https://gitlab.gnome.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_singapore": {
+   "images": 7,
+   "training_images": 7,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 4,
+    "CC-BY-SA-3.0": 1,
+    "CC-BY-3.0": 2
+   },
+   "status": {
+    "verified": 4,
+    "conditions": 3
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "roadsigns_new_zealand": {
+   "images": 5,
+   "training_images": 5,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 5
+   },
+   "status": {
+    "verified": 5
+   },
+   "upstream": "https://commons.wikimedia.org",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_nuovext2": {
+   "images": 4,
+   "training_images": 4,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LGPL-3.0-only": 4
+   },
+   "status": {
+    "conditions": 4
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  },
+  "oil_homemade": {
+   "images": 2,
+   "training_images": 2,
+   "share_of_draws_pct": 0.0,
+   "licenses": {
+    "LicenseRef-PublicDomain": 2
+   },
+   "status": {
+    "verified": 2
+   },
+   "upstream": "https://downloads.sourceforge.net",
+   "new_in_1.1": false,
+   "part": "1.0 sources, hand-made"
+  }
+ }
+}

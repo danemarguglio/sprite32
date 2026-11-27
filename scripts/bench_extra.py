@@ -3,6 +3,10 @@
 
   text       exact-match accuracy on strings that are in no training image (data_gen/rendered_text/
              heldout_strings.txt), read by scripts/text_reader.py. Prompts: curation/text_prompts.jsonl.
+             text_exact uses the generator's own captions with each layout's quality and category labels.
+             Since 2026-11-24 also: text_site_exact (the same short captions with the labels the site sends:
+             quality 5, no category) and text_typed_exact (the strings in prompts as people type them,
+             TYPED_PROMPTS, site labels). Those two are what a user gets.
   diversity  mean RMSE between samples of the same prompt with different seeds (curation/prompt_grid.txt),
              and the share of such pairs within the near-duplicate threshold.
   near-copy  share of samples that have a training image within the near-duplicate threshold, for captions of
@@ -12,11 +16,13 @@
 RMSE is over the 32x32x4 premultiplied training view on the 0-255 scale, as in scripts/cluster.py.
 
   python3 scripts/bench_extra.py prompts                    # write the text prompts (no GPU; done once, then frozen)
+  python3 scripts/bench_extra.py typed                      # write the typed prompts for the text cache
   python scripts/bench_extra.py run RUN_DIR --out DIR       # needs outputs/cluster/pixels.npy (cluster.py)
 """
 
 import argparse
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -30,6 +36,10 @@ sys.path.insert(0, str(REPO / "scripts"))
 TEXT_PROMPTS = REPO / "curation" / "text_prompts.jsonl"
 # layouts the reader gets right on at least 98% of real renders (text_reader.py --validate)
 TEXT_LAYOUTS = ["plain", "solid", "button", "sign", "badge", "banner"]
+# Typed-style prompts for every held-out string (text_typed_exact), {t} = the string. Frozen: the three used
+# for the 2026-11-24 diagnostics (sprite32 1.0 by this benchmark: 23%, 29%, 36% exact).
+TYPED_PROMPTS = ['pixel art text that says "{t}"', "a sign that says {t}", "the word {t} in white pixel letters"]
+TYPED_FILE = REPO / "curation" / "text_prompts_typed.txt"  # for scripts/build_text_cache.py --prompt_files
 NONSENSE = {"QZX", "K7P", "BVM2", "wjf", "Xq9", "x7", "LV9", "1UP"}
 NEAR = 10.0
 
@@ -71,6 +81,17 @@ def write_prompts(args):
         for r in rows:
             fh.write(r["short"] + "\n" + r["long"] + "\n")
     print(f"{len(rows)} layouts of {len({r['text'] for r in rows})} strings -> {TEXT_PROMPTS}")
+
+
+def typed_prompts():
+    """[(prompt, string)] for text_typed_exact: every held-out string in every TYPED_PROMPTS form."""
+    import gen_rendered_text as G
+    return [(p.format(t=t), t) for p in TYPED_PROMPTS for t in G.HELDOUT]
+
+
+def write_typed(args):
+    TYPED_FILE.write_text("".join(p + "\n" for p, _ in typed_prompts()))
+    print(f"{len(typed_prompts())} typed prompts -> {TYPED_FILE}")
 
 
 # ------------------------------------------------------------------------------------------- sampling
@@ -132,41 +153,70 @@ def sheet(images, cols, path, scale=3):
 
 # ------------------------------------------------------------------------------------------- the three numbers
 
-def bench_text(sample, out, seeds):
+def _read(job):
     import text_reader
-    from hf_common import CATEGORIES
+    im, text = job
+    best, sc, st = text_reader.read(straight(im), text)
+    return best, round(sc, 3), round(st, 3), bool(best == text and sc >= text_reader.MIN_SCORE)
+
+
+def bench_text(sample, out, seeds):
+    from multiprocessing import Pool
+    from hf_common import CATEGORIES, N_QUALITY
     specs = [json.loads(line) for line in open(TEXT_PROMPTS)]
-    res, images = [], []
-    for key in ("short", "long"):
-        prompts = [s[key] for s in specs]
-        labels = [(s["quality"], CATEGORIES.index(s["category"]) + 1) for s in specs]
+    own = [(s["quality"], CATEGORIES.index(s["category"]) + 1) for s in specs]
+    site = (N_QUALITY, 0)  # what the site sends: quality 5, no category
+    typed = typed_prompts()
+    # (set, caption kind, prompts, labels, strings, layouts)
+    sets = [("bench", key, [s[key] for s in specs], own, [s["text"] for s in specs], [s["layout"] for s in specs])
+            for key in ("short", "long")]
+    sets.append(("site", "short", [s["short"] for s in specs], [site] * len(specs), [s["text"] for s in specs],
+                 [s["layout"] for s in specs]))
+    sets.append(("typed", "typed", [p for p, _ in typed], [site] * len(typed), [t for _, t in typed],
+                 [f"typed{i // (len(typed) // len(TYPED_PROMPTS))}" for i in range(len(typed))]))
+    res, jobs, sheets = [], [], {}
+    for name, key, prompts, labels, texts, layouts in sets:
         for seed in range(seeds):
             ims = sample(prompts, labels, 1000 * seed)
-            for s, im in zip(specs, ims):
-                best, sc, st = text_reader.read(straight(im), s["text"])
-                ok = best == s["text"] and sc >= text_reader.MIN_SCORE
-                res.append({"text": s["text"], "layout": s["layout"], "caption": key, "seed": seed, "read": best,
-                            "score": round(sc, 3), "target_score": round(st, 3), "exact": bool(ok)})
+            jobs.extend(zip(ims, texts))
+            res.extend({"set": name, "text": t, "layout": lay, "caption": key, "seed": seed}
+                       for t, lay in zip(texts, layouts))
             if seed == 0:
-                images.extend(ims)
-    sheet(images, len(specs) // 2 or 1, out / "text.png")
+                sheets.setdefault(name, []).extend(ims)
+    with Pool(min(16, os.cpu_count() or 1)) as pool:
+        for r, (best, sc, st, ok) in zip(res, pool.map(_read, jobs, chunksize=8)):
+            r.update(read=best, score=sc, target_score=st, exact=ok)
+    sheet(sheets["bench"], len(specs) // 2 or 1, out / "text.png")
+    sheet(sheets["site"], len(specs) // 2 or 1, out / "text_site.png")
+    sheet(sheets["typed"], len(typed) // (2 * len(TYPED_PROMPTS)), out / "text_typed.png")
     with open(out / "text.jsonl", "w") as fh:
         for r in res:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     def acc(rows):
         return round(float(np.mean([r["exact"] for r in rows])), 4) if rows else None
-    summary = {"text_exact": acc(res), "text_exact_short": acc([r for r in res if r["caption"] == "short"]),
-               "text_exact_long": acc([r for r in res if r["caption"] == "long"]),
-               "text_any_seed": round(float(np.mean([any(r["exact"] for r in res if r["text"] == t)
-                                                     for t in {r["text"] for r in res}])), 4),
-               "text_samples": len(res)}
-    for lay in sorted({r["layout"] for r in res}):
-        summary[f"text_exact_{lay}"] = acc([r for r in res if r["layout"] == lay])
-    for n in (1, 2, 3, 4, 5):  # by string length (5 = five or more characters)
-        rows = [r for r in res if min(len(r["text"]), 5) == n]
-        if rows:
-            summary[f"text_exact_len{n}"] = acc(rows)
+
+    def by_len(rows, prefix, summary):
+        for n in (1, 2, 3, 4, 5):  # by string length (5 = five or more characters)
+            sub = [r for r in rows if min(len(r["text"]), 5) == n]
+            if sub:
+                summary[f"{prefix}_len{n}"] = acc(sub)
+    bench = [r for r in res if r["set"] == "bench"]
+    summary = {"text_exact": acc(bench), "text_exact_short": acc([r for r in bench if r["caption"] == "short"]),
+               "text_exact_long": acc([r for r in bench if r["caption"] == "long"]),
+               "text_any_seed": round(float(np.mean([any(r["exact"] for r in bench if r["text"] == t)
+                                                     for t in {r["text"] for r in bench}])), 4),
+               "text_samples": len(bench)}
+    for lay in sorted({r["layout"] for r in bench}):
+        summary[f"text_exact_{lay}"] = acc([r for r in bench if r["layout"] == lay])
+    by_len(bench, "text_exact", summary)
+    for name in ("site", "typed"):
+        rows = [r for r in res if r["set"] == name]
+        summary[f"text_{name}_exact"] = acc(rows)
+        summary[f"text_{name}_samples"] = len(rows)
+        by_len(rows, f"text_{name}_exact", summary)
+    for i, p in enumerate(TYPED_PROMPTS):
+        summary[f"text_typed_exact_{i}"] = acc([r for r in res if r["layout"] == f"typed{i}"])
     return summary
 
 
@@ -273,7 +323,8 @@ def run(args):
         summary.update(bench_copies(sample, out, args))
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     name = args.name or Path(args.run_dir).name
-    for k in ("text_exact", "text_exact_short", "text_exact_long", "seed_rmse", "seed_pairs_near", "copy_train_near",
+    for k in ("text_exact", "text_exact_short", "text_exact_long", "text_site_exact", "text_typed_exact",
+              "text_exact_len5", "text_typed_exact_len5", "seed_rmse", "seed_pairs_near", "copy_train_near",
               "copy_train_own_image", "copy_holdout_near", "copy_real_holdout_near"):
         if k in summary:
             print(f"{name} {k} {summary[k]}")
@@ -284,6 +335,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prompts")
     p.add_argument("--seed", type=int, default=0)
+    sub.add_parser("typed", help="write curation/text_prompts_typed.txt (the typed prompts, for the text cache)")
     r = sub.add_parser("run")
     r.add_argument("run_dir")
     r.add_argument("--out", required=True)
@@ -300,7 +352,7 @@ def main():
     r.add_argument("--holdout", default="curation/holdout.txt")
     r.add_argument("--only", nargs="*", default=["text", "diversity", "copies"])
     args = ap.parse_args()
-    write_prompts(args) if args.cmd == "prompts" else run(args)
+    {"prompts": write_prompts, "typed": write_typed, "run": run}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -22,6 +22,8 @@ Needs only Pillow and numpy.
   python3 scripts/gen_rendered_text.py --download-fonts          # once; fetches + checksums the fonts
   python3 scripts/gen_rendered_text.py                            # 60,000 images, seed 0
   python3 scripts/gen_rendered_text.py --count 2000 --out /tmp/rt_smoke
+  python3 scripts/gen_rendered_text.py --v2 --count 300000 --seed 1 --source rendered_text2 \
+      --out data_gen/rendered_text2                               # the v1.1 set (see --v2)
 """
 
 import argparse
@@ -540,7 +542,80 @@ def gen_price(rng):
                        "Free", "New", "sale", "50% OFF", "BEST", "2 FOR 1", "BIG SALE", "HALF OFF"]), "ui_word"
 
 
-STRING_GENS = {"single": gen_single, "number": gen_number, "random": gen_random, "word": gen_word, "ui": gen_ui,
+# --- v2 (--v2): longer strings. The first set (60,000 images) had 21% of its strings at 5+ characters and 7% at
+# 6+, and the models trained on it spell held-out strings of 5+ characters right about one time in ten.
+
+LONG_WORDS = """
+action active actor almost always amount animal answer anyone appear around arrive artist autumn avenue backup
+balance balloon banana basket battle beacon beauty become before behind believe beside better beyond bicycle
+biscuit blanket blossom bonfire border bottle bottom bounce branch breeze bridge bright broken brother bubble
+bucket budget buffalo builder bundle burger butter button cabinet cactus camera candle cannon canvas captain
+carbon carpet carrot castle cattle caution ceiling center century cereal chamber change channel chapter charge
+cheese cherry chicken chimney choice circle circus classic clever climate closet cobweb coconut coffee collect
+college colour column combat comfort command common compass concert contest control cookie copper corner cotton
+country couple courage cousin cowboy crayon create credit cricket crystal culture cupcake current curtain
+cushion custom danger daring decide defend degree deliver desert design detail diamond dinner dolphin donkey
+double dragon drawer driver during eastern editor effect effort eleven emerald emperor energy engine enough
+evening exactly example expert explore falcon family famous fantasy farmer fashion father feather fellow
+fiction finger finish flavor flight flower follow forest forget fortune forward fossil freedom freeze friend
+frozen future galaxy gallery garage garden garlic gentle giraffe glacier goblin golden gorilla grocery ground
+guitar hammer handle harbor harvest heaven helmet history holiday hunter hundred iceberg imagine insect inside
+island jacket jewelry journey jungle justice kettle keyboard kingdom kitchen kitten knight ladder lantern
+laptop leader leather legend lesson letter library lizard lobster locket lumber machine magnet mammoth manager
+marble market meadow medium member memory message middle minute mirror mission modern moment monkey monster
+morning mother motion mountain muffin museum mystery napkin nature needle network nothing notice number
+object october office orange orchard outside package paddle palace pancake panther parade parrot pasture
+pattern peanut pebble pencil penguin people pepper perfect person picnic picture pigeon pillow pirate planet
+plastic player pocket poetry polish popcorn portal potato powder prince printer problem product program
+project public pumpkin puppet purple puzzle pyramid quarter rabbit raccoon rainbow random ranger reason record
+rescue ribbon riddle rocket saddle safety sailor sample sandal saucer school science scooter season second
+secret select shadow shelter sheriff shield shovel shower signal silent silver simple sister sketch slipper
+soccer socket soldier spider spirit splash spring square stable station sticker stomach strange stream string
+studio subway summer sunset supper surface switch system tablet target teacher temple thunder ticket timber
+tomato tonight toward tractor traffic travel treasure triangle trophy tunnel turkey turtle twelve umbrella
+unicorn uniform update useful valley velvet village violin visitor volcano voyage waffle wallet walnut warrior
+weapon weather weekend welcome western whisper whistle window winter wizard wonder wooden yellow zipper
+""".split()
+PAIR_WORDS = [w for w in COMMON_WORDS if 2 <= len(w) <= 6]
+
+
+def gen_random_v2(rng):
+    n = rng.choices([2, 3, 4, 5, 6, 7, 8], [8, 14, 20, 22, 16, 12, 8])[0]
+    mode = rng.choices(["upper", "lower", "mixed", "alnum_u", "alnum_l", "digits_mixed"], [34, 22, 12, 20, 6, 6])[0]
+    low = LOWER.replace("l", "")
+    alpha = {"upper": UPPER, "lower": low, "mixed": UPPER + low, "alnum_u": UPPER + DIGITS,
+             "alnum_l": low + DIGITS, "digits_mixed": UPPER + low + DIGITS}[mode]
+    s = "".join(rng.choice(alpha) for _ in range(n))
+    return s, "number" if s.isdigit() else "random"
+
+
+def gen_longword(rng):
+    return rand_case(rng, rng.choice(LONG_WORDS)), "word"
+
+
+def gen_pair(rng):
+    """Two (sometimes three) common words, one per line when they do not fit on one: the way anything longer
+    than a word gets into 32 pixels."""
+    n = 3 if rng.random() < 0.12 else 2
+    words = [rng.choice(PAIR_WORDS if n == 2 else [w for w in PAIR_WORDS if len(w) <= 4]) for _ in range(n)]
+    mode = rng.choices(["upper", "cap", "lower"], [60, 25, 15])[0]
+    return " ".join(w.upper() if mode == "upper" else w.capitalize() if mode == "cap" else w for w in words), "phrase"
+
+
+def v2_kinds(layout):
+    """String-kind weights of a layout for --v2: 8-character random strings, as many 6-8 letter words as short
+    ones, and word pairs where the layout takes more than one line."""
+    w = dict(LAYOUTS[layout][3])
+    if "random" in w:
+        w["random2"] = w.pop("random")
+    if "word" in w:
+        w["longword"] = 1.5 * w["word"]
+    if LAYOUTS[layout][4] >= 2:
+        w["pair"] = 0.3 * sum(w.values())
+    return w
+
+
+STRING_GENS = {"random2": gen_random_v2, "longword": gen_longword, "pair": gen_pair, "single": gen_single, "number": gen_number, "random": gen_random, "word": gen_word, "ui": gen_ui,
                "key": gen_key, "phrase": gen_phrase, "price": gen_price}
 
 
@@ -1008,13 +1083,14 @@ def cap(s):
     return s[0].upper() + s[1:]
 
 
-def text_terms(rng, text, kind):
+def text_terms(rng, text, kind, quote=None):
     """(Q, R, units): the string as quoted in a caption, a noun phrase naming it without an article
     ("word START", "number 42", "lowercase letter a"), and the glyph noun (letters/digits/characters)."""
     plain_ok = all(c.isalnum() or c == " " for c in text)
     style = rng.choices(["bare", "single", "double"], [70, 15, 15] if plain_ok else [45, 30, 25])[0]
     if "'" in text and style == "single":
         style = "double"
+    style = quote or style
     q = text if style == "bare" else f"'{text}'" if style == "single" else f'"{text}"'
     letters = text.replace(" ", "")
     if letters.isalpha():
@@ -1145,11 +1221,12 @@ LONG = {
 }
 
 
-def make_captions(rng, rec):
-    """Short and long caption + subject for one rendered record."""
+def make_captions(rng, rec, quote=None):
+    """Short and long caption + subject for one rendered record. quote: "double" puts the string in double
+    quotes whatever the draw (--v2, for captions hf_chars.find_text does not read the string from)."""
     text, kind, layout, c, f = rec["text"], rec["kind"], rec["layout"], rec["c"], rec["f"]
     font, scale, eff = rec["font_obj"], rec["scale"], rec["effect"]
-    q, r, units = text_terms(rng, text, kind)
+    q, r, units = text_terms(rng, text, kind, quote)
     tc, fc, oc = rec["tc"], c.get("fill", ""), c.get("outline", "")
     style = style_word(rng, font, scale)
     uw = units_word(rng, text, units)
@@ -1198,6 +1275,61 @@ def make_captions(rng, rec):
     subject = (r if not container else text + container) if layout not in ("plain", "solid") else \
         (r if kind in ("letter", "digit", "number", "symbol") else f"{text} text")
     return " ".join(short.split()), " ".join(long_.split()), subject
+
+
+# --- v2 (--v2): short captions the way people type them. The templates above put the model at 37% exact on
+# held-out strings and prompts like "a sign that says HELP" at 23-34% (sprite32 1.0, 2026-11-24).
+
+THING = {"speech_bubble": "speech bubble", "button": "button", "sign": "sign", "banner": "banner", "badge": "badge",
+         "label": "label", "price_tag": "price tag", "key": "keyboard key", "dialog_box": "dialog box", "chip": "chip",
+         "tile": "tile"}
+TYPED_TEXT = ["{Q}", "the {noun} {Q}", "text that says {Q}", "pixel art text that says {Q}", "{Q} in {tc} pixel letters",
+              "{tc} text that says {Q}", "the text {Q}", "{Q} text", "write {Q}", "pixel text: {Q}", "{Q} written in {tc}",
+              "the {noun} {Q} in {tc} pixel letters", "{tc} letters spelling {Q}", "{Q} in pixel art"]
+TYPED_THING = ["a {thing} that says {Q}", "{afc} {thing} that says {Q}", "a {thing} with {Q} written on it",
+               "{thing} with the {noun} {Q}", "{afc} {thing} saying {Q}", "a {thing} that reads {Q}", "{Q} {thing}",
+               "pixel art {thing} that says {Q}", "{thing} with the text {Q}", "{afc} {thing} with {Q} on it",
+               "{thing}: {Q}"]
+
+
+def typed_caption(rng, rec, quote=None):
+    text, layout = rec["text"], rec["layout"]
+    style = quote or rng.choices(["bare", "double", "single"], [50, 35, 15])[0]
+    if "'" in text and style == "single":
+        style = "double"
+    q = text if style == "bare" else f"'{text}'" if style == "single" else f'"{text}"'
+    noun = "words" if " " in text else "word" if text.isalpha() and len(text) > 1 else \
+        "number" if text.isdigit() else "letter" if text.isalpha() else "text"
+    fc = rec["c"].get("fill", "")
+    thing = THING.get(layout)
+    if thing is None and layout == "solid":
+        out = rng.choice(TYPED_TEXT).format(Q=q, noun=noun, tc=rec["tc"]) + f" on {an(fc)} background"
+    elif thing is None:
+        out = rng.choice(TYPED_TEXT).format(Q=q, noun=noun, tc=rec["tc"])
+    else:
+        out = rng.choice(TYPED_THING).format(Q=q, noun=noun, thing=thing, afc=an(fc) if fc else "a")
+    return " ".join(out.split())
+
+
+def v2_captions(rng, rec, typed_p=0.35):
+    """Captions for --v2: make_captions, the short one replaced by a typed-style one with probability typed_p,
+    and any caption from which hf_chars.find_text does not read the rendered string written again with the
+    string in double quotes. Returns (short, long, subject), or None if a caption still does not parse."""
+    from hf_chars import find_text
+    text = rec["text"]
+    short, long_, subject = make_captions(rng, rec)
+    typed = rng.random() < typed_p
+    if typed:
+        short = typed_caption(rng, rec)
+    if find_text(short) != text or find_text(long_) != text:
+        s2, l2, _ = make_captions(rng, rec, quote="double")
+        if find_text(short) != text:
+            short = typed_caption(rng, rec, quote="double") if typed else s2
+        if find_text(long_) != text:
+            long_ = l2
+    if find_text(short) != text or find_text(long_) != text:
+        return None
+    return short, long_, subject
 
 
 # ------------------------------------------------------------------------------------------- rendering
@@ -1379,7 +1511,7 @@ def generate(args, fonts):
     seen_keys, seen_pixels, records = set(), set(), []
     rejects = Counter()
     for layout, quota in quotas.items():
-        kinds, weights = zip(*LAYOUTS[layout][3].items())
+        kinds, weights = zip(*(v2_kinds(layout) if args.v2 else LAYOUTS[layout][3]).items())
         made = tries = 0
         while made < quota:
             tries += 1
@@ -1401,11 +1533,17 @@ def generate(args, fonts):
             if key in seen_keys or ph in seen_pixels:
                 rejects["duplicate"] += 1
                 continue
+            caps = v2_captions(rng, rec) if args.v2 else make_captions(rng, rec)
+            if caps is None:
+                rejects["caption_unparsed"] += 1
+                continue
             seen_keys.add(key)
             seen_pixels.add(ph)
-            short, long_, subject = make_captions(rng, rec)
+            short, long_, subject = caps
             assert text in short and text in long_, (text, short, long_)
             rec["side"] = sidecar(rec, short, long_, subject, args.seed)
+            if args.v2:
+                rec["side"]["origin"] += ":v2"
             rec["rel"] = f"{layout}/{len(records):06d}.png"
             records.append(rec)
             made += 1
@@ -1602,6 +1740,7 @@ every PNG under `data_dir`, and `_sheets/` must stay out of it. A symlinked dire
 
 
 def main():
+    global SOURCE
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--count", type=int, default=60000)
@@ -1610,7 +1749,16 @@ def main():
     ap.add_argument("--download-fonts", action="store_true", help="fetch the fonts into --font-dir and exit")
     ap.add_argument("--force", action="store_true", help="replace an earlier run in --out")
     ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--v2", action="store_true",
+                    help="longer strings (6-8 letter words, 8-character random strings, word pairs on two lines), "
+                         "typed-style short captions, and every caption readable by hf_chars.find_text")
+    ap.add_argument("--source", default=SOURCE, help="source name in the sidecars and the index (the folder name "
+                                                     "under the data dir; a new set needs a new name, because "
+                                                     "curation/clusters.tsv lists the first set by path)")
     args = ap.parse_args()
+    if args.v2:
+        sys.path.insert(0, str(REPO))
+    SOURCE = args.source
 
     out = Path(args.out)
     font_dir = Path(args.font_dir) if args.font_dir else (out / "_fonts" if (out / "_fonts").exists() or args.download_fonts

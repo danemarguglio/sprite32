@@ -18,7 +18,7 @@ Optional: exports/step_XXXXXXX/ (export_steps: kept weights, e.g. weak models fo
 validation loss per sigma on fixed val-split and training images (val_every; "val" records in the log),
 only the newest keep_checkpoints checkpoints, label_cond (quality/category one-hots).
 
-Also: qk_norm, conv_in_fp32, text_adapter (hf_common);
+Also: qk_norm, conv_in_fp32, text_adapter (hf_common); char_tokens, char_dropout (hf_chars);
 lr_schedule constant_cosine_tail; keep_checkpoint_every (resumable checkpoints that pruning leaves alone);
 the largest attention logit per layer in every "val" record; the run ends if a qk_norm layer exceeds its bound
 or (logit_stop, for runs without qk_norm) a self-attention layer exceeds that value; benchmark_exports (scripts/benchmark.sh on each export, "bench" records in the log);
@@ -253,6 +253,12 @@ def main():
     args = ap.parse_args()
     cfg = load_config(args.config, args.set)
     out = Path(cfg["output_dir"]).expanduser()
+    # validation, previews, saves and exports are checked on logging steps only (the block under log_every)
+    every = cfg.get("log_every", 50)
+    off = [f"{k} {cfg[k]}" for k in ("val_every", "sample_every", "save_every") if cfg.get(k) and cfg[k] % every]
+    off += [f"export step {s}" for s in cfg.get("export_steps", []) if s % every and s != cfg["num_steps"]]
+    if off:
+        ap.error(f"not multiples of log_every ({every}), so they would never run: " + ", ".join(off))
 
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -331,6 +337,7 @@ def main():
     log = open(out / "training_log.jsonl", "a")
 
     unet.train()
+    n_chars = cfg.get("char_tokens", 0)
     trims = 0
     if trim_page_cache(cfg, out):  # before the loader's workers start: they stall too
         print("container memory was near its limit: dropped this run's files from the page cache", flush=True)
@@ -356,6 +363,9 @@ def main():
 
         with accelerator.autocast():
             ctx, mask, pooled = text(captions)
+            if n_chars and cfg.get("char_dropout"):  # keep the path without characters trained (hf_chars)
+                keep = (torch.rand(len(captions), 1, device=device) >= cfg["char_dropout"]).to(mask.dtype)
+                mask = torch.cat([mask[:, :-n_chars], mask[:, -n_chars:] * keep], 1)
             pooled = add_labels(pooled, labels)
             sigma = (torch.randn(x.shape[0], device=device) * P_std + P_mean).exp()
             s4 = sigma[:, None, None, None]
