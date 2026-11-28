@@ -127,7 +127,7 @@ from one template so that only the filled-in part changes:
 ![four templates, each drawn with separate seeds and as a matched set](matching_sets.png)
 
 ```sh
-python scripts/consistent.py weights/sprite32-1.0-fast --steps 12 --tries 16 \
+python scripts/consistent.py weights/sprite32-1.1 --tries 16 \
     --template "red stop sign with a white {}" --word GAME --out game/
 ```
 
@@ -138,9 +138,9 @@ appears. The script does this for several seeds, checks with the model itself wh
 prompt better than the other prompts (for letters: better than any other letter or digit), and keeps a set
 where the most sprites pass and the fewest pixels differ.
 
-Letters and colours work best. Items that differ in shape share less: in the badge row the key came out as
-something else. The figure is from the fast version, 16 seeds tried per set. With 1.1 the
-script has only been spot-checked (one set of four letters on a red sign came out right).
+Letters and colours work best. Items that differ in shape share less: in the badge row the frame matches
+but each item is drawn its own way. The figure is from 1.1, 16 seeds tried per set; the script also runs with
+the fast version (`weights/sprite32-1.0-fast --steps 12`).
 
 ## Training
 

@@ -71,7 +71,7 @@ Two prompts that differ in one word give two different sprites, outline and all.
 draws a set from one template so that only the filled-in part changes:
 
 ```sh
-python scripts/consistent.py weights/sprite32-1.0-fast --steps 12 \
+python scripts/consistent.py weights/sprite32-1.1 --tries 24 \
     --template "yellow warning triangle with a black {}" --word SPRITE32 --out word/
 ```
 
@@ -79,11 +79,11 @@ python scripts/consistent.py weights/sprite32-1.0-fast --steps 12 \
 
 All sprites of a set start from the same noise and share one image through the early, noisy steps, where the
 shape and colours are decided; they separate for the late steps, where the letter appears. The script does
-that for 8 seeds and keeps the set that is most alike among those whose letters read right. `--items sword
+that for several seeds (24 here) and keeps the set that is most alike among those whose letters read right. `--items sword
 shield key` fills the template with words instead of letters; that works less well, because items differ
 in more than a small patch.
 
-`scripts/consistent_web.py weights/sprite32-1.0-fast --steps 12` serves a page for the same thing: template
+`scripts/consistent_web.py weights/sprite32-1.1` serves a page for the same thing: template
 and word in, the picked set and every other seed it tried out.
 
 ## Numbers
